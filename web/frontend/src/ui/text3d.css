@@ -1,0 +1,85 @@
+/* ============================================================================
+ * Text3D 样式（配合 ui/Text3D.tsx）
+ *
+ * 零裸色值：厚度与投影只用 --sn-* 令牌，深浅过渡靠 color-mix() 把令牌向
+ * --sn-surface 调和（color-mix 是令牌调和写法，CI 卡口故意不拦它）。
+ *
+ * 两条形态：
+ *   .t3d-extrude —— 6 层 text-shadow，方向「正下」（0 Npx），没有横向偏移。
+ *     选正下而不是右下：仓库里既有的 shadow-md / shadow-xl / Card 阴影都是
+ *     x 偏移 0、y 正值（Tailwind 约定，光源在正上方），3D 字跟同一套光照
+ *     方向才不会跟卡片阴影打架；横向偏移在中文竖笔多的字形上还会把旁边
+ *     的字「糊」出一条缝。
+ *   .t3d-layered —— 父级 perspective，逐字 translateZ(0–24px)，旋转由
+ *     --t3d-rx / --t3d-ry 注入（JS 只写这两个变量，角度 ≤4° 在 TS 侧夹死）。
+ * ========================================================================== */
+
+.t3d {
+  display: inline-block;
+  /* 中文标题的行盒给厚一点：挤出层往下走，压太紧会碰到下一行 */
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* -------------------------------------------------------------- A 挤出式 ---- */
+
+.t3d-extrude {
+  /* 层数 6（上限 8，留 2 层余量给将来的 hover 增厚）。
+   * 侧面统一从 currentColor（正面色）往 --sn-surface 调和，而不是拿一个固定的
+   * 灰：正面用什么色，侧面自动跟着走，深浅底都不会出「灰边压在彩色字上」的脏
+   * 边。前 3 层保持较高占比形成一条实心的「厚度带」，第 4 层起快速收敛到
+   * 底色——底边自然消失，不出硬边。 */
+  text-shadow:
+    0 1px 0 color-mix(in srgb, currentColor 58%, var(--sn-surface)),
+    0 2px 0 color-mix(in srgb, currentColor 52%, var(--sn-surface)),
+    0 3px 0 color-mix(in srgb, currentColor 45%, var(--sn-surface)),
+    0 4px 0 color-mix(in srgb, currentColor 37%, var(--sn-surface)),
+    0 5px 0 color-mix(in srgb, currentColor 25%, var(--sn-surface)),
+    0 6px 0 color-mix(in srgb, currentColor 13%, var(--sn-surface));
+  /* 厚度占掉的 6px 用 padding 补回来，避免溢出父容器被裁 */
+  padding-bottom: 0.14em;
+}
+
+/* ------------------------------------------------------------ B Z 轴分层 ---- */
+
+.t3d-layered {
+  /* perspective 放在宿主上，逐字 span 是直接子级，3D 空间自然成立。
+   * 340px 是「24px 的 z 差刚好肉眼可辨」的档位（近/远层视觉尺寸差 ≈7.6%）：
+   * 再大就扁平看不出分层，再小则字形被拉得变形。 */
+  perspective: 340px;
+  transform-style: preserve-3d;
+}
+
+.t3d-layer {
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+
+.t3d-layered .t3d-char {
+  display: inline-block;
+  /* 旋转 ← 变量（JS 只在 non-reduced 时写）；translateZ ← 内联 --t3d-z（0–24px）。
+   * 单个 span 的 computed transform 里同时含 rotateX/rotateY 与 translateZ，
+   * 便于验收直接读一个节点核对角度。 */
+  transform: rotateX(var(--t3d-rx, 0deg)) rotateY(var(--t3d-ry, 0deg))
+    translateZ(calc(var(--t3d-z, 0) * 1px));
+  /* 分层在静态截图里也要看得出前后：越靠前的层投影越硬、越靠后的越虚 */
+  text-shadow: 0 calc(var(--t3d-z, 0) * 0.05px + 1px) 0
+    color-mix(in srgb, currentColor 34%, transparent);
+  will-change: transform;
+}
+
+.t3d-layered .t3d-space {
+  display: inline-block;
+  white-space: pre;
+  transform: translateZ(0);
+}
+
+/* reduced-motion：JS 侧已经不写变量了，这里再加一道纯 CSS 兜底——
+ * 万一变量残留（切主题/热更新），旋转也固定在 0deg，不做过渡。 */
+@media (prefers-reduced-motion: reduce) {
+  .t3d-layered .t3d-char {
+    transform: translateZ(calc(var(--t3d-z, 0) * 1px));
+  }
+}

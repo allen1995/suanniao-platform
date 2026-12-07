@@ -17,7 +17,7 @@
  *      removeAttribute('data-colorway')，不能留着上一套的旧值。
  * ========================================================================== */
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import {
@@ -38,6 +38,7 @@ import {
   useToast,
 } from './components';
 import type { TabItem } from './components';
+import { Text3D } from './Text3D';
 
 import './kit.css';
 
@@ -333,6 +334,81 @@ function GroupC() {
   );
 }
 
+/* ------------------------------------------------------- 3D 字与 3D 卡 ---- */
+
+/**
+ * Card 的 tilt 能力位演示。
+ *
+ * 只放 1 张 tilt 卡：useTilt 有全局上限（TILT_CARD_LIMIT = 24，超过就全部
+ * 自动关掉），演示用的卡越多越容易把整页 tilt 逼到 off。
+ *
+ * 「tilt 当前：xxx」读的是元素上的 data-tilt 属性（useTilt 落的终态标记：
+ * on / off；reduced-motion 下 Card 干脆不挂 TiltMounter，属性不存在）。
+ * 用 MutationObserver 跟属性，而不是 setInterval —— 总览页不该有轮询。
+ */
+function TiltCardDemo() {
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [tiltAttr, setTiltAttr] = useState('(未挂载)');
+
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+    const read = (): void => setTiltAttr(el.dataset.tilt ?? '(无 data-tilt)');
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(el, { attributes: true, attributeFilter: ['data-tilt'] });
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <Field label="Card · tilt 能力位（鼠标移上去倾斜；同页只放 1 张，阈值 24）" wide>
+      <div className="flex w-full flex-col gap-2">
+        <Card
+          ref={cardRef}
+          tilt
+          interactive
+          depth="raised"
+          padding="sm"
+          title="3D 卡 · tilt"
+          subtitle="pointer 驱动 · 角 9° · 位移 6px"
+          actions={<Badge tone="accent">data-tilt</Badge>}
+          className="w-full"
+        >
+          <p className="text-xs leading-relaxed text-on-surface-variant">
+            pointermove 逐帧写 transform，pointerleave 归零；reduced-motion 下不挂监听、不排 rAF。
+          </p>
+        </Card>
+        <p className="font-mono text-[11px] leading-none text-on-surface-variant">
+          tilt 当前：
+          <span data-testid="tilt-state" className="font-semibold text-on-surface">
+            {tiltAttr}
+          </span>
+        </p>
+      </div>
+    </Field>
+  );
+}
+
+function GroupD() {
+  return (
+    <Panel no="D" title="3D 字与 3D 卡" hint="Text3D extrude / layered · Card tilt">
+      <Field label="3D 字 · extrude（6 层 text-shadow，正下厚度；适合 40–64px 标题）">
+        <Text3D text="蒜鸟说算了" variant="extrude" className="text-[44px] font-semibold text-primary" />
+      </Field>
+
+      <Field label="3D 字 · layered（逐字 translateZ 0–24px，指针视差 ±4°）">
+        <Text3D text="蒜鸟说算了" variant="layered" className="text-[44px] font-semibold text-primary" />
+      </Field>
+
+      <TiltCardDemo />
+
+      <p className="text-[11px] leading-relaxed text-on-surface-variant">
+        3D 字只用 首页 hero / 空态插画区 / 成片墙标题 / 404 四处，数据区不用（数字挤出会读错）。
+      </p>
+    </Panel>
+  );
+}
+
 /* ---------------------------------------------------------------- 页面 ---- */
 
 function ThemeSwitcher({
@@ -408,6 +484,7 @@ function KitBody() {
           <GroupA />
           <GroupB />
           <GroupC />
+          <GroupD />
         </div>
 
         <p className="mt-auto font-mono text-[10px] leading-relaxed text-on-surface-variant">
