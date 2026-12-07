@@ -118,8 +118,11 @@ def test_doctor_reports_zero_and_agent_overrides(isolated):
 
 
 def test_doctor_large_budget_does_not_claim_runtime_success(isolated):
+    # 预算按真实目录估算现算，不写死字面量：写死 80,000 时，技能描述一长过 80k
+    # （现为 80,195）就从「覆盖」分支掉进「低于估算」分支，测的已经不是这条语义了。
+    count, chars = doctor._builtin_skills_estimate({})
     output = "\n".join(doctor._skills_catalog_policy({"skills": {"limits": {
-        "maxSkillsInPrompt": 200, "maxSkillsPromptChars": 80000}}}))
+        "maxSkillsInPrompt": count + 1, "maxSkillsPromptChars": chars + 1000}}}))
     assert "覆盖此离线估算" in output and "不保证运行时" in output
 
 
