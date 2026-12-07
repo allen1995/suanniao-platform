@@ -60,7 +60,10 @@
 
 ## 工作台页面
 
-Web 工作台当前包含六个主页面：工作台（总览）、选题库、发布中心、账号、内容库、热点雷达。
+侧栏六个主页面：**工作台（总览）**、**对话**、**技能库**、**内容库**、**账号**、**画像**。
+工具区（内容工作台）五个子页面：**热点雷达**、**选题库**、**内容日历**、**发布中心**、**爆款拆解**。
+本机另有组件总览页 `/__kit`（12 个原子组件 + 3D 卡 / 3D 字样例），用于视觉核对，不对外开放。
+
 界面截图会随视觉改版一起更新，此处暂不放图；完整能力可在工作台的技能库或[能力地图](docs/skill-function-mapping.md)中查看。
 
 ## 成片与素材
@@ -236,15 +239,23 @@ cp -r profiles/_template "profiles/我的账号"
 ```text
 suanniao-platform/
 ├── easel/                    Python CLI：chat / web / skill / doctor / ping（包名待改名）
+│   ├── lead/                 获客后端：采集、风控、打分、回复、队列
+│   ├── snapshots/            账户与作品统一快照、三级去重合并
+│   └── integrations/         抖音开放 CLI 薄封装
 ├── web/                      FastAPI 后端与 React 工作台
+│   ├── lead.py               获客路由 /api/leads/*
+│   └── frontend/src/
+│       ├── styles/           tokens.css（令牌）/ base.css（reset）/ legacy.css（旧样式待搬空）
+│       ├── ui/               12 个原子组件与 /__kit 总览页
+│       └── lib/motion.ts     GSAP 动效统一出口（15 个 hooks）
 ├── skills/builtin/           发现、策划、制作、发布、归因技能（119 个）
 ├── skills/shared/            跨技能脚本与参考资料
 ├── assets/sn/                品牌素材与成片（视频原件不入库，见 manifest.json）
 ├── motion/                   动效参考库：可查、可看、可搬的镜头零件卡片
 ├── profiles/                 账号画像（每个画像一个目录）
-├── outputs/                  内容项目与最终产物
+├── outputs/                  内容项目与最终产物；获客数据在 outputs/_leads/
 ├── agents/                   共享 Agent 工作区、底座配置与同步脚本
-└── docs/                     能力规范、能力地图与实战文档
+└── docs/                     能力规范、能力地图、开发协议（docs/dev-team）与进度账本（docs/progress）
 ```
 
 平台使用独立的 `easel` OpenClaw profile，不会覆盖你本机已有的 OpenClaw 配置。Web 默认运行在 `7860`；gateway 端口由 OpenClaw 决定（非默认 profile 会分配哈希端口，如 `easel` → `37289`，不是 `18789`），平台会自动解析，无需手配。
@@ -262,13 +273,21 @@ suanniao-platform/
 
 ## 开发计划
 
-- [ ] **视觉整体换新** —— 「纸 · 墨 · 青柠」配色、GSAP 动效分级、3D 卡片与 3D 文字，抽离可替换的视觉公共层。
-- [ ] **总览页重排** —— 成片墙放总览页。
-- [ ] **账户工作台** —— 多账号统一视图。
-- [ ] **一键复刻爆款** —— 从对标内容到可发布稿件。
-- [ ] **获客系统并入** —— 线索抓取与风险护栏，数据落 `outputs/_leads/`。
-- [ ] **抖音开放数据接入** —— 通过抖音开放 CLI 拉取作品与互动数据。
-- [ ] **内部标识符统一改名** —— 包名 `easel` → `sn`、环境变量与本地目录（最后执行）。
+进度以 [`docs/progress/ledger.json`](docs/progress/ledger.json) 为唯一账本（六态见 [`docs/dev-team/PROTOCOL.md`](docs/dev-team/PROTOCOL.md)），本节只做概览。
+
+- [x] **视觉基建**（M2，2026-12-08）—— `--sn-*` 令牌体系与 Tailwind v4、12 个原子组件、GSAP 动效层、`/__kit` 总览页、裸色值门禁。
+- [x] **抖音开放数据接入**（M7，2026-12-08）—— 作品清单与赞/评/转/藏四项互动，错误分类。
+- [x] **获客后端并入**（M8，2026-12-08）—— `easel/lead/` + `/api/leads/*`，数据落 `outputs/_leads/`。
+- [x] **统一快照与去重**（M10，2026-12-08）—— 账户/作品同一张表，三级去重，`src` 标来源。
+- [ ] **视觉整体换新收尾**（M13）—— 三主题切换器与默认主题切回 `02` 已就位，剩余逐页把 `legacy.css` 搬空。
+- [ ] **总览页重排**（M3）—— 成片墙放总览页。
+- [ ] **账户工作台**（M4）—— 多账号统一视图。
+- [ ] **选题工作台**（M5）—— 列表 + 详情、七维评分、批量化。
+- [ ] **发布中心改造**（M6）—— 检查清单红绿灯、失败分类、批量。
+- [ ] **获客前端 4 页**（M9）—— 采集 → 打分 → 队列 → 回复全流程。
+- [ ] **成片墙**（M11）—— manifest + 首帧封面 + hover 预览 + 全屏播放。
+- [ ] **一键复刻爆款**（M12）—— 从对标内容到可发布稿件。
+- [ ] **内部标识符统一改名**（M14）—— 包名 `easel` → `sn`、环境变量与本地目录（最后执行）。
 
 ## 许可证
 
@@ -295,6 +314,10 @@ suanniao-platform/
 | **素材与模型** | 模型注册表、AutoDL/ComfyUI/Zealman H3 接入、BGM 库、OpenFilm 合成 | `skills/shared/scripts/{model_registry,autodl_art,zealman_h3,bgm_lib,openfilm_compose}.py` |
 | **方法论沉淀** | 9 篇实战文档：系列视觉锁、静止帧判定（PSNR 判据）、预检清单、栅格与版式、配色、封面做法、镜头剧本任务书、发布单固定步骤、团队工作流 | `docs/*.md` |
 | **动效库** | 把开源动效仓抓成"能查、能看、能搬"的卡片，供 OpenFilm / HyperFrames / Resolve 当镜头零件 | `motion/`（README / SCHEMA / TAXONOMY / catalog） |
+| **视觉系统** | 令牌与样式分层：`--sn-*` 令牌 + Tailwind v4 + `legacy.css` 降级兼容桥；三主题（`01`/`02`/`03`）× 四 colorway（`tide`/`ember`/`silver`/`moss`），默认 `02` | `web/frontend/src/styles/{tokens,base,legacy}.css`、`scripts/tokens/check_tokens.py` |
+| **组件与动效层** | 12 个只认语义 props 的原子组件（`Card` 带 `tilt`/`depth`）；GSAP 动效统一出口 15 个 hooks，带回 `prefers-reduced-motion` 降级；3D 卡与 3D 字全部 CSS 实现，不用 WebGL | `web/frontend/src/ui/components/`、`web/frontend/src/lib/motion.ts`、`web/frontend/src/ui/Text3D.tsx` |
+| **获客系统** | 采集 → 风控 → 五维打分 → 队列 → 回复草稿，并入本项目而非独立技能；数据落 `outputs/_leads/<profile>/` | `easel/lead/`、`web/lead.py` |
+| **数据接入** | 抖音开放 CLI 拉作品与四项互动（无播放量/粉丝数，字段边界见方案 §0.5）；账户与作品统一快照、三级去重、`src` 标记来源 | `easel/integrations/douyin_cli.py`、`easel/snapshots/` |
 
 **所有产物（`outputs/`）、登录态（`cookies.json`）、密钥（`.env`）、账号 profile、成片原件均不入库。**
 
