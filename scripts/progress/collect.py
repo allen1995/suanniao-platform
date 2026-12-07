@@ -187,6 +187,14 @@ def probe_m2() -> list[dict]:
     comp_dir = ROOT / "web/frontend/src/ui/components"
     ui = sorted(comp_dir.glob("*.tsx")) if comp_dir.is_dir() else []
     pkg = read("web/frontend/package.json")
+    # M2 的验收原文还有两条，早先的探测器漏掉了，导致 M2 会被误判成完成：
+    # ①「组件 demo 页含 3D 卡与 3D 字样例」②「tilt 在 >24 张时自动关」。
+    # ②靠 useTilt 的 TILT_CARD_LIMIT 实现，探它是否仍是 24 且被 motion.ts 采用。
+    demo = read("web/frontend/src/ui/KitPage.tsx")
+    tilt_lim = re.search(r"TILT_CARD_LIMIT\s*=\s*(\d+)", read("web/frontend/src/ui/useTilt.ts") + read("web/frontend/src/ui/motion.ts"))
+    text3d = (ROOT / "web/frontend/src/ui/Text3D.tsx").is_file()
+    has_3d_text = text3d and "Text3D" in demo
+    has_tilt_demo = re.search(r"\btilt(?:\s|=|>|/)", demo) is not None
     return [
         ev("tokens.css", f"{len(tokens.splitlines())} 行 / {full_blocks} 套配色", full_blocks >= 7,
            "01 + 02×5 配色 + 03；另有 5 个无障碍修正块，不计入"),
@@ -196,6 +204,12 @@ def probe_m2() -> list[dict]:
         ev("gsap 依赖", "已装" if '"gsap"' in pkg else "未装", '"gsap"' in pkg, "npm i gsap @gsap/react"),
         exists_ev("web/frontend/src/ui/motion.ts", "motion.ts"),
         exists_ev("scripts/tokens/check_tokens.py", "check_tokens.py"),
+        ev("3D 字样例", "有（Text3D + demo 页引用）" if has_3d_text else "缺",
+           has_3d_text, "方案 §1.7：A 挤出式 / B Z 轴分层，不做 WebGL"),
+        ev("tilt 演示", "demo 页有 tilt 卡" if has_tilt_demo else "缺",
+           has_tilt_demo, "Card 的 tilt 能力位需在 demo 页可见"),
+        ev("tilt 全局上限", f"{tilt_lim.group(1) if tilt_lim else '未找到'} 张", bool(tilt_lim) and tilt_lim.group(1) == "24",
+           "超过即全部自动关，防止一屏几十张卡同时算 transform"),
     ]
 
 
@@ -370,12 +384,26 @@ def focus_block() -> dict:
     steps = m2_steps()
     led = load_ledger()
     by_id = {p.get("id"): p for p in led.get("points", [])}
+    mapped = set()
     for s in steps:
         s["probe_done"] = s["done"]
         lp = by_id.get("M2-" + s["no"])
         if lp:
+            mapped.add(lp["id"])
             s["state"] = lp.get("state", "")
             s["done"] = s["state"] == "committed"
+    # 账本里还有计划文档没列的 M2 点（例如 M2-6 从验收原文反推出来的 3D 字样例）。
+    # 不带上它们，焦点区会显示 5/5 而里程碑显示 7/9，同一个面板两个数对不上。
+    extra = [p for p in led.get("points", [])
+             if p.get("milestone") == "M2" and p.get("id") not in mapped]
+    for lp in sorted(extra, key=lambda x: x.get("id", "")):
+        steps.append({
+            "no": lp["id"].split("-", 1)[1],
+            "name": lp.get("name", ""),
+            "done": lp.get("state") == "committed",
+            "state": lp.get("state", ""),
+            "probe_done": None,
+        })
     return {"code": "M2", "name": "视觉基建", "steps": steps}
 
 
@@ -948,7 +976,7 @@ def main() -> int:
     print(f"  commit  {data['commit']}")
     print(f"  里程碑  {s['done']} 完成 / {s['doing']} 进行 / {s['todo']} 未开始")
     print(f"  工作量  {s['days_effective']} d / {s['days_total']} d（按证据通过比例折算）")
-    print(f"  M2      {sum(1 for x in data['focus']['steps'] if x['done'])}/5 步")
+    print(f"  M2      {sum(1 for x in data['focus']['steps'] if x['done'])}/{len(data['focus']['steps'])} 步")
     print(f"  待处理  {len(data['risks'])} 项")
     print(f"  → {(OUT / 'board.html').relative_to(ROOT)}")
     return 0

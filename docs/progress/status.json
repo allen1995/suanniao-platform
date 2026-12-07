@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-08 00:10:58",
+  "generated": "2026-12-08 00:59:19",
   "branch": "main",
-  "commit": "19435aa docs(m1): 视频资产验收口径收窄到 assets/sn/videos/",
-  "commits": "11",
+  "commit": "bc1d418 feat(ui): /__kit 组件总览页 + 裸色值 CI 门禁",
+  "commits": "13",
   "summary": {
     "total": 15,
     "done": 2,
@@ -12,7 +12,7 @@
     "days_plan_stated": 27.5,
     "days_done": 1.5,
     "days_doing": 5.0,
-    "days_effective": 4.67
+    "days_effective": 4.56
   },
   "milestones": [
     {
@@ -125,14 +125,32 @@
         },
         {
           "label": "check_tokens.py",
-          "value": "缺失",
-          "ok": false,
+          "value": "就位",
+          "ok": true,
           "note": "scripts/tokens/check_tokens.py"
+        },
+        {
+          "label": "3D 字样例",
+          "value": "缺",
+          "ok": false,
+          "note": "方案 §1.7：A 挤出式 / B Z 轴分层，不做 WebGL"
+        },
+        {
+          "label": "tilt 演示",
+          "value": "缺",
+          "ok": false,
+          "note": "Card 的 tilt 能力位需在 demo 页可见"
+        },
+        {
+          "label": "tilt 全局上限",
+          "value": "24 张",
+          "ok": true,
+          "note": "超过即全部自动关，防止一屏几十张卡同时算 transform"
         }
       ],
-      "ratio": 0.8333333333333334,
-      "passed": 5,
-      "total": 6,
+      "ratio": 0.7777777777777778,
+      "passed": 7,
+      "total": 9,
       "status": "doing"
     },
     {
@@ -415,16 +433,23 @@
       {
         "no": "5",
         "name": "check_tokens.py + /__kit",
-        "done": false,
+        "done": true,
         "note": "CI 拦裸 hex；全主题全配色试色",
-        "probe_done": false,
-        "state": "todo"
+        "probe_done": true,
+        "state": "committed"
+      },
+      {
+        "no": "6",
+        "name": "3D 卡与 3D 字样例",
+        "done": false,
+        "state": "doing",
+        "probe_done": null
       }
     ]
   },
   "ledger": {
     "version": 1,
-    "updated": "2026-12-08T00:28:00+08:00",
+    "updated": "2026-12-08T00:45:00+08:00",
     "note": "验收账本。state 六态见 docs/dev-team/PROTOCOL.md。commit 为 null 表示尚未入库。",
     "waivers": [
       {
@@ -773,17 +798,66 @@
         "id": "M2-5",
         "milestone": "M2",
         "name": "check_tokens.py + /__kit",
-        "state": "todo",
+        "state": "committed",
         "scope": "CI 拦截组件里的裸 hex；组件试色页升级为 /__kit 路由",
         "accept": "组件里出现裸 hex 时脚本退出码 1；/__kit 覆盖全主题全配色",
         "files": [
           "scripts/tokens/check_tokens.py",
-          "web/frontend/src/routes/"
+          "web/frontend/src/ui/KitPage.tsx",
+          "web/frontend/src/ui/kit.css",
+          "web/frontend/src/main.tsx",
+          ".github/workflows/ci.yml"
         ],
-        "evidence": [],
-        "commit": null,
-        "updated": "2026-12-07T22:10:00+08:00",
-        "note": "依赖 M2-3 有产物。tokens-preview.html 是它的雏形。"
+        "evidence": [
+          {
+            "cmd": "python scripts/tokens/check_tokens.py",
+            "out": "✓ 未发现新增裸色值：扫描 59 个文件；基线性债务 16 处（6 个文件，已登记）；豁免 0 处 / EXIT=0",
+            "ok": true
+          },
+          {
+            "cmd": "往 AccountsPage.tsx 追加 '#ff00ff' 导出",
+            "out": "EXIT=1；[基线] 标在旧命中行、[新增] 标在新行；核对：总命中 17 = 基线性债务 16 + 新增 1",
+            "ok": true
+          },
+          {
+            "cmd": "oklch(/lab(/lch(/color(display-p3 与 COLOR-MIX/color-mix 对照",
+            "out": "前四者拦住；color-mix 大写小写、含嵌套 var 兜底均不误报。全仓 color-mix 33 处无一被误伤",
+            "ok": true
+          },
+          {
+            "cmd": "npx tsc -b / npx oxlint",
+            "out": "tsc exit 0；oxlint 0 warning 0 error",
+            "ok": true
+          },
+          {
+            "cmd": "npx vite build",
+            "out": "58 modules（带静态 import 时 76，说明 KitPage 整块出局）；CSS 156.87 kB / gzip 26.64 kB；JS 560.61 kB / gzip 177.24 kB",
+            "ok": true
+          },
+          {
+            "cmd": "dist 内搜 KitPage 相关串",
+            "out": "__kit / 组件总览 / Component Kit / kit-shell / kit-grid / KitPage / 涨跌语义 / 触发成功 全部 0 命中",
+            "ok": true
+          },
+          {
+            "cmd": "7 套配色 body 底色实测",
+            "out": "01 rgb(19,19,19) / 02 rgb(15,12,41) / 02-tide rgb(6,18,26) / 02-ember rgb(23,14,11) / 02-silver rgb(11,12,15) / 02-moss rgb(8,18,14) / 03 rgb(252,249,243)，distinct=7",
+            "ok": true
+          },
+          {
+            "cmd": "goto http://localhost:5199/__kit/",
+            "out": "path /__kit/、theme=02、.kit-shell 存在、24 按钮 / 3 进度条 / 2 tablist。验证尾斜杠归一生效（严格相等会掉回主应用）",
+            "ok": true
+          },
+          {
+            "cmd": "CSS 增量归因（@source 临时排除 KitPage.tsx 后重建）",
+            "out": "156.87 → 154.14 kB，哈希 index-C8b5_uBY.css 与加入本页前完全一致。即 +2.73 kB 全是 Tailwind 按文件系统扫描 KitPage 类名产生的死 CSS；不能排除（排掉开发时试色页没样式），gzip 后仅多 0.41 kB",
+            "ok": true
+          }
+        ],
+        "commit": "bc1d418",
+        "updated": "2026-12-08T00:45:00+08:00",
+        "note": "两处实现细节是踩出来才对的：① 静态 import 时 JS 会被 tree-shake 但 Vite 仍把 kit.css 副作用抽进主样式表（CSS 162.58 kB、残留 .kit-shell/.kit-grid），改动态 import 后一并消失；② 浏览器进 /__kit 后 pathname 实为 /__kit/，严格相等会掉进主应用分支。门禁已挂进 CI 的 frontend job（npm run lint 之后），用 python3 因为该 job 未装 setup-python。"
       },
       {
         "id": "M13-1",
@@ -817,6 +891,24 @@
         "commit": null,
         "updated": "2026-12-07T22:45:00+08:00",
         "note": "M2-2 的 app-theme02.png 已复现。修法属 M13 逐块删除 legacy，不在 M2-2 范围。"
+      },
+      {
+        "id": "M2-6",
+        "milestone": "M2",
+        "name": "3D 卡与 3D 字样例",
+        "state": "doing",
+        "scope": "组件 demo 页补上 Card 的 tilt 能力位演示，以及方案 §1.7 的两种 3D 字（A 挤出式 ≤8 层 text-shadow、B Z 轴分层 ±4° 视差），不做 WebGL",
+        "accept": "demo 页可见两种 3D 字与一张 tilt 卡；视差角度 ≤4°；reduced-motion 下视差不注册监听；tilt 状态可在页面上读出",
+        "files": [
+          "web/frontend/src/ui/Text3D.tsx",
+          "web/frontend/src/ui/text3d.css",
+          "web/frontend/src/ui/KitPage.tsx"
+        ],
+        "evidence": [],
+        "commit": null,
+        "updated": "2026-12-08T00:45:00+08:00",
+        "note": "M2 验收原文「组件 demo 页含 3D 卡与 3D 字样例」此前未达成：useTilt 与 Card 的 tilt 能力位都在，但 KitPage 一次没用；3D 字完全不存在。Text3D 放 ui/ 根目录而非 components/，以保持 M2-3 契约锁定的 12 个原子组件字面成立——3D 字是视觉特效工具，将来 hero/404/成片墙复用直接 import。",
+        "assignee": "text3d"
       }
     ]
   },
