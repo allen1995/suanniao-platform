@@ -171,7 +171,13 @@ body {
 }
 .sidebar-section-title {
   font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em;
-  color: var(--text-tertiary); font-weight: 700;
+  /* 11px 小字要 4.5:1。--text-tertiary = --sn-outline，在 03 的侧栏渐变最浅端
+   * 只有 4.05:1（02 是 5.61）。这里只把这一处往 on-surface 挪 15%：
+   * 03 → 4.94/5.47、02 → 7.23/7.93，两套都过 AA，视觉上仍是「比正文淡」的
+   * 标签色。第一行是 color-mix 不支持时的兜底。 */
+  color: var(--text-tertiary);
+  color: color-mix(in srgb, var(--sn-outline) 85%, var(--sn-on-surface));
+  font-weight: 700;
 }
 
 .new-chat-btn {
