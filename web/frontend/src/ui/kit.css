@@ -1,0 +1,28 @@
+/* 组件总览页布局微调（仅开发期）。
+ *
+ * 只做两件事：给 #root 里那层容器自己开一个滚动上下文（legacy.css 把
+ * html/body/#root 都设成 height:100% + overflow:hidden），以及窄屏下的
+ * 分栏降级。颜色一律不在这里写：全部由 KitPage 的语义原子类承担。
+ */
+
+.kit-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+.kit-grid {
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .kit-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
