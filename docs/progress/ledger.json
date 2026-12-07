@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08T00:45:00+08:00",
+  "updated": "2026-12-08T01:10:00+08:00",
   "note": "验收账本。state 六态见 docs/dev-team/PROTOCOL.md。commit 为 null 表示尚未入库。",
   "waivers": [
     {
@@ -447,7 +447,7 @@
       "id": "M2-6",
       "milestone": "M2",
       "name": "3D 卡与 3D 字样例",
-      "state": "doing",
+      "state": "committed",
       "scope": "组件 demo 页补上 Card 的 tilt 能力位演示，以及方案 §1.7 的两种 3D 字（A 挤出式 ≤8 层 text-shadow、B Z 轴分层 ±4° 视差），不做 WebGL",
       "accept": "demo 页可见两种 3D 字与一张 tilt 卡；视差角度 ≤4°；reduced-motion 下视差不注册监听；tilt 状态可在页面上读出",
       "files": [
@@ -455,10 +455,41 @@
         "web/frontend/src/ui/text3d.css",
         "web/frontend/src/ui/KitPage.tsx"
       ],
-      "evidence": [],
-      "commit": null,
-      "updated": "2026-12-08T00:45:00+08:00",
-      "note": "M2 验收原文「组件 demo 页含 3D 卡与 3D 字样例」此前未达成：useTilt 与 Card 的 tilt 能力位都在，但 KitPage 一次没用；3D 字完全不存在。Text3D 放 ui/ 根目录而非 components/，以保持 M2-3 契约锁定的 12 个原子组件字面成立——3D 字是视觉特效工具，将来 hero/404/成片墙复用直接 import。",
+      "evidence": [
+        {
+          "cmd": "CDP 读 layered 各 span 的 matrix3d，在元素内侧角点取样",
+          "out": "rx 3.71/3.92、ry ±3.93 → max 3.93° < 4° 硬红线；z 分层 0 / 5.97 / 11.95 / 17.92 / 23.89；中心全零",
+          "ok": true
+        },
+        {
+          "cmd": "CDP Emulation.setEmulatedMedia → prefers-reduced-motion: reduce",
+          "out": "matchMedia true；data-t3d=\"static\"；--t3d-rx/--t3d-ry 始终为空串；连移两次后所有 span transform 逐字不变",
+          "ok": true
+        },
+        {
+          "cmd": "读 tilt 卡的 data-tilt 与页面状态文字",
+          "out": "data-tilt=\"on\"，页面显示「tilt 当前：on」，两者一致；reduce 下 cardsWithTilt 0",
+          "ok": true
+        },
+        {
+          "cmd": "npx tsc -b / npx oxlint",
+          "out": "tsc exit 0；oxlint 0 warning 0 error",
+          "ok": true
+        },
+        {
+          "cmd": "npx vite build",
+          "out": "CSS 156.94 kB / gzip 26.65 kB，较前 +0.07 kB（KitPage 新增原子类）；text3d.css 本体未进生产包",
+          "ok": true
+        },
+        {
+          "cmd": "python scripts/tokens/check_tokens.py",
+          "out": "EXIT=0；扫描 61 文件；基线性债务仍 16 处（未新增裸色值，未改 BASELINE）",
+          "ok": true
+        }
+      ],
+      "commit": "d92c387",
+      "updated": "2026-12-08T01:10:00+08:00",
+      "note": "方案 §1.7 两种做法：A 挤出式 6 层 text-shadow（方向正下，与仓库既有 shadow-md 同向，不拆字以免 inline-block 吃掉中文字间距）、B Z 轴分层（translateZ 0–24 均匀分布 + 父级 perspective + 指针视差硬夹 ±4°），不做 WebGL。reduced-motion 采用「彻底不挂」：在 addEventListener 之前 return，只留 data-t3d=static。已知取舍（经确认维持现状）：侧面向 --sn-surface 调和，深色主题读作凸起挤出、浅色主题 03 读作压花/纸层；要两者统一只能按主题分支给值，会多一个 [data-theme='03'] 选择器且新增浅色主题易漏，故不分支。透视 340px。",
       "assignee": "text3d"
     }
   ]
