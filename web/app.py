@@ -679,6 +679,10 @@ async def local_write_guard(request: Request, call_next):
     return await call_next(request)
 
 
+from web.lead import router as lead_router  # noqa: E402
+app.include_router(lead_router)
+
+
 def list_personas() -> list[dict]:
     if not PROFILES_DIR.is_dir():
         return []
