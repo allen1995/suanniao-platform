@@ -107,6 +107,16 @@ oauth-client.json
 # ---- 本机专用 / 调试残留（个人环境，不入库）----
 _probe/
 _probe_openfilm*.py
+# 临时脚本与中间产物（tokens/进度看板的 ad-hoc 跑批都写这里）
+_refs/
+# 工具侧会话数据（项目记忆在 .workbuddy/memory/，不进仓库，协议见 docs/dev-team/PROTOCOL.md）
+.workbuddy/
+
+# 设计过程截图与 Stitch 原始导出（体积大 54M；HTML 原型与令牌已入库，截图可由 Eagle Lite 重跑）
+docs/stitch-design/*.png
+docs/stitch-design/*.json
+docs/stitch-design/v3/shots/
+docs/stitch-design/v3/*.raw.json
 il_probe/
 .pytest_tmp/
 .mypy_cache/
