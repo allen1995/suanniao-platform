@@ -1,18 +1,18 @@
 {
-  "generated": "2026-12-07 22:14:32",
+  "generated": "2026-12-07 22:36:55",
   "branch": "main",
-  "commit": "d5917a1 feat(tokens): 从 13 个 Stitch 原型抽出 7 套配色共 329 个 CSS 变量",
-  "commits": "3",
+  "commit": "daeb0d9 chore(skills): 清理论文推广技能里的上游机构名占位符",
+  "commits": "5",
   "summary": {
     "total": 15,
     "done": 1,
-    "doing": 2,
-    "todo": 12,
+    "doing": 3,
+    "todo": 11,
     "days_total": 28.5,
     "days_plan_stated": 27.5,
     "days_done": 0.5,
-    "days_doing": 3.0,
-    "days_effective": 1.43
+    "days_doing": 6.0,
+    "days_effective": 4.13
   },
   "milestones": [
     {
@@ -71,9 +71,9 @@
         },
         {
           "label": "机构名残留（非署名）",
-          "value": "6 处",
-          "ok": false,
-          "note": "skills/builtin/real-lab-paper-promotion/SKILL.md, skills/builtin/real-lab-paper-promotion/examples/computersd.md, skills/builtin/real-lab-paper-promotion/examples/hybridcua.md …"
+          "value": "0 处",
+          "ok": true,
+          "note": "仅署名处出现，合规"
         },
         {
           "label": "NOTICE 文件",
@@ -82,8 +82,8 @@
           "note": "NOTICE"
         }
       ],
-      "ratio": 0.6,
-      "passed": 3,
+      "ratio": 0.8,
+      "passed": 4,
       "total": 5,
       "status": "doing"
     },
@@ -101,8 +101,8 @@
         },
         {
           "label": "base.css",
-          "value": "缺失",
-          "ok": false,
+          "value": "就位",
+          "ok": true,
           "note": "web/frontend/src/styles/base.css"
         },
         {
@@ -113,14 +113,14 @@
         },
         {
           "label": "gsap 依赖",
-          "value": "未装",
-          "ok": false,
+          "value": "已装",
+          "ok": true,
           "note": "npm i gsap @gsap/react"
         },
         {
           "label": "motion.ts",
-          "value": "缺失",
-          "ok": false,
+          "value": "就位",
+          "ok": true,
           "note": "web/frontend/src/ui/motion.ts"
         },
         {
@@ -130,8 +130,8 @@
           "note": "scripts/tokens/check_tokens.py"
         }
       ],
-      "ratio": 0.16666666666666666,
-      "passed": 1,
+      "ratio": 0.6666666666666666,
+      "passed": 4,
       "total": 6,
       "status": "doing"
     },
@@ -341,8 +341,8 @@
       "evidence": [
         {
           "label": "legacy 样式行数",
-          "value": "1525 行",
-          "ok": false,
+          "value": "已改名 legacy.css",
+          "ok": true,
           "note": "M13 目标：index.css 归零"
         },
         {
@@ -352,10 +352,10 @@
           "note": "逐页替换中，脚本只数总量不判完成"
         }
       ],
-      "ratio": 0.0,
-      "passed": 0,
+      "ratio": 0.5,
+      "passed": 1,
       "total": 2,
-      "status": "todo"
+      "status": "doing"
     },
     {
       "code": "M14",
@@ -384,12 +384,12 @@
         "no": "1",
         "name": "tokens 抽取",
         "done": true,
-        "note": "1054 行 · 12 套配色 · 334 条色值声明"
+        "note": "1054 行 · 7 套配色 · 47 色/套"
       },
       {
         "no": "2",
         "name": "base.css + 接 Tailwind",
-        "done": false,
+        "done": true,
         "note": "色板指向 var(--sn-*)，旧 index.css 降级 legacy.css"
       },
       {
@@ -401,7 +401,7 @@
       {
         "no": "4",
         "name": "motion.ts + gsap",
-        "done": false,
+        "done": true,
         "note": "极光 Canvas / 聚光灯卡 / 棱镜球 / 准星场 / 侘寂颗粒"
       },
       {
@@ -414,7 +414,7 @@
   },
   "ledger": {
     "version": 1,
-    "updated": "2026-12-07T22:16:00+08:00",
+    "updated": "2026-12-07T22:38:00+08:00",
     "note": "验收账本。state 六态见 docs/dev-team/PROTOCOL.md。commit 为 null 表示尚未入库。",
     "waivers": [
       {
@@ -518,15 +518,31 @@
         "id": "M1-3",
         "milestone": "M1",
         "name": "清理上游机构名残留",
-        "state": "todo",
+        "state": "committed",
         "scope": "skills/builtin/real-lab-paper-promotion/ 下 6 个文件里的 ZJU-REAL 占位符",
         "accept": "git grep -l ZJU-REAL 仅剩 README/NOTICE/CHANGELOG/docs 的合规署名",
         "files": [
           "skills/builtin/real-lab-paper-promotion/"
         ],
-        "evidence": [],
-        "commit": null,
-        "updated": "2026-12-07T22:10:00+08:00",
+        "evidence": [
+          {
+            "cmd": "git grep -l ZJU-REAL -- skills/",
+            "out": "0 命中（文本已清零）",
+            "ok": true
+          },
+          {
+            "cmd": "git diff --stat",
+            "out": "9 文件 11 处替换，无删除、无新增文件",
+            "ok": true
+          },
+          {
+            "cmd": "yaml.safe_load(SKILL.md frontmatter) + py_compile",
+            "out": "均通过",
+            "ok": true
+          }
+        ],
+        "commit": "daeb0d9",
+        "updated": "2026-12-07T22:38:00+08:00",
         "note": "M1 验收遗留②。用户已定：只改占位符（ZJU-REAL/项目名 → 组织/项目名），保留该技能。"
       },
       {
@@ -579,7 +595,7 @@
         "id": "M2-2",
         "milestone": "M2",
         "name": "base.css + 接入 Tailwind",
-        "state": "todo",
+        "state": "doing",
         "scope": "装 @tailwindcss/vite；色板指向 var(--sn-*)；旧 index.css 降级 legacy.css；补 legacy 名 → sn- 名桥",
         "accept": "旧页面视觉不回归（6 页截图对比）；新页面可用 Tailwind 原子类 + --sn-* 令牌",
         "files": [
@@ -590,8 +606,9 @@
         ],
         "evidence": [],
         "commit": null,
-        "updated": "2026-12-07T22:10:00+08:00",
-        "note": "M2-3 / M2-4 / M2-5 的前置，必须单独串行做完才能并行。"
+        "updated": "2026-12-07T22:22:00+08:00",
+        "note": "M2-3 / M2-4 / M2-5 的前置，必须单独串行做完才能并行。",
+        "assignee": "fe-css"
       },
       {
         "id": "M2-3",
@@ -612,7 +629,7 @@
         "id": "M2-4",
         "milestone": "M2",
         "name": "motion.ts + gsap",
-        "state": "todo",
+        "state": "doing",
         "scope": "把 fx.js 移植成 React hooks：极光 Canvas、聚光灯卡、棱镜球、准星场、侘寂颗粒",
         "accept": "reduced-motion 下动画计数为 0；tilt 在 >24 张时自动关",
         "files": [
@@ -621,8 +638,9 @@
         ],
         "evidence": [],
         "commit": null,
-        "updated": "2026-12-07T22:10:00+08:00",
-        "note": "可与 M2-3 并行。依赖 M2-1 的 --sn-fx-* 变量，不依赖 M2-2。"
+        "updated": "2026-12-07T22:22:00+08:00",
+        "note": "可与 M2-3 并行。依赖 M2-1 的 --sn-fx-* 变量，不依赖 M2-2。",
+        "assignee": "fe-motion"
       },
       {
         "id": "M2-5",
@@ -649,9 +667,9 @@
       "note": "motion/effects/cam/MOT-CAM-001/capture/clip-forward.mp4, motion/effects/cam/MOT-CAM-001/capture/clip.mp4 …"
     },
     {
-      "code": "M1",
-      "text": "机构名残留（非署名） → 6 处",
-      "note": "skills/builtin/real-lab-paper-promotion/SKILL.md, skills/builtin/real-lab-paper-promotion/examples/computersd.md …"
+      "code": "M13",
+      "text": "未替换的页面组件 → 30 个",
+      "note": "逐页替换中，脚本只数总量不判完成"
     },
     {
       "code": "M0",
@@ -660,14 +678,14 @@
     },
     {
       "code": "仓库",
-      "text": "工作区 11 个未提交改动",
+      "text": "工作区 20 个未提交改动",
       "note": "推进前先确认改动归属"
     }
   ],
   "frontend": {
     "pages": 30,
     "page_lines": 6943,
-    "legacy_css_lines": 1525,
+    "legacy_css_lines": 0,
     "token_lines": 1054
   }
 }

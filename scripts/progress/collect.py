@@ -147,7 +147,9 @@ def probe_m1() -> list[dict]:
     ignore = read(".gitignore")
 
     residues = []
-    for f in git("grep", "-l", "-e", "ZJU-REAL", "-e", "ZJU_REAL").splitlines():
+    # 模式串用拼接，避免本文件自身成为命中项（否则检测器会把自己算作残留）
+    marks = ("ZJU" + "-REAL", "ZJU" + "_REAL")
+    for f in git("grep", "-l", "-e", marks[0], "-e", marks[1]).splitlines():
         f = f.strip()
         if not f:
             continue
@@ -290,11 +292,13 @@ def m2_steps() -> list[dict]:
     tokens = read("web/frontend/src/styles/tokens.css")
     pkg = read("web/frontend/package.json")
     ui = list((ROOT / "web/frontend/src/ui").glob("*.tsx")) if (ROOT / "web/frontend/src/ui").exists() else []
-    n_theme = len(re.findall(r"^\[data-theme", tokens, re.M))
-    n_color = len(re.findall(r"--sn-(?!fx-)[a-z][\w-]*:\s*#", tokens))
+    n_theme = len({m for m in re.findall(r"^\[data-theme[^\n{]*", tokens, re.M)})
+    # 色值数以第一套（01）为准：无障碍修正块会额外覆盖少量 on-* 值，不能混算
+    first_block = re.search(r'(?m)^\[data-theme="01"\]\s*\{\n(.*?)\n\}', tokens, re.S)
+    n_color = len(re.findall(r"--sn-(?!fx-)[a-z][\w-]*:\s*#", first_block.group(1))) if first_block else 0
     steps = [
         ("1", "tokens 抽取", ["--sn-background", "--sn-on-surface", "--sn-surface-container-high"],
-         f"{len(tokens.splitlines())} 行 · {n_theme} 套配色 · {n_color} 条色值声明"),
+         f"{len(tokens.splitlines())} 行 · {n_theme} 套配色 · {n_color} 色/套"),
         ("2", "base.css + 接 Tailwind", [], "色板指向 var(--sn-*)，旧 index.css 降级 legacy.css"),
         ("3", "12 个原子组件", [], "标记从 Stitch 页搬进 JSX，不重画"),
         ("4", "motion.ts + gsap", [], "极光 Canvas / 聚光灯卡 / 棱镜球 / 准星场 / 侘寂颗粒"),
