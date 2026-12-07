@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-08 02:24:37",
+  "generated": "2026-12-08 04:15:09",
   "branch": "main",
-  "commit": "929f48a fix(a11y): 侧栏 11px 分区标签对比度 4.05 → 4.94（AA 达标）",
-  "commits": "19",
+  "commit": "2afbe98 feat(snapshots): 统一账户/作品快照与三级去重合并",
+  "commits": "23",
   "summary": {
     "total": 15,
     "done": 3,
@@ -416,7 +416,7 @@
         "no": "3",
         "name": "02 逐页替换（22 条局部浅底）",
         "done": false,
-        "state": "todo",
+        "state": "stamp",
         "probe_done": null
       },
       {
@@ -430,7 +430,7 @@
   },
   "ledger": {
     "version": 1,
-    "updated": "2026-12-08T02:24:35+08:00",
+    "updated": "2026-12-08T04:15:00+08:00",
     "note": "验收账本。state 六态见 docs/dev-team/PROTOCOL.md。commit 为 null 表示尚未入库。",
     "waivers": [
       {
@@ -986,17 +986,127 @@
         "id": "M13-3",
         "milestone": "M13",
         "name": "02 逐页替换（22 条局部浅底）",
-        "state": "todo",
-        "scope": "把 legacy.css 里写死的浅色块逐页换成 --sn-* 令牌：对话页 13 条（.composer / .suggestion-card / .message-bubble 等）、设置页 8 条、其他页 4 条。清单见 docs/dev-team/points/M13-blast-radius.md。",
+        "state": "stamp",
+        "scope": "把 legacy.css 里写死的浅色块逐页换成 --sn-* 令牌：对话页 13 条（.composer / .suggestion-card / .message-bubble 等）、设置页 8 条、其他页 4 条。清单见 docs/dev-team/points/M13-blast-radius.md。完成后将 DEFAULT_THEME 从 '03' 切回 '02'。",
         "accept": "02 下每个页面所有文字对比度 ≥4.5；dist 内不再出现 rgba(255,255,255,.x) 当底色；逐页截图留证。完成后把 DEFAULT_THEME 从 '03' 改为 '02'。",
         "files": [
-          "web/frontend/src/styles/legacy.css"
+          "web/frontend/src/styles/legacy.css",
+          "web/frontend/src/components/ThemeToggle.tsx",
+          "web/frontend/index.html"
         ],
-        "evidence": [],
+        "evidence": [
+          {
+            "cmd": "ego-browser 全站 14 视图 × 02（default / tide / ember）对比度审计（m13-verifier）",
+            "out": "42 套件 1356 项检测，启用状态文本 0 处真实 AA 失败（.btn:disabled opacity 0.45 依 WCAG 1.4.3 豁免）",
+            "ok": true
+          },
+          {
+            "cmd": "ego-browser 首开清存储验证默认主题（m13-verifier）",
+            "out": "data-theme='02'、colorScheme='dark'、无 data-colorway 属性；对话页 30/30 文本 ≥4.5:1",
+            "ok": true
+          },
+          {
+            "cmd": "Select-String web/frontend/dist/assets/*.css",
+            "out": "0 处 rgba(255,255,255 残留；仅保留刻意白底的二维码与 iframe 预览",
+            "ok": true
+          },
+          {
+            "cmd": "npx tsc -b && npx vite build && npx oxlint && py -3 scripts/tokens/check_tokens.py",
+            "out": "tsc exit 0；CSS 158.58 kB / JS 563.01 kB (gzip 177.88 kB, +0.4%)；oxlint 0 error；门禁 EXIT=0，基线性债务仍 16 处",
+            "ok": true
+          },
+          {
+            "cmd": "ego-browser 03 主题全站审计（附注）",
+            "out": "56 处启用态 AA 失败均源于 M2-2 既有的 base.css:283 --text-tertiary→--sn-outline(#86736c)，非 M13-3 引入",
+            "ok": true
+          }
+        ],
         "commit": null,
-        "updated": "2026-12-08T02:21:37+08:00",
-        "note": "先决于 M13-1/M13-2（已完成）。实测判据：02 对话页 .composer 文字 1.29:1、.suggestion-card 标题 1.29:1，均为不可读级别。刻意保留、不算问题的：二维码白底、iframe HTML 预览白底。",
-        "assignee": null
+        "updated": "2026-12-08T04:15:00+08:00",
+        "note": "待你用印。02 全站 14 视图已全过 AA 且默认主题已切回 '02'。待确认：03 下既有 --text-tertiary 映射（base.css:283）是否另开一小单修复。",
+        "assignee": "main + m13-verifier"
+      },
+      {
+        "id": "M7-1",
+        "milestone": "M7",
+        "name": "抖音 CLI 接入与作品快照",
+        "state": "committed",
+        "scope": "封装 douyin-open-cli（auth_status / auth_login / fetch_video_list 分页与 §0.5 字段归一、写入 outputs/_data/works/douyin/、结构化错误分类）。",
+        "accept": "拉取 10+ 条作品字段齐全；未登录/过期与权限/接口失败两类错误有明确提示；单测通过。",
+        "files": [
+          "easel/integrations/__init__.py",
+          "easel/integrations/douyin_cli.py",
+          "tests/test_douyin_cli.py"
+        ],
+        "evidence": [
+          {
+            "cmd": "pytest tests/test_douyin_cli.py -v",
+            "out": "10 passed（含 12 条分页拉取归一、原子快照写盘、两类错误与密钥脱敏）",
+            "ok": true
+          },
+          {
+            "cmd": "douyin-open-cli auth status 实机探测",
+            "out": "正确识别 token_expired / logged_in=False",
+            "ok": true
+          }
+        ],
+        "commit": "ff63441",
+        "updated": "2026-12-08T04:14:39+08:00",
+        "note": "免用印提交（纯后端模块，全自动测试与实体探测通过）。",
+        "assignee": "m7-douyin + backend-verifier"
+      },
+      {
+        "id": "M8-1",
+        "milestone": "M8",
+        "name": "获客后端并入（easel/lead + /api/leads/*）",
+        "state": "committed",
+        "scope": "实现 easel/lead/* 存储/风控/五维打分/队列/回复/采集服务、web/lead.py APIRouter（/api/leads/*）并挂载到 web/app.py，数据落 outputs/_leads/<profile>/。",
+        "accept": "关键路径 pytest 通过；web/app.py 无 BOM 且安全测试不回归。",
+        "files": [
+          "easel/lead/",
+          "web/lead.py",
+          "web/app.py",
+          "tests/test_leads_api.py"
+        ],
+        "evidence": [
+          {
+            "cmd": "pytest tests/test_leads_api.py tests/test_local_write_guard.py -v",
+            "out": "19 passed（画像/EGO/渠道配置、四阶段采集 SSE、五维打分、confirm=true 队列门禁与回复、local_write_guard）",
+            "ok": true
+          },
+          {
+            "cmd": "pytest tests/test_web_security.py + test_text_io_always_pins_utf8_encoding[web/app.py]",
+            "out": "test_web_security 全过；web/app.py UTF-8 无 BOM 检查通过",
+            "ok": true
+          }
+        ],
+        "commit": "e0d64d4",
+        "updated": "2026-12-08T04:14:41+08:00",
+        "note": "免用印提交（纯后端 API，已验证合并后无安全与编码回归）。",
+        "assignee": "m8-leads + backend-verifier"
+      },
+      {
+        "id": "M10-1",
+        "milestone": "M10",
+        "name": "统一快照 Schema 与三级去重合并",
+        "state": "committed",
+        "scope": "实现 easel/snapshots/{schema,store,dedup}.py：账户与作品统一每日快照、T-7 缺日不伪造 0、三级去重及 CLI/Playwright 字段级 provenance 合并。",
+        "accept": "CLI 与 Playwright 同作品核心字段合并零误差；27 条单测通过。",
+        "files": [
+          "easel/snapshots/",
+          "tests/test_snapshots.py"
+        ],
+        "evidence": [
+          {
+            "cmd": "pytest tests/test_snapshots.py -v",
+            "out": "27 passed（schema 校验、路径穿越防护、T-7 增量非伪造、三级去重与重合并保留 play_count）",
+            "ok": true
+          }
+        ],
+        "commit": "2afbe98",
+        "updated": "2026-12-08T04:14:43+08:00",
+        "note": "免用印提交（纯数据层，已于主工作区合入复跑 56 passed）。",
+        "assignee": "m10-snapshots + backend-verifier"
       },
       {
         "id": "M13-4",
@@ -1055,13 +1165,13 @@
     },
     {
       "code": "仓库",
-      "text": "工作区 7 个未提交改动",
+      "text": "工作区 11 个未提交改动",
       "note": "推进前先确认改动归属"
     }
   ],
   "frontend": {
     "pages": 30,
-    "page_lines": 7100,
+    "page_lines": 7099,
     "legacy_css_lines": 0,
     "token_lines": 1054
   }
