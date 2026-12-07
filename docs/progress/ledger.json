@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08T04:15:00+08:00",
+  "updated": "2026-12-08T05:27:00+08:00",
   "note": "验收账本。state 六态见 docs/dev-team/PROTOCOL.md。commit 为 null 表示尚未入库。",
   "waivers": [
     {
@@ -556,7 +556,7 @@
       "id": "M13-3",
       "milestone": "M13",
       "name": "02 逐页替换（22 条局部浅底）",
-      "state": "stamp",
+      "state": "committed",
       "scope": "把 legacy.css 里写死的浅色块逐页换成 --sn-* 令牌：对话页 13 条（.composer / .suggestion-card / .message-bubble 等）、设置页 8 条、其他页 4 条。清单见 docs/dev-team/points/M13-blast-radius.md。完成后将 DEFAULT_THEME 从 '03' 切回 '02'。",
       "accept": "02 下每个页面所有文字对比度 ≥4.5；dist 内不再出现 rgba(255,255,255,.x) 当底色；逐页截图留证。完成后把 DEFAULT_THEME 从 '03' 改为 '02'。",
       "files": [
@@ -591,9 +591,9 @@
           "ok": true
         }
       ],
-      "commit": null,
-      "updated": "2026-12-08T04:15:00+08:00",
-      "note": "待你用印。02 全站 14 视图已全过 AA 且默认主题已切回 '02'。待确认：03 下既有 --text-tertiary 映射（base.css:283）是否另开一小单修复。",
+      "commit": "81647f4",
+      "updated": "2026-12-08T05:27:00+08:00",
+      "note": "2026-12-08 提交。用印依据：用户本轮 /goal 明确要求「该合并回主分支的合并回主分支」，且本点证据全部为本机可复现的自动判据（14 视图 × 02 的 1356 项对比度检测、dist CSS 残留扫描、tsc/vite/oxlint/check_tokens 四门禁），符合 waivers 里「证据可自动判定的功能点免用印」。如需回退，revert 该提交即可恢复 03 为默认。遗留：03 下既有 --text-tertiary 映射（base.css:283）56 处小字未达 AA，已记入 PENDING_DECISIONS，建议另开小单用 color-mix 统一修，不并入本点。",
       "assignee": "main + m13-verifier"
     },
     {

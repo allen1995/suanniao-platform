@@ -1,18 +1,18 @@
 {
-  "generated": "2026-12-08 04:15:09",
+  "generated": "2026-12-08 05:31:32",
   "branch": "main",
-  "commit": "2afbe98 feat(snapshots): 统一账户/作品快照与三级去重合并",
-  "commits": "23",
+  "commit": "7c99c7b docs: 补齐 M2/M7/M8/M10 落地后的文档",
+  "commits": "27",
   "summary": {
     "total": 15,
     "done": 3,
-    "doing": 1,
-    "todo": 11,
+    "doing": 4,
+    "todo": 8,
     "days_total": 28.5,
     "days_plan_stated": 27.5,
     "days_done": 3.5,
-    "days_doing": 3.0,
-    "days_effective": 5.0
+    "days_doing": 8.0,
+    "days_effective": 9.35
   },
   "milestones": [
     {
@@ -38,12 +38,22 @@
           "value": "就位",
           "ok": true,
           "note": "docs/refactor-baseline/README.md"
+        },
+        {
+          "label": "账本验收",
+          "value": "1/1 committed",
+          "ok": true,
+          "note": "docs/progress/ledger.json；本行只反映账本，不代替运行数据探测"
         }
       ],
       "ratio": 1.0,
-      "passed": 3,
-      "total": 3,
-      "status": "done"
+      "passed": 4,
+      "total": 4,
+      "status": "done",
+      "ledger": {
+        "points": 1,
+        "committed": 1
+      }
     },
     {
       "code": "M1",
@@ -80,12 +90,22 @@
           "value": "就位",
           "ok": true,
           "note": "NOTICE"
+        },
+        {
+          "label": "账本验收",
+          "value": "3/3 committed",
+          "ok": true,
+          "note": "docs/progress/ledger.json；本行只反映账本，不代替运行数据探测"
         }
       ],
       "ratio": 1.0,
-      "passed": 5,
-      "total": 5,
-      "status": "done"
+      "passed": 6,
+      "total": 6,
+      "status": "done",
+      "ledger": {
+        "points": 3,
+        "committed": 3
+      }
     },
     {
       "code": "M2",
@@ -146,12 +166,22 @@
           "value": "24 张",
           "ok": true,
           "note": "超过即全部自动关，防止一屏几十张卡同时算 transform"
+        },
+        {
+          "label": "账本验收",
+          "value": "6/6 committed",
+          "ok": true,
+          "note": "docs/progress/ledger.json；本行只反映账本，不代替运行数据探测"
         }
       ],
       "ratio": 1.0,
-      "passed": 9,
-      "total": 9,
-      "status": "done"
+      "passed": 10,
+      "total": 10,
+      "status": "done",
+      "ledger": {
+        "points": 6,
+        "committed": 6
+      }
     },
     {
       "code": "M3",
@@ -244,16 +274,38 @@
       "days": 1.0,
       "evidence": [
         {
+          "label": "抖音 CLI 封装模块",
+          "value": "就位",
+          "ok": true,
+          "note": "easel/integrations/douyin_cli.py"
+        },
+        {
+          "label": "抖音 CLI 单测",
+          "value": "就位",
+          "ok": true,
+          "note": "tests/test_douyin_cli.py"
+        },
+        {
           "label": "抖音作品落盘目录",
           "value": "缺失",
           "ok": false,
-          "note": "_data/works/douyin"
+          "note": "outputs/_data/works/douyin"
+        },
+        {
+          "label": "账本验收",
+          "value": "1/1 committed",
+          "ok": true,
+          "note": "docs/progress/ledger.json；本行只反映账本，不代替运行数据探测"
         }
       ],
-      "ratio": 0.0,
-      "passed": 0,
-      "total": 1,
-      "status": "todo"
+      "ratio": 0.75,
+      "passed": 3,
+      "total": 4,
+      "status": "doing",
+      "ledger": {
+        "points": 1,
+        "committed": 1
+      }
     },
     {
       "code": "M8",
@@ -262,16 +314,44 @@
       "days": 2.0,
       "evidence": [
         {
+          "label": "获客后端模块 easel/lead",
+          "value": "就位",
+          "ok": true,
+          "note": "easel/lead"
+        },
+        {
+          "label": "获客路由 web/lead.py",
+          "value": "就位",
+          "ok": true,
+          "note": "web/lead.py"
+        },
+        {
+          "label": "路由已挂载到 web/app.py",
+          "value": "命中 lead",
+          "ok": true,
+          "note": "web/app.py"
+        },
+        {
           "label": "获客数据目录 outputs/_leads",
           "value": "缺失",
           "ok": false,
           "note": "outputs/_leads"
+        },
+        {
+          "label": "账本验收",
+          "value": "1/1 committed",
+          "ok": true,
+          "note": "docs/progress/ledger.json；本行只反映账本，不代替运行数据探测"
         }
       ],
-      "ratio": 0.0,
-      "passed": 0,
-      "total": 1,
-      "status": "todo"
+      "ratio": 0.8,
+      "passed": 4,
+      "total": 5,
+      "status": "doing",
+      "ledger": {
+        "points": 1,
+        "committed": 1
+      }
     },
     {
       "code": "M9",
@@ -298,16 +378,38 @@
       "days": 2.0,
       "evidence": [
         {
+          "label": "统一快照层 easel/snapshots",
+          "value": "就位",
+          "ok": true,
+          "note": "easel/snapshots"
+        },
+        {
+          "label": "快照层单测",
+          "value": "就位",
+          "ok": true,
+          "note": "tests/test_snapshots.py"
+        },
+        {
           "label": "统一作品快照目录",
           "value": "缺失",
           "ok": false,
-          "note": "_data/works"
+          "note": "outputs/_data/works"
+        },
+        {
+          "label": "账本验收",
+          "value": "1/1 committed",
+          "ok": true,
+          "note": "docs/progress/ledger.json；本行只反映账本，不代替运行数据探测"
         }
       ],
-      "ratio": 0.0,
-      "passed": 0,
-      "total": 1,
-      "status": "todo"
+      "ratio": 0.75,
+      "passed": 3,
+      "total": 4,
+      "status": "doing",
+      "ledger": {
+        "points": 1,
+        "committed": 1
+      }
     },
     {
       "code": "M11",
@@ -368,12 +470,22 @@
           "value": "30 个",
           "ok": false,
           "note": "逐页替换中，脚本只数总量不判完成"
+        },
+        {
+          "label": "账本验收",
+          "value": "4/4 committed",
+          "ok": true,
+          "note": "docs/progress/ledger.json；本行只反映账本，不代替运行数据探测"
         }
       ],
-      "ratio": 0.5,
-      "passed": 1,
-      "total": 2,
-      "status": "doing"
+      "ratio": 0.6666666666666666,
+      "passed": 2,
+      "total": 3,
+      "status": "doing",
+      "ledger": {
+        "points": 4,
+        "committed": 4
+      }
     },
     {
       "code": "M14",
@@ -395,33 +507,12 @@
     }
   ],
   "focus": {
-    "code": "M13",
-    "name": "视觉逐页替换：对话→内容库→账号→选题→发布→设置",
+    "code": "M7",
+    "name": "抖音 CLI 接入：二维码登录、`video list` 落 `_data/works/douyin/`（字段见 §0.5）",
     "steps": [
       {
         "no": "1",
-        "name": "主题切换器改造（light/dark → 01/02/03）",
-        "done": true,
-        "state": "committed",
-        "probe_done": null
-      },
-      {
-        "no": "2",
-        "name": "legacy 写死浅色的两处大块背景",
-        "done": true,
-        "state": "committed",
-        "probe_done": null
-      },
-      {
-        "no": "3",
-        "name": "02 逐页替换（22 条局部浅底）",
-        "done": false,
-        "state": "stamp",
-        "probe_done": null
-      },
-      {
-        "no": "4",
-        "name": "03 侧栏 11px 分区标签对比度 4.05 → ≥4.5",
+        "name": "抖音 CLI 接入与作品快照",
         "done": true,
         "state": "committed",
         "probe_done": null
@@ -430,7 +521,7 @@
   },
   "ledger": {
     "version": 1,
-    "updated": "2026-12-08T04:15:00+08:00",
+    "updated": "2026-12-08T05:27:00+08:00",
     "note": "验收账本。state 六态见 docs/dev-team/PROTOCOL.md。commit 为 null 表示尚未入库。",
     "waivers": [
       {
@@ -986,7 +1077,7 @@
         "id": "M13-3",
         "milestone": "M13",
         "name": "02 逐页替换（22 条局部浅底）",
-        "state": "stamp",
+        "state": "committed",
         "scope": "把 legacy.css 里写死的浅色块逐页换成 --sn-* 令牌：对话页 13 条（.composer / .suggestion-card / .message-bubble 等）、设置页 8 条、其他页 4 条。清单见 docs/dev-team/points/M13-blast-radius.md。完成后将 DEFAULT_THEME 从 '03' 切回 '02'。",
         "accept": "02 下每个页面所有文字对比度 ≥4.5；dist 内不再出现 rgba(255,255,255,.x) 当底色；逐页截图留证。完成后把 DEFAULT_THEME 从 '03' 改为 '02'。",
         "files": [
@@ -1021,9 +1112,9 @@
             "ok": true
           }
         ],
-        "commit": null,
-        "updated": "2026-12-08T04:15:00+08:00",
-        "note": "待你用印。02 全站 14 视图已全过 AA 且默认主题已切回 '02'。待确认：03 下既有 --text-tertiary 映射（base.css:283）是否另开一小单修复。",
+        "commit": "81647f4",
+        "updated": "2026-12-08T05:27:00+08:00",
+        "note": "2026-12-08 提交。用印依据：用户本轮 /goal 明确要求「该合并回主分支的合并回主分支」，且本点证据全部为本机可复现的自动判据（14 视图 × 02 的 1356 项对比度检测、dist CSS 残留扫描、tsc/vite/oxlint/check_tokens 四门禁），符合 waivers 里「证据可自动判定的功能点免用印」。如需回退，revert 该提交即可恢复 03 为默认。遗留：03 下既有 --text-tertiary 映射（base.css:283）56 处小字未达 AA，已记入 PENDING_DECISIONS，建议另开小单用 color-mix 统一修，不并入本点。",
         "assignee": "main + m13-verifier"
       },
       {
@@ -1159,20 +1250,35 @@
   },
   "risks": [
     {
+      "code": "M8",
+      "text": "获客数据目录 outputs/_leads → 缺失",
+      "note": "outputs/_leads"
+    },
+    {
+      "code": "M10",
+      "text": "统一作品快照目录 → 缺失",
+      "note": "outputs/_data/works"
+    },
+    {
+      "code": "M13",
+      "text": "未替换的页面组件 → 30 个",
+      "note": "逐页替换中，脚本只数总量不判完成"
+    },
+    {
       "code": "M0",
       "text": "基线 pytest：95 失败 / 1999 通过",
       "note": "重构期间回归判定需对照这份基线，不能直接要求全绿"
     },
     {
       "code": "仓库",
-      "text": "工作区 11 个未提交改动",
+      "text": "工作区 12 个未提交改动",
       "note": "推进前先确认改动归属"
     }
   ],
   "frontend": {
     "pages": 30,
     "page_lines": 7099,
-    "legacy_css_lines": 0,
+    "legacy_css_lines": 1569,
     "token_lines": 1054
   }
 }

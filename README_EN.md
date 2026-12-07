@@ -44,6 +44,19 @@ the next round of creation.
 attribution. Ten platforms are supported for login, adaptation and publishing: Xiaohongshu, Douyin,
 Kuaishou, Zhihu, Bilibili, WeChat Channels, WeChat Official Accounts, X, Juejin and Toutiao.
 
+Beyond the skills, the platform itself ships:
+
+- **Design system** — `--sn-*` tokens in one file, three themes (`01`/`02`/`03`) × four colorways,
+  Tailwind v4 on top of a `legacy.css` compatibility layer, and a token gate that fails the build on
+  new bare colour values.
+- **Component and motion layer** — 12 atomic components driven only by `variant`/`size`/`tone`
+  (`Card` carries `tilt`/`depth`), plus a single GSAP entry point (`lib/motion.ts`) that honours
+  `prefers-reduced-motion`. 3D cards and 3D type are pure CSS — no WebGL.
+- **Lead engine** — crawl → risk screen → five-dimension score → queue → reply draft, served under
+  `/api/leads/*`, data in `outputs/_leads/<profile>/`.
+- **Data ingestion** — Douyin open CLI for works and four engagement metrics, with a shared snapshot
+  layer that dedupes at three levels and tags every field with its source.
+
 See the [capability map](docs/skill-function-mapping.md) for the full list.
 
 ## Quick start
