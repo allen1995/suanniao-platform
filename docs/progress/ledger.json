@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-08T01:10:00+08:00",
+  "updated": "2026-12-08T01:50:00+08:00",
   "note": "验收账本。state 六态见 docs/dev-team/PROTOCOL.md。commit 为 null 表示尚未入库。",
   "waivers": [
     {
@@ -414,34 +414,37 @@
       "id": "M13-1",
       "milestone": "M13",
       "name": "主题切换器改造（light/dark → 01/02/03）",
-      "state": "todo",
-      "scope": "ThemeToggle 从 light/dark 改成 01/02/03 + colorway；tokens 生成器给 aurora 加 :root 默认档（:root, [data-theme=\"02\"]）",
-      "accept": "切主题后全站 47 个 sn 色值非空；无 data-theme 时落到 aurora；旧 light/dark 键值有迁移或弃用说明",
+      "state": "doing",
+      "scope": "主题切换器从 light/dark 改为 01/02/03 三套 + 02 的 5 个 colorway；index.html 静态默认 + 预渲染校验与旧值迁移；退役 theme.css 的 :root[data-theme=dark] 整块",
+      "accept": "data-theme 恒为 01/02/03 之一；--sn-* 永不为空；切主题后 .sidebar 与 .main-content 底色随主题变化；刷新后保持；旧值 light→03 / dark→02 迁移生效",
       "files": [
+        "web/frontend/index.html",
         "web/frontend/src/components/ThemeToggle.tsx",
-        "scripts/tokens/gen_tokens.py",
-        "web/frontend/src/styles/tokens.css"
+        "web/frontend/src/styles/theme-switcher.css",
+        "web/frontend/src/index.css",
+        "web/frontend/src/styles/theme.css"
       ],
       "evidence": [],
       "commit": null,
-      "updated": "2026-12-07T22:45:00+08:00",
-      "note": "M2-2 复验时发现的冲突：ThemeToggle:24 把 data-theme 设为 light/dark，与 tokens 的 01/02/03 选择器对不上；tokens.css 无 :root 默认档，未设主题时 sn 变量全空。当前靠 legacy 兜底所以旧页面正常，但新主题无法通过 UI 启用。"
+      "updated": "2026-12-08T01:50:00+08:00",
+      "note": "缺陷不只是\"切换器不好用\"：初始访问时 index.html 写 light/dark，而 tokens.css 只认 01/02/03、:root 又无颜色兜底，全部 --sn-* 失效；界面看着是浅色是因为 legacy.css 自己的 :root 兜住了。默认主题暂定 03（见 docs/dev-team/points/M13-blast-radius.md：直接切 02 会让侧栏与全部主内容页对比度降到约 1.15:1）；DEFAULT_THEME 留成单一常量，M13 逐页替换完成后改成 02。",
+      "assignee": "theming"
     },
     {
       "id": "M13-2",
       "milestone": "M13",
       "name": "legacy 写死浅色的两处大块背景",
-      "state": "todo",
-      "scope": ".sidebar 的 linear-gradient(#f1f1f3…) 与 .main-content 的 radial-gradient(… #fff) 在深色主题下导致浅字落浅底",
-      "accept": "切到 01/02/03 任意主题，侧栏与主区背景走 sn 令牌，正文对比度 ≥4.5:1",
+      "state": "doing",
+      "scope": "legacy.css 三处全页外壳写死浅色改为令牌驱动：.sidebar(92) / .main-content,.page-host(219-226) / .chat-page(364-371)",
+      "accept": "三处背景只由 --sn-* 或 color-mix(令牌) 构成，无任何裸色值；切换主题时实际底色随主题变化",
       "files": [
-        "web/frontend/src/styles/legacy.css",
-        "web/frontend/src/styles/base.css"
+        "web/frontend/src/styles/legacy.css"
       ],
       "evidence": [],
       "commit": null,
-      "updated": "2026-12-07T22:45:00+08:00",
-      "note": "M2-2 的 app-theme02.png 已复现。修法属 M13 逐块删除 legacy，不在 M2-2 范围。"
+      "updated": "2026-12-08T01:50:00+08:00",
+      "note": "这三处是翻主题后全站不可读的根因（叠 02 的 --text:#e4dfff 后约 1.15:1），也是唯一属于\"外壳\"级的阻断。其余 25 条阻断是页面内部，归 M13 逐页替换。完整清单见 docs/dev-team/points/M13-blast-radius.md。",
+      "assignee": "theming"
     },
     {
       "id": "M2-6",

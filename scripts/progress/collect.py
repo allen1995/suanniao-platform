@@ -346,13 +346,13 @@ def m2_steps() -> list[dict]:
 
 
 # ---------------------------------------------------------------- 风险
-def risks(ms: list[dict], base: dict) -> list[dict]:
-    """未通过项。M2 的已在右侧「焦点」面板逐条列出，这里不重复。"""
+def risks(ms: list[dict], base: dict, focus_code: str = "") -> list[dict]:
+    """未通过项。当前焦点里程碑的已在右侧「焦点」面板逐条列出，这里不重复。"""
     out = []
     for m in ms:
         # 只列「进行中」的未通过项：未开始的里程碑本来就全未通过，列出来只是噪音。
-        # M2 的已在右侧「焦点」面板逐条展开，这里不重复。
-        if m["status"] != "doing" or m["code"] == "M2":
+        # 焦点里程碑的已在右侧「焦点」面板逐条展开，这里不重复。
+        if m["status"] != "doing" or m["code"] == focus_code:
             continue
         for e in m["evidence"]:
             if not e["ok"]:
@@ -374,16 +374,42 @@ def risks(ms: list[dict], base: dict) -> list[dict]:
     return out
 
 
-def focus_block() -> dict:
-    """M2 当前焦点。
+def focus_block(ms: list[dict] | None = None) -> dict:
+    """当前焦点里程碑。
 
     步骤是否算「完成」以账本为准，不以文件是否存在为准 ——
     文件在但没验收通过（例如 base.css 写完、Tailwind 间距类还失效），
     看板上不能显示成绿勾，否则账本和看板会各说一套。
+
+    焦点不写死 M2：M2 完成后它仍是「焦点」就失去意义了。改为按里程碑状态
+    取第一个 doing（没有则第一个 todo），步骤取该里程碑在账本里的点。
+    M2 有方案文档里的步骤分解，优先用它；其它里程碑只有账本点。
     """
-    steps = m2_steps()
     led = load_ledger()
     by_id = {p.get("id"): p for p in led.get("points", [])}
+
+    m2_done = bool(ms) and all(m["status"] == "done" for m in ms if m["code"] == "M2")
+    if m2_done or not ms:
+        # 选下一个要做的里程碑：先 doing，再 todo，按阶段顺序
+        target = next((m for m in ms if m["status"] == "doing"), None) \
+            or next((m for m in ms if m["status"] == "todo"), None)
+        if not target:
+            return {"code": "", "name": "全部完成", "steps": []}
+        pts = sorted((p for p in led.get("points", []) if p.get("milestone") == target["code"]),
+                     key=lambda x: x.get("id", ""))
+        steps = [{
+            "no": p["id"].split("-", 1)[1],
+            "name": p.get("name", ""),
+            "done": p.get("state") == "committed",
+            "state": p.get("state", "todo"),
+            "probe_done": None,
+        } for p in pts]
+        if not steps:
+            steps = [{"no": "—", "name": "该里程碑尚无账本点（按探测器结果推进）",
+                      "done": target["status"] == "done", "state": target["status"], "probe_done": None}]
+        return {"code": target["code"], "name": target.get("scope", ""), "steps": steps}
+
+    steps = m2_steps()
     mapped = set()
     for s in steps:
         s["probe_done"] = s["done"]
@@ -454,6 +480,8 @@ def build() -> dict:
     if mm:
         stated = float(mm.group(1))
 
+    _fb = focus_block(ms)
+
     return {
         "generated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "branch": git("rev-parse", "--abbrev-ref", "HEAD") or "—",
@@ -471,9 +499,9 @@ def build() -> dict:
             "days_effective": round(eff, 2),
         },
         "milestones": ms,
-        "focus": focus_block(),
+        "focus": _fb,
         "ledger": load_ledger(),
-        "risks": risks(ms, base),
+        "risks": risks(ms, base, _fb.get("code", "")),
         "frontend": {
             "pages": len(list((ROOT / "web/frontend/src/components").glob("*.tsx"))),
             "page_lines": sum(len(read(f"web/frontend/src/components/{p.name}").splitlines())
@@ -976,7 +1004,8 @@ def main() -> int:
     print(f"  commit  {data['commit']}")
     print(f"  里程碑  {s['done']} 完成 / {s['doing']} 进行 / {s['todo']} 未开始")
     print(f"  工作量  {s['days_effective']} d / {s['days_total']} d（按证据通过比例折算）")
-    print(f"  M2      {sum(1 for x in data['focus']['steps'] if x['done'])}/{len(data['focus']['steps'])} 步")
+    _f = data["focus"]
+    print(f"  {_f['code'] or '—':<7} {sum(1 for x in _f['steps'] if x['done'])}/{len(_f['steps'])} 步（焦点）")
     print(f"  待处理  {len(data['risks'])} 项")
     print(f"  → {(OUT / 'board.html').relative_to(ROOT)}")
     return 0
