@@ -1,0 +1,179 @@
+/* =====================================================================
+ * 蒜鸟自媒体平台 · 主题切换器（M13-1）
+ *
+ * 从 theme.css 迁出的 .theme-toggle 样式 + 新增的三主题浮层。
+ * 装进 layer(components)：排在 compat / legacy 之后，旧样式压不过它。
+ *
+ * 颜色一律走 --sn-* 令牌，没有裸色值：
+ *   - 浮层自身配色取当前主题的 surface-container-high 阶梯；
+ *   - 每个色点自己带 data-theme（/ data-colorway），于是色点取到的是
+ *     「它所代表的那套主题」的 primary-container，而不是当前主题的，
+ *     这样三个选项的色点互不相同，且不需要写死任何十六进制。
+ * ===================================================================== */
+
+.theme-switcher {
+  position: relative;
+  display: flex;
+  margin-left: auto;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border: none;
+  border-radius: var(--radius, var(--sn-radius-lg));
+  background: transparent;
+  color: var(--sn-on-surface-variant);
+  cursor: pointer;
+  transition: background var(--sn-t-fast) var(--sn-ease), color var(--sn-t-fast) var(--sn-ease);
+}
+.theme-toggle:hover {
+  background: var(--sn-surface-container-high);
+  color: var(--sn-on-surface);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--sn-primary);
+  outline-offset: 2px;
+}
+.theme-toggle[aria-expanded='true'] {
+  background: var(--sn-surface-container-high);
+  color: var(--sn-on-surface);
+}
+
+/* ---------- 浮层 ---------- */
+.theme-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: var(--sn-z-sticky);
+  width: 236px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--sn-surface-container-high);
+  border: 1px solid var(--sn-outline-variant);
+  border-radius: var(--sn-radius-xl);
+  box-shadow: var(--shadow-md);
+  animation: theme-menu-in var(--sn-t-base) var(--sn-ease);
+}
+
+@keyframes theme-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.theme-menu__label {
+  padding: 5px 8px 2px;
+  font-size: var(--sn-type-label-sm-size);
+  font-weight: var(--sn-type-label-sm-weight);
+  letter-spacing: 0.06em;
+  color: var(--sn-outline);
+}
+
+/* ---------- 主题项 ---------- */
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 8px;
+  border: none;
+  border-radius: var(--sn-radius-lg);
+  background: transparent;
+  color: var(--sn-on-surface-variant);
+  font-size: var(--sn-type-body-sm-size);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--sn-t-fast) var(--sn-ease), color var(--sn-t-fast) var(--sn-ease);
+}
+.theme-option:hover,
+.theme-option:focus-visible {
+  background: var(--sn-surface-container-highest);
+  color: var(--sn-on-surface);
+  outline: none;
+}
+.theme-option[aria-checked='true'] {
+  background: var(--sn-surface-container-highest);
+  color: var(--sn-on-surface);
+}
+.theme-option__swatch {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  border-radius: var(--sn-radius-full);
+  background: var(--sn-primary-container);
+  box-shadow: inset 0 0 0 1px var(--sn-outline-variant);
+}
+.theme-option__name { flex: 1; }
+.theme-option__check {
+  width: 14px;
+  flex: none;
+  text-align: center;
+  color: var(--sn-primary);
+  font-size: var(--sn-type-label-md-size);
+}
+
+/* ---------- 02 配色行 ---------- */
+.theme-menu__way {
+  margin-top: 4px;
+  padding-top: 2px;
+  border-top: 1px solid var(--sn-outline-variant);
+}
+
+.theme-way-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  padding: 2px 2px 4px;
+}
+
+.theme-way {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 2px 5px;
+  border: 1px solid transparent;
+  border-radius: var(--sn-radius-lg);
+  background: transparent;
+  color: var(--sn-on-surface-variant);
+  font-size: var(--sn-type-label-sm-size);
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background var(--sn-t-fast) var(--sn-ease), border-color var(--sn-t-fast) var(--sn-ease);
+}
+.theme-way:hover,
+.theme-way:focus-visible {
+  background: var(--sn-surface-container-highest);
+  color: var(--sn-on-surface);
+  outline: none;
+}
+.theme-way[aria-checked='true'] {
+  border-color: var(--sn-outline);
+  background: var(--sn-surface-container-highest);
+  color: var(--sn-on-surface);
+}
+.theme-way__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--sn-radius-full);
+  background: var(--sn-primary-container);
+  box-shadow: inset 0 0 0 1px var(--sn-outline-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-option,
+  .theme-way { transition: none; }
+  .theme-menu { animation: none; }
+}

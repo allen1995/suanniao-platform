@@ -1,17 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="03">
   <head>
     <meta charset="UTF-8" />
     <script>
       // Apply the saved theme before styles load to avoid a bright flash on reload.
+      // Only 01 / 02 / 03 are valid (see src/styles/tokens.css); the previous
+      // light/dark values are migrated in place so the write happens once.
+      // DEFAULT = '03', must stay in sync with DEFAULT_THEME in ThemeToggle.tsx.
       (function () {
-        var theme;
-        try { theme = localStorage.getItem('easel_theme'); } catch (_) { /* Storage may be unavailable. */ }
-        if (theme !== 'light' && theme !== 'dark') {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var DEFAULT = '03';
+        var SCHEME = { '01': 'dark', '02': 'dark', '03': 'light' };
+        var WAYS = ['tide', 'ember', 'silver', 'moss'];
+        var root = document.documentElement;
+        var theme = null;
+        var way = null;
+        try {
+          theme = localStorage.getItem('easel_theme');
+          if (theme === 'light') {
+            theme = '03';
+            try { localStorage.setItem('easel_theme', '03'); } catch (_) { /* ignore */ }
+          } else if (theme === 'dark') {
+            theme = '02';
+            try { localStorage.setItem('easel_theme', '02'); } catch (_) { /* ignore */ }
+          }
+        } catch (_) { /* Storage may be unavailable. */ }
+        if (!Object.prototype.hasOwnProperty.call(SCHEME, theme)) theme = DEFAULT;
+        root.dataset.theme = theme;
+        // colorway only exists on 02: other themes must not keep a stale value,
+        // and an empty string would match [data-colorway=""] — remove it instead.
+        if (theme === '02') {
+          try { way = localStorage.getItem('easel_colorway'); } catch (_) { /* ignore */ }
+          if (WAYS.indexOf(way) === -1) root.removeAttribute('data-colorway');
+          else root.dataset.colorway = way;
+        } else {
+          root.removeAttribute('data-colorway');
         }
-        document.documentElement.dataset.theme = theme;
-        document.documentElement.style.colorScheme = theme;
+        root.style.colorScheme = SCHEME[theme];
       })();
     </script>
     <script>

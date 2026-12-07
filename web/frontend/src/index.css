@@ -9,11 +9,13 @@
  * 4. tokens.css    M2-1 生成的 sn 设计令牌（自动生成，勿手改）
  * 5. base.css      reset + 排版（layer base）+ Tailwind @theme + 兼容桥（layer compat）
  * 6. legacy.css    旧全局样式（1525 行，逐字未改，仅从 index.css 改名）→ layer legacy
- * 7. theme.css     旧 light/dark 主题覆盖层，随 legacy 一起待废 → layer legacy
+ * 7. theme-switcher.css 三主题切换器（.theme-switcher / .theme-menu）→ layer components
+ *                  （上一代的 theme.css 已随 M13 退役，light/dark 覆盖层删除）
  *
  * 层序：theme < base < legacy < compat < components < utilities
  *       base 在 legacy 之前 → 旧 reset 继续赢，旧页面零位移；
  *       compat 在 legacy 之后 → 兼容桥压得过 legacy 自带的 :root；
+ *       components 在 compat 之后 → 切换器样式压得过全部旧样式；
  *       utilities 最后 → 原子类压得过 legacy。
  * dropdown.css 也一起装进 layer(legacy)：它原本与 legacy.css 同为无层级、且
  * 在 legacy.css 之前导入，装进同一层后相对顺序不变（零观感变化），但不再
@@ -28,4 +30,4 @@
 @import './styles/tokens.css';
 @import './styles/base.css';
 @import './styles/legacy.css' layer(legacy);
-@import './styles/theme.css' layer(legacy);
+@import './styles/theme-switcher.css' layer(components);
