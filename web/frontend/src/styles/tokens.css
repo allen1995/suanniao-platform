@@ -1,0 +1,1054 @@
+/* =====================================================================
+ * 蒜鸟自媒体平台 · 设计令牌（自动生成，勿手改）
+ *
+ * 来源：docs/stitch-design/v3/ 的 13 个 Stitch 原型，内联 tailwind.config
+ * 生成：python scripts/tokens/gen_tokens.py
+ * 主题：01 酸性金属 / 02 弥散光影（默认 aurora + 4 套配色）/ 03 东方侘寂
+ *
+ * 命名沿用原型里的 Material 3 语义名（background / on-surface /
+ * surface-container-high …），加 sn- 前缀避免与旧样式冲突。
+ *
+ * 特效层参数（motion.ts 使用）：
+ *   --sn-fx-bg     ：画布底色，取自原型 <html data-fx-bg>
+ *   --sn-fx-accent ：单色主题（01/03）光源色，按 primary-container 派生；
+ *                    01 的 primary-container #caf300 与原型的 data-fx-accent 一致
+ *   --sn-fx-c1..c4 ：仅 02 弥散光影定义，极光四色，取自原型 data-fx-cols
+ *
+ * 主题切换：<html data-theme="02" data-colorway="tide">;
+ * 02 的 aurora 挂在 [data-theme="02"] 上作为默认档，未设 colorway 也有效。
+ * ===================================================================== */
+
+/* ---------- 半径：13 页完全一致 ---------- */
+:root {
+  --sn-radius: 0.25rem;
+  --sn-radius-lg: 0.5rem;
+  --sn-radius-xl: 0.75rem;
+  --sn-radius-full: 9999px;
+
+  /* 动效时长：组件与 motion.ts 共用 */
+  --sn-t-fast: 140ms;
+  --sn-t-base: 240ms;
+  --sn-t-slow: 420ms;
+  --sn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* 层级 */
+  --sn-z-canvas: 0;
+  --sn-z-sticky: 100;
+  --sn-z-overlay: 900;
+  --sn-z-toast: 1000;
+}
+
+/* =====================================================================
+ * 01 酸性金属
+ * 源：01-acid-酸性金属.html
+ * ===================================================================== */
+[data-theme="01"] {
+  color-scheme: dark;
+
+  /* 色板 */
+  --sn-background: #131313;
+  --sn-error: #ffb4ab;
+  --sn-error-container: #93000a;
+  --sn-inverse-on-surface: #313030;
+  --sn-inverse-primary: #536600;
+  --sn-inverse-surface: #e5e2e1;
+  --sn-on-background: #e5e2e1;
+  --sn-on-error: #690005;
+  --sn-on-error-container: #ffdad6;
+  --sn-on-primary: #2a3400;
+  --sn-on-primary-container: #596c00;
+  --sn-on-primary-fixed: #171e00;
+  --sn-on-primary-fixed-variant: #3e4c00;
+  --sn-on-secondary: #67001e;
+  --sn-on-secondary-container: #fff6f6;
+  --sn-on-secondary-fixed: #40000f;
+  --sn-on-secondary-fixed-variant: #91002e;
+  --sn-on-surface: #e5e2e1;
+  --sn-on-surface-variant: #c5c9ac;
+  --sn-on-tertiary: #1b343d;
+  --sn-on-tertiary-container: #506873;
+  --sn-on-tertiary-fixed: #041e28;
+  --sn-on-tertiary-fixed-variant: #324a54;
+  --sn-outline: #8f9378;
+  --sn-outline-variant: #444932;
+  --sn-primary: #ffffff;
+  --sn-primary-container: #caf300;
+  --sn-primary-fixed: #caf300;
+  --sn-primary-fixed-dim: #b0d500;
+  --sn-secondary: #ffb2b9;
+  --sn-secondary-container: #e2044d;
+  --sn-secondary-fixed: #ffdadc;
+  --sn-secondary-fixed-dim: #ffb2b9;
+  --sn-surface: #131313;
+  --sn-surface-bright: #3a3939;
+  --sn-surface-container: #201f1f;
+  --sn-surface-container-high: #2a2a2a;
+  --sn-surface-container-highest: #353534;
+  --sn-surface-container-low: #1c1b1b;
+  --sn-surface-container-lowest: #0e0e0e;
+  --sn-surface-dim: #131313;
+  --sn-surface-tint: #b0d500;
+  --sn-surface-variant: #353534;
+  --sn-tertiary: #ffffff;
+  --sn-tertiary-container: #cde7f3;
+  --sn-tertiary-fixed: #cde7f3;
+  --sn-tertiary-fixed-dim: #b1cad7;
+
+  /* 特效层参数（见文件头说明） */
+  --sn-fx-bg: #131313;
+  --sn-fx-accent: #caf300;
+
+  /* 间距 */
+  --sn-space-xs: 0.25rem;
+  --sn-space-sm: 0.5rem;
+  --sn-space-md: 1rem;
+  --sn-space-lg: 1.5rem;
+  --sn-space-xl: 2.5rem;
+  --sn-gutter: 1rem;
+  --sn-margin: 1.5rem;
+
+  /* 字体栈 */
+  --sn-font-display: Space Grotesk;
+  --sn-font-body: Inter;
+  --sn-font-mono: JetBrains Mono;
+
+  /* 字号：size / line-height / tracking / weight */
+  --sn-type-display-lg-size: 56px;
+  --sn-type-display-lg-lh: 60px;
+  --sn-type-display-lg-ls: -0.03em;
+  --sn-type-display-lg-weight: 700;
+  --sn-type-display-lg-mobile-size: 36px;
+  --sn-type-display-lg-mobile-lh: 40px;
+  --sn-type-display-lg-mobile-ls: -0.02em;
+  --sn-type-display-lg-mobile-weight: 700;
+  --sn-type-headline-lg-size: 36px;
+  --sn-type-headline-lg-lh: 42px;
+  --sn-type-headline-lg-ls: -0.02em;
+  --sn-type-headline-lg-weight: 700;
+  --sn-type-headline-lg-mobile-size: 28px;
+  --sn-type-headline-lg-mobile-lh: 34px;
+  --sn-type-headline-lg-mobile-ls: -0.02em;
+  --sn-type-headline-lg-mobile-weight: 700;
+  --sn-type-headline-md-size: 24px;
+  --sn-type-headline-md-lh: 30px;
+  --sn-type-headline-md-ls: -0.01em;
+  --sn-type-headline-md-weight: 700;
+  --sn-type-headline-sm-size: 18px;
+  --sn-type-headline-sm-lh: 24px;
+  --sn-type-headline-sm-ls: -0.01em;
+  --sn-type-headline-sm-weight: 700;
+  --sn-type-body-lg-size: 16px;
+  --sn-type-body-lg-lh: 24px;
+  --sn-type-body-lg-ls: normal;
+  --sn-type-body-lg-weight: 400;
+  --sn-type-body-md-size: 14px;
+  --sn-type-body-md-lh: 20px;
+  --sn-type-body-md-ls: normal;
+  --sn-type-body-md-weight: 400;
+  --sn-type-body-sm-size: 12px;
+  --sn-type-body-sm-lh: 18px;
+  --sn-type-body-sm-ls: normal;
+  --sn-type-body-sm-weight: 400;
+  --sn-type-label-lg-size: 14px;
+  --sn-type-label-lg-lh: 20px;
+  --sn-type-label-lg-ls: 0.04em;
+  --sn-type-label-lg-weight: 500;
+  --sn-type-label-md-size: 12px;
+  --sn-type-label-md-lh: 16px;
+  --sn-type-label-md-ls: 0.05em;
+  --sn-type-label-md-weight: 500;
+  --sn-type-label-sm-size: 11px;
+  --sn-type-label-sm-lh: 14px;
+  --sn-type-label-sm-ls: 0.06em;
+  --sn-type-label-sm-weight: 500;
+  /* metric-lg ← 该主题未定义，回退 headline-lg */
+  --sn-type-metric-lg-size: 36px;
+  --sn-type-metric-lg-lh: 42px;
+  --sn-type-metric-lg-ls: -0.02em;
+  --sn-type-metric-lg-weight: 700;
+  /* metric-md ← 该主题未定义，回退 headline-sm */
+  --sn-type-metric-md-size: 18px;
+  --sn-type-metric-md-lh: 24px;
+  --sn-type-metric-md-ls: -0.01em;
+  --sn-type-metric-md-weight: 700;
+}
+
+/* =====================================================================
+ * 02 弥散光影 · 极光蓝紫（默认档）
+ * 源：02-aurora-极光蓝紫.html
+ * ===================================================================== */
+[data-theme="02"] {
+  color-scheme: dark;
+
+  /* 色板 */
+  --sn-background: #0F0C29;
+  --sn-error: #ffb4ab;
+  --sn-error-container: #93000a;
+  --sn-inverse-on-surface: #302d4b;
+  --sn-inverse-primary: #00668a;
+  --sn-inverse-surface: #e4dfff;
+  --sn-on-background: #e4dfff;
+  --sn-on-error: #690005;
+  --sn-on-error-container: #ffdad6;
+  --sn-on-primary: #00354a;
+  --sn-on-primary-container: #004965;
+  --sn-on-primary-fixed: #001e2c;
+  --sn-on-primary-fixed-variant: #004c69;
+  --sn-on-secondary: #65002e;
+  --sn-on-secondary-container: #ffc0cf;
+  --sn-on-secondary-fixed: #3f001a;
+  --sn-on-secondary-fixed-variant: #8f0043;
+  --sn-on-surface: #e4dfff;
+  --sn-on-surface-variant: #bdc8d1;
+  --sn-on-tertiary: #3f008d;
+  --sn-on-tertiary-container: #5700be;
+  --sn-on-tertiary-fixed: #250059;
+  --sn-on-tertiary-fixed-variant: #5b00c5;
+  --sn-outline: #87929a;
+  --sn-outline-variant: #3e484f;
+  --sn-primary: #8ed5ff;
+  --sn-primary-container: #38bdf8;
+  --sn-primary-fixed: #c4e7ff;
+  --sn-primary-fixed-dim: #7bd0ff;
+  --sn-secondary: #ffb1c4;
+  --sn-secondary-container: #b20055;
+  --sn-secondary-fixed: #ffd9e0;
+  --sn-secondary-fixed-dim: #ffb1c4;
+  --sn-surface: #0F0C29;
+  --sn-surface-bright: #383654;
+  --sn-surface-container: #1f1c39;
+  --sn-surface-container-high: #292644;
+  --sn-surface-container-highest: #343150;
+  --sn-surface-container-low: #1b1835;
+  --sn-surface-container-lowest: #0d0a27;
+  --sn-surface-dim: #0F0C29;
+  --sn-surface-tint: #7bd0ff;
+  --sn-surface-variant: #343150;
+  --sn-tertiary: #d8c3ff;
+  --sn-tertiary-container: #c1a1ff;
+  --sn-tertiary-fixed: #ebddff;
+  --sn-tertiary-fixed-dim: #d3bbff;
+
+  /* 特效层参数（见文件头说明） */
+  --sn-fx-bg: #0F0C29;
+  --sn-fx-c1: #6D28D9;
+  --sn-fx-c2: #FF4D8D;
+  --sn-fx-c3: #38BDF8;
+  --sn-fx-c4: #4F46E5;
+  --sn-fx-accent: #38bdf8;
+
+  /* 间距 */
+  --sn-space-xs: 0.25rem;
+  --sn-space-sm: 0.5rem;
+  --sn-space-md: 1rem;
+  --sn-space-lg: 1.5rem;
+  --sn-space-xl: 2rem;
+  --sn-gutter: 1.25rem;
+  --sn-margin: 1.5rem;
+
+  /* 字体栈 */
+  --sn-font-display: Space Grotesk;
+  --sn-font-body: Inter;
+  --sn-font-mono: JetBrains Mono;
+
+  /* 字号：size / line-height / tracking / weight */
+  /* display-lg ← 该主题未定义，回退 headline-lg */
+  --sn-type-display-lg-size: 40px;
+  --sn-type-display-lg-lh: 48px;
+  --sn-type-display-lg-ls: -0.02em;
+  --sn-type-display-lg-weight: 600;
+  /* display-lg-mobile ← 该主题未定义，回退 headline-lg-mobile */
+  --sn-type-display-lg-mobile-size: 28px;
+  --sn-type-display-lg-mobile-lh: 34px;
+  --sn-type-display-lg-mobile-ls: -0.02em;
+  --sn-type-display-lg-mobile-weight: 600;
+  --sn-type-headline-lg-size: 40px;
+  --sn-type-headline-lg-lh: 48px;
+  --sn-type-headline-lg-ls: -0.02em;
+  --sn-type-headline-lg-weight: 600;
+  --sn-type-headline-lg-mobile-size: 28px;
+  --sn-type-headline-lg-mobile-lh: 34px;
+  --sn-type-headline-lg-mobile-ls: -0.02em;
+  --sn-type-headline-lg-mobile-weight: 600;
+  --sn-type-headline-md-size: 28px;
+  --sn-type-headline-md-lh: 36px;
+  --sn-type-headline-md-ls: -0.015em;
+  --sn-type-headline-md-weight: 600;
+  --sn-type-headline-sm-size: 20px;
+  --sn-type-headline-sm-lh: 28px;
+  --sn-type-headline-sm-ls: -0.01em;
+  --sn-type-headline-sm-weight: 500;
+  --sn-type-body-lg-size: 16px;
+  --sn-type-body-lg-lh: 24px;
+  --sn-type-body-lg-ls: normal;
+  --sn-type-body-lg-weight: 400;
+  --sn-type-body-md-size: 14px;
+  --sn-type-body-md-lh: 20px;
+  --sn-type-body-md-ls: normal;
+  --sn-type-body-md-weight: 400;
+  --sn-type-body-sm-size: 12px;
+  --sn-type-body-sm-lh: 18px;
+  --sn-type-body-sm-ls: normal;
+  --sn-type-body-sm-weight: 400;
+  /* label-lg ← 该主题未定义，回退 label-md */
+  --sn-type-label-lg-size: 12px;
+  --sn-type-label-lg-lh: 16px;
+  --sn-type-label-lg-ls: 0.04em;
+  --sn-type-label-lg-weight: 500;
+  --sn-type-label-md-size: 12px;
+  --sn-type-label-md-lh: 16px;
+  --sn-type-label-md-ls: 0.04em;
+  --sn-type-label-md-weight: 500;
+  --sn-type-label-sm-size: 11px;
+  --sn-type-label-sm-lh: 14px;
+  --sn-type-label-sm-ls: 0.05em;
+  --sn-type-label-sm-weight: 400;
+  --sn-type-metric-lg-size: 32px;
+  --sn-type-metric-lg-lh: 38px;
+  --sn-type-metric-lg-ls: -0.02em;
+  --sn-type-metric-lg-weight: 600;
+  --sn-type-metric-md-size: 20px;
+  --sn-type-metric-md-lh: 26px;
+  --sn-type-metric-md-ls: normal;
+  --sn-type-metric-md-weight: 500;
+}
+
+/* =====================================================================
+ * 02 弥散光影 · 青碧深海
+ * 源：02-tide-青碧深海.html
+ * ===================================================================== */
+[data-theme="02"][data-colorway="tide"] {
+  color-scheme: dark;
+
+  /* 色板 */
+  --sn-background: #06121A;
+  --sn-error: #ffb4ab;
+  --sn-error-container: #93000a;
+  --sn-inverse-on-surface: #142b3b;
+  --sn-inverse-primary: #0f766e;
+  --sn-inverse-surface: #e0f7fa;
+  --sn-on-background: #e0f7fa;
+  --sn-on-error: #690005;
+  --sn-on-error-container: #ffdad6;
+  --sn-on-primary: #022c22;
+  --sn-on-primary-container: #022c22;
+  --sn-on-primary-fixed: #022c22;
+  --sn-on-primary-fixed-variant: #004d40;
+  --sn-on-secondary: #1e1b4b;
+  --sn-on-secondary-container: #e0e7ff;
+  --sn-on-secondary-fixed: #1e1b4b;
+  --sn-on-secondary-fixed-variant: #3730a3;
+  --sn-on-surface: #e0f7fa;
+  --sn-on-surface-variant: #b2d4dc;
+  --sn-on-tertiary: #00363d;
+  --sn-on-tertiary-container: #004e5a;
+  --sn-on-tertiary-fixed: #002026;
+  --sn-on-tertiary-fixed-variant: #004e5a;
+  --sn-outline: #7fa6b2;
+  --sn-outline-variant: #2b4a57;
+  --sn-primary: #5eead4;
+  --sn-primary-container: #2dd4bf;
+  --sn-primary-fixed: #99f6e4;
+  --sn-primary-fixed-dim: #2dd4bf;
+  --sn-secondary: #a5b4fc;
+  --sn-secondary-container: #6366f1;
+  --sn-secondary-fixed: #e0e7ff;
+  --sn-secondary-fixed-dim: #a5b4fc;
+  --sn-surface: #06121A;
+  --sn-surface-bright: #213f54;
+  --sn-surface-container: #0e212e;
+  --sn-surface-container-high: #142b3b;
+  --sn-surface-container-highest: #1c374a;
+  --sn-surface-container-low: #0a1924;
+  --sn-surface-container-lowest: #040d14;
+  --sn-surface-dim: #06121A;
+  --sn-surface-tint: #2dd4bf;
+  --sn-surface-variant: #1c374a;
+  --sn-tertiary: #22d3ee;
+  --sn-tertiary-container: #0e7490;
+  --sn-tertiary-fixed: #cffafe;
+  --sn-tertiary-fixed-dim: #67e8f9;
+
+  /* 特效层参数（见文件头说明） */
+  --sn-fx-bg: #06121A;
+  --sn-fx-c1: #2DD4BF;
+  --sn-fx-c2: #A5B4FC;
+  --sn-fx-c3: #22D3EE;
+  --sn-fx-c4: #0284C7;
+  --sn-fx-accent: #2dd4bf;
+
+  /* 间距 */
+  --sn-space-xs: 0.25rem;
+  --sn-space-sm: 0.5rem;
+  --sn-space-md: 1rem;
+  --sn-space-lg: 1.5rem;
+  --sn-space-xl: 2rem;
+  --sn-gutter: 1.25rem;
+  --sn-margin: 1.5rem;
+
+  /* 字体栈 */
+  --sn-font-display: Space Grotesk;
+  --sn-font-body: Inter;
+  --sn-font-mono: JetBrains Mono;
+
+  /* 字号：size / line-height / tracking / weight */
+  /* display-lg ← 该主题未定义，回退 headline-lg */
+  --sn-type-display-lg-size: 40px;
+  --sn-type-display-lg-lh: 48px;
+  --sn-type-display-lg-ls: -0.02em;
+  --sn-type-display-lg-weight: 600;
+  /* display-lg-mobile ← 该主题未定义，回退 headline-lg-mobile */
+  --sn-type-display-lg-mobile-size: 28px;
+  --sn-type-display-lg-mobile-lh: 34px;
+  --sn-type-display-lg-mobile-ls: -0.02em;
+  --sn-type-display-lg-mobile-weight: 600;
+  --sn-type-headline-lg-size: 40px;
+  --sn-type-headline-lg-lh: 48px;
+  --sn-type-headline-lg-ls: -0.02em;
+  --sn-type-headline-lg-weight: 600;
+  --sn-type-headline-lg-mobile-size: 28px;
+  --sn-type-headline-lg-mobile-lh: 34px;
+  --sn-type-headline-lg-mobile-ls: -0.02em;
+  --sn-type-headline-lg-mobile-weight: 600;
+  --sn-type-headline-md-size: 28px;
+  --sn-type-headline-md-lh: 36px;
+  --sn-type-headline-md-ls: -0.015em;
+  --sn-type-headline-md-weight: 600;
+  --sn-type-headline-sm-size: 20px;
+  --sn-type-headline-sm-lh: 28px;
+  --sn-type-headline-sm-ls: -0.01em;
+  --sn-type-headline-sm-weight: 500;
+  --sn-type-body-lg-size: 16px;
+  --sn-type-body-lg-lh: 24px;
+  --sn-type-body-lg-ls: normal;
+  --sn-type-body-lg-weight: 400;
+  --sn-type-body-md-size: 14px;
+  --sn-type-body-md-lh: 20px;
+  --sn-type-body-md-ls: normal;
+  --sn-type-body-md-weight: 400;
+  --sn-type-body-sm-size: 12px;
+  --sn-type-body-sm-lh: 18px;
+  --sn-type-body-sm-ls: normal;
+  --sn-type-body-sm-weight: 400;
+  /* label-lg ← 该主题未定义，回退 label-md */
+  --sn-type-label-lg-size: 12px;
+  --sn-type-label-lg-lh: 16px;
+  --sn-type-label-lg-ls: 0.04em;
+  --sn-type-label-lg-weight: 500;
+  --sn-type-label-md-size: 12px;
+  --sn-type-label-md-lh: 16px;
+  --sn-type-label-md-ls: 0.04em;
+  --sn-type-label-md-weight: 500;
+  --sn-type-label-sm-size: 11px;
+  --sn-type-label-sm-lh: 14px;
+  --sn-type-label-sm-ls: 0.05em;
+  --sn-type-label-sm-weight: 400;
+  --sn-type-metric-lg-size: 32px;
+  --sn-type-metric-lg-lh: 38px;
+  --sn-type-metric-lg-ls: -0.02em;
+  --sn-type-metric-lg-weight: 600;
+  --sn-type-metric-md-size: 20px;
+  --sn-type-metric-md-lh: 26px;
+  --sn-type-metric-md-ls: normal;
+  --sn-type-metric-md-weight: 500;
+}
+
+/* =====================================================================
+ * 02 弥散光影 · 琥珀落日
+ * 源：02-ember-琥珀落日.html
+ * ===================================================================== */
+[data-theme="02"][data-colorway="ember"] {
+  color-scheme: dark;
+
+  /* 色板 */
+  --sn-background: #170E0B;
+  --sn-error: #ffb4ab;
+  --sn-error-container: #93000a;
+  --sn-inverse-on-surface: #32201A;
+  --sn-inverse-primary: #B45309;
+  --sn-inverse-surface: #FDEEE7;
+  --sn-on-background: #FDEEE7;
+  --sn-on-error: #690005;
+  --sn-on-error-container: #ffdad6;
+  --sn-on-primary: #3B2300;
+  --sn-on-primary-container: #451A03;
+  --sn-on-primary-fixed: #261600;
+  --sn-on-primary-fixed-variant: #78350F;
+  --sn-on-secondary: #4C0519;
+  --sn-on-secondary-container: #FFE4E6;
+  --sn-on-secondary-fixed: #4C0519;
+  --sn-on-secondary-fixed-variant: #9F1239;
+  --sn-on-surface: #FDEEE7;
+  --sn-on-surface-variant: #D9C2B8;
+  --sn-on-tertiary: #451A03;
+  --sn-on-tertiary-container: #78350F;
+  --sn-on-tertiary-fixed: #451A03;
+  --sn-on-tertiary-fixed-variant: #92400E;
+  --sn-outline: #A68D82;
+  --sn-outline-variant: #543E35;
+  --sn-primary: #FBBF24;
+  --sn-primary-container: #F5A524;
+  --sn-primary-fixed: #FEF3C7;
+  --sn-primary-fixed-dim: #F5A524;
+  --sn-secondary: #FB7185;
+  --sn-secondary-container: #BE123C;
+  --sn-secondary-fixed: #FFE4E6;
+  --sn-secondary-fixed-dim: #FDA4AF;
+  --sn-surface: #170E0B;
+  --sn-surface-bright: #463028;
+  --sn-surface-container: #261813;
+  --sn-surface-container-high: #32201A;
+  --sn-surface-container-highest: #3E2922;
+  --sn-surface-container-low: #211511;
+  --sn-surface-container-lowest: #120A08;
+  --sn-surface-dim: #170E0B;
+  --sn-surface-tint: #F5A524;
+  --sn-surface-variant: #3E2922;
+  --sn-tertiary: #FCD34D;
+  --sn-tertiary-container: #F59E0B;
+  --sn-tertiary-fixed: #FEF3C7;
+  --sn-tertiary-fixed-dim: #fde68a;
+
+  /* 特效层参数（见文件头说明） */
+  --sn-fx-bg: #170E0B;
+  --sn-fx-c1: #F5A524;
+  --sn-fx-c2: #FB7185;
+  --sn-fx-c3: #FCD34D;
+  --sn-fx-c4: #B45309;
+  --sn-fx-accent: #F5A524;
+
+  /* 间距 */
+  --sn-space-xs: 0.25rem;
+  --sn-space-sm: 0.5rem;
+  --sn-space-md: 1rem;
+  --sn-space-lg: 1.5rem;
+  --sn-space-xl: 2rem;
+  --sn-gutter: 1.25rem;
+  --sn-margin: 1.5rem;
+
+  /* 字体栈 */
+  --sn-font-display: Space Grotesk;
+  --sn-font-body: Inter;
+  --sn-font-mono: JetBrains Mono;
+
+  /* 字号：size / line-height / tracking / weight */
+  /* display-lg ← 该主题未定义，回退 headline-lg */
+  --sn-type-display-lg-size: 40px;
+  --sn-type-display-lg-lh: 48px;
+  --sn-type-display-lg-ls: -0.02em;
+  --sn-type-display-lg-weight: 600;
+  /* display-lg-mobile ← 该主题未定义，回退 headline-lg-mobile */
+  --sn-type-display-lg-mobile-size: 28px;
+  --sn-type-display-lg-mobile-lh: 34px;
+  --sn-type-display-lg-mobile-ls: -0.02em;
+  --sn-type-display-lg-mobile-weight: 600;
+  --sn-type-headline-lg-size: 40px;
+  --sn-type-headline-lg-lh: 48px;
+  --sn-type-headline-lg-ls: -0.02em;
+  --sn-type-headline-lg-weight: 600;
+  --sn-type-headline-lg-mobile-size: 28px;
+  --sn-type-headline-lg-mobile-lh: 34px;
+  --sn-type-headline-lg-mobile-ls: -0.02em;
+  --sn-type-headline-lg-mobile-weight: 600;
+  --sn-type-headline-md-size: 28px;
+  --sn-type-headline-md-lh: 36px;
+  --sn-type-headline-md-ls: -0.015em;
+  --sn-type-headline-md-weight: 600;
+  --sn-type-headline-sm-size: 20px;
+  --sn-type-headline-sm-lh: 28px;
+  --sn-type-headline-sm-ls: -0.01em;
+  --sn-type-headline-sm-weight: 500;
+  --sn-type-body-lg-size: 16px;
+  --sn-type-body-lg-lh: 24px;
+  --sn-type-body-lg-ls: normal;
+  --sn-type-body-lg-weight: 400;
+  --sn-type-body-md-size: 14px;
+  --sn-type-body-md-lh: 20px;
+  --sn-type-body-md-ls: normal;
+  --sn-type-body-md-weight: 400;
+  --sn-type-body-sm-size: 12px;
+  --sn-type-body-sm-lh: 18px;
+  --sn-type-body-sm-ls: normal;
+  --sn-type-body-sm-weight: 400;
+  /* label-lg ← 该主题未定义，回退 label-md */
+  --sn-type-label-lg-size: 12px;
+  --sn-type-label-lg-lh: 16px;
+  --sn-type-label-lg-ls: 0.04em;
+  --sn-type-label-lg-weight: 500;
+  --sn-type-label-md-size: 12px;
+  --sn-type-label-md-lh: 16px;
+  --sn-type-label-md-ls: 0.04em;
+  --sn-type-label-md-weight: 500;
+  --sn-type-label-sm-size: 11px;
+  --sn-type-label-sm-lh: 14px;
+  --sn-type-label-sm-ls: 0.05em;
+  --sn-type-label-sm-weight: 400;
+  --sn-type-metric-lg-size: 32px;
+  --sn-type-metric-lg-lh: 38px;
+  --sn-type-metric-lg-ls: -0.02em;
+  --sn-type-metric-lg-weight: 600;
+  --sn-type-metric-md-size: 20px;
+  --sn-type-metric-md-lh: 26px;
+  --sn-type-metric-md-ls: normal;
+  --sn-type-metric-md-weight: 500;
+}
+
+/* =====================================================================
+ * 02 弥散光影 · 铅灰月光
+ * 源：02-silver-铅灰月光.html
+ * ===================================================================== */
+[data-theme="02"][data-colorway="silver"] {
+  color-scheme: dark;
+
+  /* 色板 */
+  --sn-background: #0B0C0F;
+  --sn-error: #ffb4ab;
+  --sn-error-container: #93000a;
+  --sn-inverse-on-surface: #302d4b;
+  --sn-inverse-primary: #00668a;
+  --sn-inverse-surface: #F1F5F9;
+  --sn-on-background: #F1F5F9;
+  --sn-on-error: #690005;
+  --sn-on-error-container: #ffdad6;
+  --sn-on-primary: #0B0C0F;
+  --sn-on-primary-container: #0B0C0F;
+  --sn-on-primary-fixed: #0B0C0F;
+  --sn-on-primary-fixed-variant: #004c69;
+  --sn-on-secondary: #1E293B;
+  --sn-on-secondary-container: #E2E8F0;
+  --sn-on-secondary-fixed: #3f001a;
+  --sn-on-secondary-fixed-variant: #8f0043;
+  --sn-on-surface: #F1F5F9;
+  --sn-on-surface-variant: #CBD5E1;
+  --sn-on-tertiary: #3f008d;
+  --sn-on-tertiary-container: #5700be;
+  --sn-on-tertiary-fixed: #250059;
+  --sn-on-tertiary-fixed-variant: #5b00c5;
+  --sn-outline: #94A3B8;
+  --sn-outline-variant: #334155;
+  --sn-primary: #A5B4FC;
+  --sn-primary-container: #A5B4FC;
+  --sn-primary-fixed: #c4e7ff;
+  --sn-primary-fixed-dim: #A5B4FC;
+  --sn-secondary: #E2E8F0;
+  --sn-secondary-container: #334155;
+  --sn-secondary-fixed: #F1F5F9;
+  --sn-secondary-fixed-dim: #E2E8F0;
+  --sn-surface: #0B0C0F;
+  --sn-surface-bright: #323746;
+  --sn-surface-container: #16181F;
+  --sn-surface-container-high: #20232D;
+  --sn-surface-container-highest: #2A2E3B;
+  --sn-surface-container-low: #121419;
+  --sn-surface-container-lowest: #07080A;
+  --sn-surface-dim: #0B0C0F;
+  --sn-surface-tint: #A5B4FC;
+  --sn-surface-variant: #2A2E3B;
+  --sn-tertiary: #d8c3ff;
+  --sn-tertiary-container: #8B7FD4;
+  --sn-tertiary-fixed: #ebddff;
+  --sn-tertiary-fixed-dim: #d3bbff;
+
+  /* 特效层参数（见文件头说明） */
+  --sn-fx-bg: #0B0C0F;
+  --sn-fx-c1: #A5B4FC;
+  --sn-fx-c2: #E2E8F0;
+  --sn-fx-c3: #818CF8;
+  --sn-fx-c4: #64748B;
+  --sn-fx-accent: #A5B4FC;
+
+  /* 间距 */
+  --sn-space-xs: 0.25rem;
+  --sn-space-sm: 0.5rem;
+  --sn-space-md: 1rem;
+  --sn-space-lg: 1.5rem;
+  --sn-space-xl: 2rem;
+  --sn-gutter: 1.25rem;
+  --sn-margin: 1.5rem;
+
+  /* 字体栈 */
+  --sn-font-display: Space Grotesk;
+  --sn-font-body: Inter;
+  --sn-font-mono: JetBrains Mono;
+
+  /* 字号：size / line-height / tracking / weight */
+  /* display-lg ← 该主题未定义，回退 headline-lg */
+  --sn-type-display-lg-size: 40px;
+  --sn-type-display-lg-lh: 48px;
+  --sn-type-display-lg-ls: -0.02em;
+  --sn-type-display-lg-weight: 600;
+  /* display-lg-mobile ← 该主题未定义，回退 headline-lg-mobile */
+  --sn-type-display-lg-mobile-size: 28px;
+  --sn-type-display-lg-mobile-lh: 34px;
+  --sn-type-display-lg-mobile-ls: -0.02em;
+  --sn-type-display-lg-mobile-weight: 600;
+  --sn-type-headline-lg-size: 40px;
+  --sn-type-headline-lg-lh: 48px;
+  --sn-type-headline-lg-ls: -0.02em;
+  --sn-type-headline-lg-weight: 600;
+  --sn-type-headline-lg-mobile-size: 28px;
+  --sn-type-headline-lg-mobile-lh: 34px;
+  --sn-type-headline-lg-mobile-ls: -0.02em;
+  --sn-type-headline-lg-mobile-weight: 600;
+  --sn-type-headline-md-size: 28px;
+  --sn-type-headline-md-lh: 36px;
+  --sn-type-headline-md-ls: -0.015em;
+  --sn-type-headline-md-weight: 600;
+  --sn-type-headline-sm-size: 20px;
+  --sn-type-headline-sm-lh: 28px;
+  --sn-type-headline-sm-ls: -0.01em;
+  --sn-type-headline-sm-weight: 500;
+  --sn-type-body-lg-size: 16px;
+  --sn-type-body-lg-lh: 24px;
+  --sn-type-body-lg-ls: normal;
+  --sn-type-body-lg-weight: 400;
+  --sn-type-body-md-size: 14px;
+  --sn-type-body-md-lh: 20px;
+  --sn-type-body-md-ls: normal;
+  --sn-type-body-md-weight: 400;
+  --sn-type-body-sm-size: 12px;
+  --sn-type-body-sm-lh: 18px;
+  --sn-type-body-sm-ls: normal;
+  --sn-type-body-sm-weight: 400;
+  /* label-lg ← 该主题未定义，回退 label-md */
+  --sn-type-label-lg-size: 12px;
+  --sn-type-label-lg-lh: 16px;
+  --sn-type-label-lg-ls: 0.04em;
+  --sn-type-label-lg-weight: 500;
+  --sn-type-label-md-size: 12px;
+  --sn-type-label-md-lh: 16px;
+  --sn-type-label-md-ls: 0.04em;
+  --sn-type-label-md-weight: 500;
+  --sn-type-label-sm-size: 11px;
+  --sn-type-label-sm-lh: 14px;
+  --sn-type-label-sm-ls: 0.05em;
+  --sn-type-label-sm-weight: 400;
+  --sn-type-metric-lg-size: 32px;
+  --sn-type-metric-lg-lh: 38px;
+  --sn-type-metric-lg-ls: -0.02em;
+  --sn-type-metric-lg-weight: 600;
+  --sn-type-metric-md-size: 20px;
+  --sn-type-metric-md-lh: 26px;
+  --sn-type-metric-md-ls: normal;
+  --sn-type-metric-md-weight: 500;
+}
+
+/* =====================================================================
+ * 02 弥散光影 · 苔原极光
+ * 源：02-moss-苔原极光.html
+ * ===================================================================== */
+[data-theme="02"][data-colorway="moss"] {
+  color-scheme: dark;
+
+  /* 色板 */
+  --sn-background: #08120E;
+  --sn-error: #ffb4ab;
+  --sn-error-container: #93000a;
+  --sn-inverse-on-surface: #11221b;
+  --sn-inverse-primary: #15803d;
+  --sn-inverse-surface: #e2f5ec;
+  --sn-on-background: #e2f5ec;
+  --sn-on-error: #690005;
+  --sn-on-error-container: #ffdad6;
+  --sn-on-primary: #052e16;
+  --sn-on-primary-container: #052e16;
+  --sn-on-primary-fixed: #052e16;
+  --sn-on-primary-fixed-variant: #064e3b;
+  --sn-on-secondary: #042f2e;
+  --sn-on-secondary-container: #cffafe;
+  --sn-on-secondary-fixed: #083344;
+  --sn-on-secondary-fixed-variant: #155e75;
+  --sn-on-surface: #e2f5ec;
+  --sn-on-surface-variant: #b4d1c4;
+  --sn-on-tertiary: #022c22;
+  --sn-on-tertiary-container: #022c22;
+  --sn-on-tertiary-fixed: #022c22;
+  --sn-on-tertiary-fixed-variant: #065f46;
+  --sn-outline: #7fa393;
+  --sn-outline-variant: #2e4a3e;
+  --sn-primary: #4ade80;
+  --sn-primary-container: #4ade80;
+  --sn-primary-fixed: #bbf7d0;
+  --sn-primary-fixed-dim: #4ade80;
+  --sn-secondary: #22d3ee;
+  --sn-secondary-container: #0e7490;
+  --sn-secondary-fixed: #cffafe;
+  --sn-secondary-fixed-dim: #22d3ee;
+  --sn-surface: #08120E;
+  --sn-surface-bright: #244337;
+  --sn-surface-container: #11221b;
+  --sn-surface-container-high: #172e25;
+  --sn-surface-container-highest: #1f3b30;
+  --sn-surface-container-low: #0d1b15;
+  --sn-surface-container-lowest: #050c09;
+  --sn-surface-dim: #08120E;
+  --sn-surface-tint: #4ade80;
+  --sn-surface-variant: #1f3b30;
+  --sn-tertiary: #10b981;
+  --sn-tertiary-container: #065f46;
+  --sn-tertiary-fixed: #a7f3d0;
+  --sn-tertiary-fixed-dim: #6ee7b7;
+
+  /* 特效层参数（见文件头说明） */
+  --sn-fx-bg: #08120E;
+  --sn-fx-c1: #4ADE80;
+  --sn-fx-c2: #22D3EE;
+  --sn-fx-c3: #10B981;
+  --sn-fx-c4: #065F46;
+  --sn-fx-accent: #4ade80;
+
+  /* 间距 */
+  --sn-space-xs: 0.25rem;
+  --sn-space-sm: 0.5rem;
+  --sn-space-md: 1rem;
+  --sn-space-lg: 1.5rem;
+  --sn-space-xl: 2rem;
+  --sn-gutter: 1.25rem;
+  --sn-margin: 1.5rem;
+
+  /* 字体栈 */
+  --sn-font-display: Space Grotesk;
+  --sn-font-body: Inter;
+  --sn-font-mono: JetBrains Mono;
+
+  /* 字号：size / line-height / tracking / weight */
+  /* display-lg ← 该主题未定义，回退 headline-lg */
+  --sn-type-display-lg-size: 40px;
+  --sn-type-display-lg-lh: 48px;
+  --sn-type-display-lg-ls: -0.02em;
+  --sn-type-display-lg-weight: 600;
+  /* display-lg-mobile ← 该主题未定义，回退 headline-lg-mobile */
+  --sn-type-display-lg-mobile-size: 28px;
+  --sn-type-display-lg-mobile-lh: 34px;
+  --sn-type-display-lg-mobile-ls: -0.02em;
+  --sn-type-display-lg-mobile-weight: 600;
+  --sn-type-headline-lg-size: 40px;
+  --sn-type-headline-lg-lh: 48px;
+  --sn-type-headline-lg-ls: -0.02em;
+  --sn-type-headline-lg-weight: 600;
+  --sn-type-headline-lg-mobile-size: 28px;
+  --sn-type-headline-lg-mobile-lh: 34px;
+  --sn-type-headline-lg-mobile-ls: -0.02em;
+  --sn-type-headline-lg-mobile-weight: 600;
+  --sn-type-headline-md-size: 28px;
+  --sn-type-headline-md-lh: 36px;
+  --sn-type-headline-md-ls: -0.015em;
+  --sn-type-headline-md-weight: 600;
+  --sn-type-headline-sm-size: 20px;
+  --sn-type-headline-sm-lh: 28px;
+  --sn-type-headline-sm-ls: -0.01em;
+  --sn-type-headline-sm-weight: 500;
+  --sn-type-body-lg-size: 16px;
+  --sn-type-body-lg-lh: 24px;
+  --sn-type-body-lg-ls: normal;
+  --sn-type-body-lg-weight: 400;
+  --sn-type-body-md-size: 14px;
+  --sn-type-body-md-lh: 20px;
+  --sn-type-body-md-ls: normal;
+  --sn-type-body-md-weight: 400;
+  --sn-type-body-sm-size: 12px;
+  --sn-type-body-sm-lh: 18px;
+  --sn-type-body-sm-ls: normal;
+  --sn-type-body-sm-weight: 400;
+  /* label-lg ← 该主题未定义，回退 label-md */
+  --sn-type-label-lg-size: 12px;
+  --sn-type-label-lg-lh: 16px;
+  --sn-type-label-lg-ls: 0.04em;
+  --sn-type-label-lg-weight: 500;
+  --sn-type-label-md-size: 12px;
+  --sn-type-label-md-lh: 16px;
+  --sn-type-label-md-ls: 0.04em;
+  --sn-type-label-md-weight: 500;
+  --sn-type-label-sm-size: 11px;
+  --sn-type-label-sm-lh: 14px;
+  --sn-type-label-sm-ls: 0.05em;
+  --sn-type-label-sm-weight: 400;
+  --sn-type-metric-lg-size: 32px;
+  --sn-type-metric-lg-lh: 38px;
+  --sn-type-metric-lg-ls: -0.02em;
+  --sn-type-metric-lg-weight: 600;
+  --sn-type-metric-md-size: 20px;
+  --sn-type-metric-md-lh: 26px;
+  --sn-type-metric-md-ls: normal;
+  --sn-type-metric-md-weight: 500;
+}
+
+/* =====================================================================
+ * 03 东方侘寂
+ * 源：03-wabi-东方侘寂.html
+ * ===================================================================== */
+[data-theme="03"] {
+  color-scheme: light;
+
+  /* 色板 */
+  --sn-background: #fcf9f3;
+  --sn-error: #ba1a1a;
+  --sn-error-container: #ffdad6;
+  --sn-inverse-on-surface: #f3f0ea;
+  --sn-inverse-primary: #ffb597;
+  --sn-inverse-surface: #31302d;
+  --sn-on-background: #1c1c18;
+  --sn-on-error: #ffffff;
+  --sn-on-error-container: #93000a;
+  --sn-on-primary: #ffffff;
+  --sn-on-primary-container: #ffeae2;
+  --sn-on-primary-fixed: #360f00;
+  --sn-on-primary-fixed-variant: #71361b;
+  --sn-on-secondary: #ffffff;
+  --sn-on-secondary-container: #586956;
+  --sn-on-secondary-fixed: #111f11;
+  --sn-on-secondary-fixed-variant: #3b4b3a;
+  --sn-on-surface: #1c1c18;
+  --sn-on-surface-variant: #53433d;
+  --sn-on-tertiary: #ffffff;
+  --sn-on-tertiary-container: #ffeae6;
+  --sn-on-tertiary-fixed: #3f0200;
+  --sn-on-tertiary-fixed-variant: #842416;
+  --sn-outline: #86736c;
+  --sn-outline-variant: #d9c2b9;
+  --sn-primary: #814327;
+  --sn-primary-container: #9e5a3c;
+  --sn-primary-fixed: #ffdbcd;
+  --sn-primary-fixed-dim: #ffb597;
+  --sn-secondary: #526350;
+  --sn-secondary-container: #d5e8d0;
+  --sn-secondary-fixed: #d5e8d0;
+  --sn-secondary-fixed-dim: #baccb5;
+  --sn-surface: #fcf9f3;
+  --sn-surface-bright: #fcf9f3;
+  --sn-surface-container: #f1eee7;
+  --sn-surface-container-high: #ebe8e2;
+  --sn-surface-container-highest: #e5e2dc;
+  --sn-surface-container-low: #f6f3ed;
+  --sn-surface-container-lowest: #ffffff;
+  --sn-surface-dim: #dcdad4;
+  --sn-surface-tint: #8e4d30;
+  --sn-surface-variant: #e5e2dc;
+  --sn-tertiary: #963121;
+  --sn-tertiary-container: #b64937;
+  --sn-tertiary-fixed: #ffdad4;
+  --sn-tertiary-fixed-dim: #ffb4a6;
+
+  /* 特效层参数（见文件头说明） */
+  --sn-fx-bg: #fcf9f3;
+  --sn-fx-accent: #9e5a3c;
+
+  /* 间距 */
+  --sn-space-xs: 0.25rem;
+  --sn-space-sm: 0.5rem;
+  --sn-space-md: 1rem;
+  --sn-space-lg: 1.5rem;
+  --sn-space-xl: 2.5rem;
+  --sn-gutter: 1.5rem;
+  --sn-margin: 2.5rem;
+
+  /* 字体栈 */
+  --sn-font-display: Noto Serif SC, Noto Serif, serif;
+  --sn-font-body: Noto Sans SC, Noto Sans, sans-serif;
+  --sn-font-mono: JetBrains Mono, monospace;
+
+  /* 字号：size / line-height / tracking / weight */
+  --sn-type-display-lg-size: 36px;
+  --sn-type-display-lg-lh: 48px;
+  --sn-type-display-lg-ls: 0.08em;
+  --sn-type-display-lg-weight: 500;
+  /* display-lg-mobile ← 该主题未定义，回退 headline-lg */
+  --sn-type-display-lg-mobile-size: 28px;
+  --sn-type-display-lg-mobile-lh: 40px;
+  --sn-type-display-lg-mobile-ls: 0.06em;
+  --sn-type-display-lg-mobile-weight: 500;
+  --sn-type-headline-lg-size: 28px;
+  --sn-type-headline-lg-lh: 40px;
+  --sn-type-headline-lg-ls: 0.06em;
+  --sn-type-headline-lg-weight: 500;
+  /* headline-lg-mobile ← 该主题未定义，回退 headline-lg */
+  --sn-type-headline-lg-mobile-size: 28px;
+  --sn-type-headline-lg-mobile-lh: 40px;
+  --sn-type-headline-lg-mobile-ls: 0.06em;
+  --sn-type-headline-lg-mobile-weight: 500;
+  --sn-type-headline-md-size: 22px;
+  --sn-type-headline-md-lh: 32px;
+  --sn-type-headline-md-ls: 0.05em;
+  --sn-type-headline-md-weight: 500;
+  --sn-type-headline-sm-size: 18px;
+  --sn-type-headline-sm-lh: 28px;
+  --sn-type-headline-sm-ls: 0.04em;
+  --sn-type-headline-sm-weight: 500;
+  --sn-type-body-lg-size: 16px;
+  --sn-type-body-lg-lh: 26px;
+  --sn-type-body-lg-ls: 0.01em;
+  --sn-type-body-lg-weight: 400;
+  --sn-type-body-md-size: 14px;
+  --sn-type-body-md-lh: 22px;
+  --sn-type-body-md-ls: 0.01em;
+  --sn-type-body-md-weight: 400;
+  --sn-type-body-sm-size: 12px;
+  --sn-type-body-sm-lh: 18px;
+  --sn-type-body-sm-ls: 0.02em;
+  --sn-type-body-sm-weight: 400;
+  --sn-type-label-lg-size: 13px;
+  --sn-type-label-lg-lh: 18px;
+  --sn-type-label-lg-ls: 0.04em;
+  --sn-type-label-lg-weight: 500;
+  --sn-type-label-md-size: 11px;
+  --sn-type-label-md-lh: 16px;
+  --sn-type-label-md-ls: 0.06em;
+  --sn-type-label-md-weight: 500;
+  /* label-sm ← 该主题未定义，回退 label-md */
+  --sn-type-label-sm-size: 11px;
+  --sn-type-label-sm-lh: 16px;
+  --sn-type-label-sm-ls: 0.06em;
+  --sn-type-label-sm-weight: 500;
+  --sn-type-metric-lg-size: 24px;
+  --sn-type-metric-lg-lh: 32px;
+  --sn-type-metric-lg-ls: -0.01em;
+  --sn-type-metric-lg-weight: 500;
+  --sn-type-metric-md-size: 16px;
+  --sn-type-metric-md-lh: 22px;
+  --sn-type-metric-md-ls: 0em;
+  --sn-type-metric-md-weight: 500;
+}
+
+/* =====================================================================
+ * 无障碍修正（自动生成）
+ *
+ * 02 弥散光影的四套配色由 Stitch 的 COLOR_SCHEME 变体生成，
+ * tertiary-container 换了色相但 on-tertiary-container 没跟着重算，
+ * 导致该容器上的文字对比度低于 WCAG 2.1 的 4.5:1（最低 1.75:1）。
+ * 规则：仅替换未达标的组合，取黑/白中对比更高的一方；
+ *     已达标的组合（含默认 aurora）保持原型原值不动。
+ * 删除本块可完全回到原型原样。
+ * ===================================================================== */
+
+/* [data-theme="02"][data-colorway="tide"]：#e0e7ff → #000000（3.63:1 → 4.70:1） */
+[data-theme="02"][data-colorway="tide"] {
+  --sn-on-secondary-container: #000000;
+}
+
+/* [data-theme="02"][data-colorway="tide"]：#004e5a → #ffffff（1.75:1 → 5.36:1） */
+[data-theme="02"][data-colorway="tide"] {
+  --sn-on-tertiary-container: #ffffff;
+}
+
+/* [data-theme="02"][data-colorway="ember"]：#78350F → #000000（4.22:1 → 9.78:1） */
+[data-theme="02"][data-colorway="ember"] {
+  --sn-on-tertiary-container: #000000;
+}
+
+/* [data-theme="02"][data-colorway="silver"]：#5700be → #000000（2.83:1 → 6.08:1） */
+[data-theme="02"][data-colorway="silver"] {
+  --sn-on-tertiary-container: #000000;
+}
+
+/* [data-theme="02"][data-colorway="moss"]：#022c22 → #ffffff（1.97:1 → 7.68:1） */
+[data-theme="02"][data-colorway="moss"] {
+  --sn-on-tertiary-container: #ffffff;
+}
+
+/* 备注
+ * 1. 02 的三个页面在 surface/background 上存在 #0F0C29 与 #120f2c 的生成噪音，
+ *    已统一取账户页的 #0F0C29，其余 44 个色值三页一致。
+ * 2. display-lg / label-lg / metric-* 等角色并非每个主题都定义，缺的按 ROLE_ALIAS
+ *    回退，输出中已逐条注明来源，没有凭空新增数值。
+ * 3. 03 东方侘寂是浅色主题（color-scheme: light），01/02 为深色。
+ */

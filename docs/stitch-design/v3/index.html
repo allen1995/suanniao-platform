@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蒜鸟 · v3 原型总览（Stitch）</title>
+<style>
+  :root {
+    --bg: #14131A;
+    --panel: #1C1B24;
+    --panel-2: #232230;
+    --line: #302E3D;
+    --ink: #EDEBF2;
+    --ink-2: #A8A4B8;
+    --ink-3: #6F6B80;
+    --accent: #A78BFA;
+    --accent-dim: #7C5CE0;
+    --radius: 10px;
+    --font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 48px 32px 96px; }
+
+  header.top { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 40px; }
+  .brand { display: flex; align-items: baseline; gap: 12px; }
+  .brand-mark {
+    font-family: var(--mono); font-size: 13px; letter-spacing: .1em;
+    color: var(--accent); border: 1px solid var(--accent-dim);
+    padding: 2px 7px; border-radius: 4px;
+  }
+  h1 { font-size: 26px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+  .sub { color: var(--ink-3); font-size: 13px; margin: 10px 0 0; }
+  .sub b { color: var(--ink-2); font-weight: 500; }
+
+  .rule {
+    display: flex; gap: 28px; flex-wrap: wrap;
+    margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line);
+    font-size: 12px; color: var(--ink-3);
+  }
+  .rule span b { color: var(--ink-2); font-weight: 500; }
+
+  section.group { margin-bottom: 56px; }
+  .group-head {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .group-no {
+    font-family: var(--mono); font-size: 12px; color: var(--bg);
+    background: var(--accent); padding: 1px 8px; border-radius: 3px; font-weight: 700;
+  }
+  .group-head h2 { font-size: 16px; font-weight: 600; margin: 0; }
+  .group-head .note { color: var(--ink-3); font-size: 12px; margin-left: auto; font-family: var(--mono); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; }
+  .grid.tight { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden;
+    transition: border-color .18s ease, transform .18s ease;
+  }
+  a.card:hover { border-color: var(--accent-dim); transform: translateY(-2px); }
+  .thumb {
+    display: block; width: 100%; aspect-ratio: 16 / 10;
+    object-fit: cover; object-position: top center;
+    background: var(--panel-2); border-bottom: 1px solid var(--line);
+  }
+  .meta { padding: 13px 16px 15px; }
+  .meta .name { font-size: 13px; font-weight: 600; }
+  .meta .path {
+    font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+    margin-top: 4px; word-break: break-all;
+  }
+  .tag {
+    display: inline-block; font-size: 11px; font-family: var(--mono);
+    color: var(--accent); border: 1px solid var(--accent-dim);
+    border-radius: 3px; padding: 0 5px; margin-left: 8px; vertical-align: 1px;
+  }
+  .tag.muted { color: var(--ink-3); border-color: var(--line); }
+
+  footer.foot { border-top: 1px solid var(--line); padding-top: 22px; color: var(--ink-3); font-size: 12px; }
+  footer.foot code { font-family: var(--mono); color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark">SN / v3</span>
+      <h1>蒜鸟运营台 · 原型总览</h1>
+    </div>
+    <p class="sub">
+      全部界面由 <b>Stitch</b> 生成并直接下载，未在本地重写。每张卡可点开原始 HTML。
+    </p>
+    <div class="rule">
+      <span>画布 <b>1440 × 900</b></span>
+      <span>默认主题 <b>02 弥散光影 · 极光蓝紫</b></span>
+      <span>可切换 <b>01 酸性金属 / 03 东方侘寂</b></span>
+      <span>动效层 <b>fx/fx.js</b></span>
+      <span>共 <b>13</b> 个页面</span>
+    </div>
+  </header>
+
+  <section class="group">
+    <div class="group-head">
+      <span class="group-no">FX</span>
+      <h2>动效与灯光实况</h2>
+      <span class="note">LIVE CAPTURE — 鼠标在动，光跟着走</span>
+    </div>
+    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));">
+      <a class="card" href="02-aurora-极光蓝紫.html">
+        <img class="thumb" style="aspect-ratio: 1120/460; object-fit: contain; background:#0F0C29" src="shots/fx-02a-aurora.gif" alt="弥散光影动效录屏">
+        <div class="meta">
+          <div class="name">02 弥散光影<span class="tag">巨光流体 + 聚光灯 + 折光棱镜</span></div>
+          <div class="path">极光四团缓慢游动 · 鼠光标处柔光晕 · 卡片描边被点亮</div>
+        </div>
+      </a>
+      <a class="card" href="01-acid-酸性金属.html">
+        <img class="thumb" style="aspect-ratio: 1120/460; object-fit: contain; background:#131313" src="shots/fx-01a-acid.gif" alt="酸性金属动效录屏">
+        <div class="meta">
+          <div class="name">01 酸性金属<span class="tag">矢量场准星 + 荧光光池</span></div>
+          <div class="path">54px 网格十字准星 · 靠近光标转向并燃起荧光黄 · 行悬停黄底内爆</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head">
+      <span class="group-no">02</span>
+      <h2>弥散光影 · 极光蓝紫（默认）</h2>
+      <span class="note">AURORA GLASS / DEFAULT</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="02-aurora-极光蓝紫.html">
+        <img class="thumb" src="shots/02a-aurora.png" alt="账户工作台 极光蓝紫">
+        <div class="meta">
+          <div class="name">账户工作台<span class="tag">默认</span></div>
+          <div class="path">02-aurora-极光蓝紫.html</div>
+        </div>
+      </a>
+      <a class="card" href="02-topic-选题工作台.html">
+        <img class="thumb" src="shots/02-topic.png" alt="选题工作台 弥散光影">
+        <div class="meta">
+          <div class="name">选题工作台</div>
+          <div class="path">02-topic-选题工作台.html</div>
+        </div>
+      </a>
+      <a class="card" href="02-publish-发布工作台.html">
+        <img class="thumb" src="shots/02-publish.png" alt="发布工作台 弥散光影">
+        <div class="meta">
+          <div class="name">发布工作台</div>
+          <div class="path">02-publish-发布工作台.html</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head">
+      <span class="group-no">02</span>
+      <h2>弥散光影 · 四套可切换配色</h2>
+      <span class="note">COLOR SCHEME VARIANTS — 同布局，仅换色</span>
+    </div>
+    <div class="grid tight">
+      <a class="card" href="02-tide-青碧深海.html">
+        <img class="thumb" src="shots/02b-tide.png" alt="青碧深海">
+        <div class="meta"><div class="name">青碧深海</div><div class="path">02-tide-青碧深海.html</div></div>
+      </a>
+      <a class="card" href="02-ember-琥珀落日.html">
+        <img class="thumb" src="shots/02c-ember.png" alt="琥珀落日">
+        <div class="meta"><div class="name">琥珀落日</div><div class="path">02-ember-琥珀落日.html</div></div>
+      </a>
+      <a class="card" href="02-silver-铅灰月光.html">
+        <img class="thumb" src="shots/02d-silver.png" alt="铅灰月光">
+        <div class="meta"><div class="name">铅灰月光</div><div class="path">02-silver-铅灰月光.html</div></div>
+      </a>
+      <a class="card" href="02-moss-苔原极光.html">
+        <img class="thumb" src="shots/02e-moss.png" alt="苔原极光">
+        <div class="meta"><div class="name">苔原极光</div><div class="path">02-moss-苔原极光.html</div></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head">
+      <span class="group-no">01</span>
+      <h2>酸性金属</h2>
+      <span class="note">ACID METAL / OPTIONAL</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="01-acid-酸性金属.html">
+        <img class="thumb" src="shots/01-acid.png" alt="账户工作台 酸性金属">
+        <div class="meta"><div class="name">账户工作台</div><div class="path">01-acid-酸性金属.html</div></div>
+      </a>
+      <a class="card" href="01-topic-选题工作台.html">
+        <img class="thumb" src="shots/01-topic.png" alt="选题工作台 酸性金属">
+        <div class="meta"><div class="name">选题工作台</div><div class="path">01-topic-选题工作台.html</div></div>
+      </a>
+      <a class="card" href="01-publish-发布工作台.html">
+        <img class="thumb" src="shots/01-publish.png" alt="发布工作台 酸性金属">
+        <div class="meta"><div class="name">发布工作台</div><div class="path">01-publish-发布工作台.html</div></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head">
+      <span class="group-no">03</span>
+      <h2>东方侘寂</h2>
+      <span class="note">EASTERN WABI-SABI / OPTIONAL</span>
+    </div>
+    <div class="grid">
+      <a class="card" href="03-wabi-东方侘寂.html">
+        <img class="thumb" src="shots/03-wabi.png" alt="账户工作台 东方侘寂">
+        <div class="meta"><div class="name">账户工作台</div><div class="path">03-wabi-东方侘寂.html</div></div>
+      </a>
+      <a class="card" href="03-topic-选题工作台.html">
+        <img class="thumb" src="shots/03-topic.png" alt="选题工作台 东方侘寂">
+        <div class="meta"><div class="name">选题工作台</div><div class="path">03-topic-选题工作台.html</div></div>
+      </a>
+      <a class="card" href="03-publish-发布工作台.html">
+        <img class="thumb" src="shots/03-publish.png" alt="发布工作台 东方侘寂">
+        <div class="meta"><div class="name">发布工作台</div><div class="path">03-publish-发布工作台.html</div></div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    截图均由 Eagle Lite（ego-browser）在 <code>1440×900</code> 下整页采集，源文件在 <code>docs/stitch-design/v3/shots/</code>。
+    动效层由 <code>fx/fx.css</code> + <code>fx/fx.js</code> 注入到每个页面，只加灯与加动，不改布局尺寸；尊重 <code>prefers-reduced-motion</code>。
+    原型内的封面与选题标题为 Stitch 占位内容，落地时替换为 <code>assets/sn/videos/thumbnails/</code> 真实素材。
+  </footer>
+
+</div>
+</body>
+</html>

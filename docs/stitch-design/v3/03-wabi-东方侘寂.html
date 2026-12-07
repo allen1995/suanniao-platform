@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html data-fx="03" data-fx-bg="#fcf9f3" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>蒜鸟 · 账户工作台 · 03 东方侘寂</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+SC:wght@400;500&amp;family=Noto+Serif+SC:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#814327",
+            "outline": "#86736c",
+            "on-surface": "#1c1c18",
+            "primary-fixed": "#ffdbcd",
+            "on-primary-fixed-variant": "#71361b",
+            "on-primary-fixed": "#360f00",
+            "surface-dim": "#dcdad4",
+            "on-background": "#1c1c18",
+            "on-secondary-container": "#586956",
+            "inverse-primary": "#ffb597",
+            "on-surface-variant": "#53433d",
+            "primary-container": "#9e5a3c",
+            "surface-bright": "#fcf9f3",
+            "surface-variant": "#e5e2dc",
+            "inverse-on-surface": "#f3f0ea",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#ffb597",
+            "on-tertiary-fixed-variant": "#842416",
+            "tertiary": "#963121",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb4a6",
+            "on-primary-container": "#ffeae2",
+            "secondary-container": "#d5e8d0",
+            "tertiary-fixed": "#ffdad4",
+            "secondary": "#526350",
+            "background": "#fcf9f3",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#ffeae6",
+            "surface-container-high": "#ebe8e2",
+            "on-secondary-fixed-variant": "#3b4b3a",
+            "inverse-surface": "#31302d",
+            "tertiary-container": "#b64937",
+            "secondary-fixed-dim": "#baccb5",
+            "surface-container": "#f1eee7",
+            "surface-container-low": "#f6f3ed",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "secondary-fixed": "#d5e8d0",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#111f11",
+            "on-tertiary-fixed": "#3f0200",
+            "surface-tint": "#8e4d30",
+            "surface": "#fcf9f3",
+            "outline-variant": "#d9c2b9",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#e5e2dc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "2.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "body-sm": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "label-lg": ["JetBrains Mono", "monospace"],
+            "body-md": ["Noto Sans SC", "Noto Sans", "sans-serif"],
+            "headline-sm": ["Noto Serif SC", "Noto Serif", "serif"],
+            "metric-md": ["JetBrains Mono", "monospace"],
+            "metric-lg": ["JetBrains Mono", "monospace"],
+            "display-lg": ["Noto Serif SC", "Noto Serif", "serif"],
+            "headline-lg": ["Noto Serif SC", "Noto Serif", "serif"],
+            "label-md": ["JetBrains Mono", "monospace"],
+            "headline-md": ["Noto Serif SC", "Noto Serif", "serif"],
+            "body-lg": ["Noto Sans SC", "Noto Sans", "sans-serif"]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "28px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "metric-md": ["16px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "metric-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "display-lg": ["36px", { "lineHeight": "48px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "headline-lg": ["28px", { "lineHeight": "40px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "label-md": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-md": ["22px", { "lineHeight": "32px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "letterSpacing": "0.01em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .washi-grain {
+      background-image:
+        repeating-linear-gradient(0deg, rgba(28, 28, 24, 0.018) 0px, rgba(28, 28, 24, 0.018) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(28, 28, 24, 0.015) 0px, rgba(28, 28, 24, 0.015) 1px, transparent 1px, transparent 4px);
+    }
+    .vertical-writing {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+    }
+  </style>
+<!-- fx-layer -->
+<link rel="stylesheet" href="fx/fx.css">
+<style>
+</style>
+<script src="fx/fx.js" defer></script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased relative min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="washi-grain pointer-events-none fixed inset-0 z-50"></div>
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0 z-40">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-margin py-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center justify-center w-7 h-7 border border-primary text-primary font-headline-sm text-headline-sm rounded-[2px] select-none">蒜</span>
+<span class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface tracking-widest">蒜鸟</span>
+</div>
+<nav aria-label="平台筛选" class="hidden md:flex items-center gap-space-xl">
+<button class="platform-tab border-b-2 border-primary text-primary dark:border-inverse-primary dark:text-inverse-primary pb-1 font-body-md text-body-md transition-colors duration-150" data-platform="全部平台" type="button">全部平台</button>
+<button class="platform-tab text-on-surface-variant dark:text-surface-variant pb-1 font-body-md text-body-md hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" data-platform="B站" type="button">B站</button>
+<button class="platform-tab text-on-surface-variant dark:text-surface-variant pb-1 font-body-md text-body-md hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" data-platform="抖音" type="button">抖音</button>
+<button class="platform-tab text-on-surface-variant dark:text-surface-variant pb-1 font-body-md text-body-md hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-150" data-platform="小红书" type="button">小红书</button>
+</nav>
+<div class="flex items-center gap-space-lg">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-2 pointer-events-none">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-[2px] pl-8 pr-3 py-1 font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary w-44 transition-colors duration-150" placeholder="检索稿件 / 编号" type="text"/>
+</div>
+<div class="font-label-md text-label-md text-on-surface-variant tracking-widest select-none">
+<span>01</span>
+<span class="mx-1 text-outline">/</span>
+<span>02</span>
+<span class="mx-1 text-outline">/</span>
+<span class="text-primary font-bold border-b border-primary pb-0.5">03</span>
+</div>
+<img alt="Creator avatar" class="w-8 h-8 rounded-[2px] border border-outline-variant object-cover grayscale contrast-95" data-alt="Minimalist editorial portrait of an East Asian independent creator in a quiet studio, soft natural window light on warm washi paper tones, wearing a simple dark linen shirt, calm contemplative expression, subtle film grain, cohesive warm beige and ink black palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC1xXMQMlscAXvsR5I49E4lX5K9eJzuJ8PPd3xWLgRKDUexN13lYV2ZkEEFjjY8x5qp4uTOYWbzZibiR8x6ky4FkfISPHRSDxK0M3lxKOlQmlzmzcnNHFVPMiLCTNMjG5RfFxhZNz4653mfTzILe_94I2dfgM3GJZcyFU9hneM6KLr79xITAuc_7QlYhS8eIKua0mGT1j1zjN1a7O5ECQwEGV3RYaXbmSB0BxnSc4PtI0-fyS5gyejGiFbT5BQS3s"/>
+</div>
+</div>
+</header>
+<main class="w-full max-w-7xl mx-auto px-margin py-space-xl space-y-space-xl">
+<section class="bg-surface-container border border-outline-variant rounded-[2px] p-space-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-space-lg">
+<div class="space-y-space-sm max-w-3xl">
+<p class="font-label-md text-label-md text-on-surface-variant tracking-widest">今日 · 主線</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">
+<span class="text-primary font-metric-lg">3</span> 条待发布，最近一条 <span class="text-primary font-metric-lg">19:30</span> 到点。
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          昨日发布《赛博茶馆 第12集》24h 完播率达 <span class="font-metric-md text-on-surface">46.8%</span>，高于近7日均值 <span class="font-metric-md text-primary">+4.2%</span>。
+        </p>
+</div>
+<div class="flex items-center gap-space-lg self-end md:self-center">
+<div class="flex flex-col items-end gap-space-md">
+<button class="bg-primary text-on-primary px-space-lg py-2 rounded-[2px] font-body-md text-body-md hover:bg-primary-container transition-colors duration-150" type="button">
+            去发布
+          </button>
+<div class="flex items-center gap-space-sm">
+<div class="vertical-writing font-body-sm text-body-sm text-on-surface-variant tracking-widest leading-relaxed h-24">
+              今日宜補封面 不宜開新坑
+            </div>
+<div class="w-6 h-6 border border-tertiary text-tertiary flex items-center justify-center font-headline-sm text-[11px] rounded-[1px] select-none" title="印章">
+              宜
+            </div>
+</div>
+</div>
+</div>
+</section>
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<article class="bg-surface-container border border-outline-variant rounded-[2px] p-space-lg flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">B站粉丝</span>
+<span class="font-label-md text-label-md text-primary">+2.4%</span>
+</div>
+<div class="flex items-end justify-between gap-space-sm">
+<span class="font-metric-lg text-metric-lg text-on-surface">142,890</span>
+<svg aria-hidden="true" class="w-16 h-6 text-on-surface" fill="none" viewbox="0 0 64 24">
+<polyline points="2,20 12,18 22,19 32,14 42,15 52,9 62,4" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.25"></polyline>
+</svg>
+</div>
+</article>
+<article class="bg-surface-container border border-outline-variant rounded-[2px] p-space-lg flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">抖音粉丝</span>
+<span class="font-label-md text-label-md text-primary">+5.1%</span>
+</div>
+<div class="flex items-end justify-between gap-space-sm">
+<span class="font-metric-lg text-metric-lg text-on-surface">386,410</span>
+<svg aria-hidden="true" class="w-16 h-6 text-on-surface" fill="none" viewbox="0 0 64 24">
+<polyline points="2,21 12,17 22,16 32,12 42,10 52,7 62,3" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.25"></polyline>
+</svg>
+</div>
+</article>
+<article class="bg-surface-container border border-outline-variant rounded-[2px] p-space-lg flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">近 7 日播放</span>
+<span class="font-label-md text-label-md text-secondary">-1.2%</span>
+</div>
+<div class="flex items-end justify-between gap-space-sm">
+<span class="font-metric-lg text-metric-lg text-on-surface">1,284,500</span>
+<svg aria-hidden="true" class="w-16 h-6 text-on-surface" fill="none" viewbox="0 0 64 24">
+<polyline points="2,8 12,10 22,7 32,12 42,14 52,13 62,17" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.25"></polyline>
+</svg>
+</div>
+</article>
+<article class="bg-surface-container border border-outline-variant rounded-[2px] p-space-lg flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">平均完播率</span>
+<span class="font-label-md text-label-md text-primary">+3.8%</span>
+</div>
+<div class="flex items-end justify-between gap-space-sm">
+<span class="font-metric-lg text-metric-lg text-on-surface">42.6%</span>
+<svg aria-hidden="true" class="w-16 h-6 text-on-surface" fill="none" viewbox="0 0 64 24">
+<polyline points="2,18 12,15 22,16 32,11 42,12 52,8 62,5" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.25"></polyline>
+</svg>
+</div>
+</article>
+</section>
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<div class="lg:col-span-7 space-y-space-md">
+<div class="flex flex-wrap items-baseline justify-between gap-space-md border-b border-outline-variant pb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">待办流水线</h2>
+<div class="flex flex-wrap items-center gap-space-md" id="pipeline-filters">
+<button class="pipeline-filter border-b-2 border-primary text-primary pb-1 font-body-sm text-body-sm transition-colors duration-150" data-filter="all" type="button">全部 5</button>
+<button class="pipeline-filter text-on-surface-variant pb-1 font-body-sm text-body-sm hover:text-on-surface transition-colors duration-150" data-filter="cover" type="button">待补封面</button>
+<button class="pipeline-filter text-on-surface-variant pb-1 font-body-sm text-body-sm hover:text-on-surface transition-colors duration-150" data-filter="publish" type="button">待发布</button>
+<button class="pipeline-filter text-on-surface-variant pb-1 font-body-sm text-body-sm hover:text-on-surface transition-colors duration-150" data-filter="edit" type="button">待剪</button>
+<button class="pipeline-filter text-on-surface-variant pb-1 font-body-sm text-body-sm hover:text-on-surface transition-colors duration-150" data-filter="script" type="button">待写稿</button>
+<button class="pipeline-filter text-on-surface-variant pb-1 font-body-sm text-body-sm hover:text-on-surface transition-colors duration-150" data-filter="topic" type="button">待选题</button>
+</div>
+</div>
+<div class="divide-y divide-outline-variant">
+<article class="pipeline-row py-space-md border-l-2 border-primary pl-space-md space-y-space-md" data-category="cover">
+<div class="flex items-baseline justify-between gap-space-md">
+<h3 class="font-headline-sm text-headline-sm text-primary">《赛博茶馆 第13集：AI 硬件拆解》</h3>
+<span class="font-label-md text-label-md text-tertiary shrink-0">待补封面</span>
+</div>
+<div class="flex flex-col sm:flex-row gap-space-md items-start">
+<div class="w-full sm:w-48 aspect-video border border-outline-variant rounded-[2px] overflow-hidden shrink-0 bg-surface-container">
+<img alt="赛博茶馆 第13集封面" class="w-full h-full object-cover" data-alt="Overhead flat-lay of disassembled minimalist AI hardware components and matte black circuit boards arranged neatly on warm washi paper, soft diffused studio lighting, quiet wabi-sabi editorial aesthetic with muted ochre and ink-black tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA58x5LrpM6twPlBwcwFLKuuum1188IMWbLeULyQcIfQvQN67hfN2OZxTYqQsWysFnEwbDNscmZIOixx8uqVSAkyBIaQvwOygnG6KTGUzODRZ6RUNIOT8UCSbeAjRk6giS2Vr4hbv9Cyn3lPh8boRTY5t9mUDEdfhEkhQhCg3ghitk-zQvN24sufPYri3XMQPoAnOWkDfKo_iXG33wAv2nHC21R8e6FX0ojQb_bHRbKVieEUKIPZoXn3OFsUuo7jG8"/>
+</div>
+<div class="flex flex-col justify-between gap-space-md flex-1">
+<p class="font-label-md text-label-md text-on-surface-variant">1920×1080 · 缺少 3:4 竖版裁剪</p>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="border border-outline-variant text-on-surface px-3 py-1 rounded-[2px] font-body-sm text-body-sm hover:bg-surface-container transition-colors duration-150" type="button">编辑封面</button>
+<button class="border border-outline-variant text-on-surface px-3 py-1 rounded-[2px] font-body-sm text-body-sm hover:bg-surface-container transition-colors duration-150" type="button">排期</button>
+<button class="border border-outline-variant text-on-surface-variant px-3 py-1 rounded-[2px] font-body-sm text-body-sm hover:bg-surface-container transition-colors duration-150" type="button">更多</button>
+</div>
+</div>
+</div>
+</article>
+<article class="pipeline-row py-space-md flex items-baseline justify-between gap-space-md" data-category="publish">
+<h3 class="font-body-md text-body-md text-on-surface">《极简桌面 2025：全黑金属工业风改造》</h3>
+<span class="font-label-md text-label-md text-on-surface-variant shrink-0">待发布 20:00</span>
+</article>
+<article class="pipeline-row py-space-md flex items-baseline justify-between gap-space-md" data-category="publish">
+<h3 class="font-body-md text-body-md text-on-surface">《3分钟看懂 WebGPU 实时着色器管线》</h3>
+<span class="font-label-md text-label-md text-on-surface-variant shrink-0">待发布 21:15</span>
+</article>
+<article class="pipeline-row py-space-md flex items-baseline justify-between gap-space-md" data-category="edit">
+<h3 class="font-body-md text-body-md text-on-surface">《独立开发者工具链：终端与字体美学》</h3>
+<span class="font-label-md text-label-md text-on-surface-variant shrink-0">待剪 明日</span>
+</article>
+<article class="pipeline-row py-space-md flex items-baseline justify-between gap-space-md" data-category="script">
+<h3 class="font-body-md text-body-md text-on-surface">《印刷粗野主义在数字展刊中的复兴》</h3>
+<span class="font-label-md text-label-md text-on-surface-variant shrink-0">待写稿 周五</span>
+</article>
+</div>
+</div>
+<div class="lg:col-span-5 space-y-space-xl">
+<section class="bg-surface-container border border-outline-variant rounded-[2px] p-space-lg space-y-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant pb-space-sm">发布检查</h2>
+<ul class="divide-y divide-outline-variant">
+<li class="py-2.5 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+<span class="font-body-md text-body-md text-on-surface">封面 16:9 已就绪</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">1920×1080</span>
+</li>
+<li class="py-2.5 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary inline-block"></span>
+<span class="font-body-md text-body-md text-tertiary">封面 3:4 待补齐</span>
+</div>
+<span class="font-label-md text-label-md text-tertiary">MISSING</span>
+</li>
+<li class="py-2.5 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+<span class="font-body-md text-body-md text-on-surface">字幕对齐无偏差</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">0.00s</span>
+</li>
+<li class="py-2.5 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+<span class="font-body-md text-body-md text-on-surface">音量 -16 LUFS</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">-16.0 LUFS</span>
+</li>
+<li class="py-2.5 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+<span class="font-body-md text-body-md text-on-surface">合规词扫描 0 风险</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">0 RISK</span>
+</li>
+</ul>
+</section>
+<section class="bg-surface-container border border-outline-variant rounded-[2px] p-space-lg space-y-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface border-b border-outline-variant pb-space-sm">热点雷达</h2>
+<div class="space-y-space-md">
+<div class="space-y-1.5">
+<div class="flex items-baseline justify-between gap-space-sm">
+<span class="font-body-md text-body-md text-on-surface">本地部署多模态模型实测</span>
+<span class="font-metric-md text-metric-md text-primary">94</span>
+</div>
+<div class="w-full h-1 bg-outline-variant/40">
+<div class="h-full bg-primary" style="width: 94%;"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-baseline justify-between gap-space-sm">
+<span class="font-body-md text-body-md text-on-surface">机械键盘客制化退烧指南</span>
+<span class="font-metric-md text-metric-md text-on-surface-variant">82</span>
+</div>
+<div class="w-full h-1 bg-outline-variant/40">
+<div class="h-full bg-primary/40" style="width: 82%;"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-baseline justify-between gap-space-sm">
+<span class="font-body-md text-body-md text-on-surface">2025 开源硬件展刊速览</span>
+<span class="font-metric-md text-metric-md text-on-surface-variant">68</span>
+</div>
+<div class="w-full h-1 bg-outline-variant/40">
+<div class="h-full bg-primary/40" style="width: 68%;"></div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</section>
+<section class="space-y-space-md">
+<div class="border-b border-outline-variant pb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">最近成片</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<article class="relative aspect-video border border-outline-variant rounded-[2px] overflow-hidden bg-surface-container group">
+<img alt="最近成片 1" class="w-full h-full object-cover grayscale sepia-[.25] contrast-95" data-alt="Minimalist desk setup with an anodized aluminum mechanical keyboard and warm ceramic teacup on a wooden table, soft morning shadows, quiet Eastern wabi-sabi editorial photography, desaturated warm paper-sepia tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoFCAKoScuM3IKiMM3H5FjiE3MGMqCCbJTEIlf2CNviSAaYWtmZa8dT-XAlefTPqQ8gUVK0sIgy2zu5v0QkQJB5O2ETOAp9IGw90-lEsGnpFu-kj9HSSnsmOLTWEPpx1Mqg0nOE8txTw_bqFCpYqe0kKbU1t_wyw-eTLfdrg7YrmMt8Aa_XvHTGInBKmvpWdnVOyTucWu1q67NxlNgqXgJTYya2VxX3Z9u89nxHgsGY-Q6w65_YTuW5xkv-Voeqns"/>
+<span class="absolute top-2 left-2 bg-surface/90 border border-outline-variant px-1.5 py-0.5 font-label-md text-label-md text-on-surface rounded-[1px]">B站</span>
+<span class="absolute bottom-2 right-2 bg-surface/90 border border-outline-variant px-1.5 py-0.5 font-label-md text-label-md text-on-surface rounded-[1px]">03:42</span>
+</article>
+<article class="relative aspect-video border border-outline-variant rounded-[2px] overflow-hidden bg-surface-container group">
+<img alt="最近成片 2" class="w-full h-full object-cover grayscale sepia-[.25] contrast-95" data-alt="Close-up of a vintage analog synthesizer dial and brushed steel panel in a dimly lit studio, tactile editorial photography, desaturated warm sepia and ink-black aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPax1ZxKAZqlh8PVz7zNhBQ8UYqT8DpsiMYMwY2UILux16LtM6W73Brrz_uVSuSRDoD43n2tsAr5IWVvOzB2JcGMppu7jcFZ34pGpaCrAb4_oQzu5WcDp-ggrr6yGCXqW8Qp-7wAMsebnqOi5Enuu3bLf-6Vu1QYoeKcXkTajpOG2PcnZwVaIARM0tY49yCT-Jzwg5PKqgRg-__FzuK4F0_nED-N-TCTEMtYNJsKzU9bCCoqL5hBEllZiqq0ZmF00"/>
+<span class="absolute top-2 left-2 bg-surface/90 border border-outline-variant px-1.5 py-0.5 font-label-md text-label-md text-on-surface rounded-[1px]">抖音</span>
+<span class="absolute bottom-2 right-2 bg-surface/90 border border-outline-variant px-1.5 py-0.5 font-label-md text-label-md text-on-surface rounded-[1px]">01:18</span>
+</article>
+<article class="relative aspect-video border border-outline-variant rounded-[2px] overflow-hidden bg-surface-container group">
+<img alt="最近成片 3" class="w-full h-full object-cover grayscale sepia-[.25] contrast-95" data-alt="Open art curation book with typographic grids resting on a linen cloth beside a brass fountain pen, soft diffused daylight, calm wabi-sabi print editorial aesthetic, warm paper-sepia monochrome tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_yY39ipcDWrtUZpS1EiFzsABfkqoGhbO7Sqg2xEJt8Q8_RxMxuAWbyEG9JUJcUIkkRoNseRI3xZfrUk4QnLydrGNqDPS-p6EHX8ke0uuulzQxcdQ4oYSc_AEPgoBx-e7WEzEfG58nBr8R9fY14DomjmFaegDa8cv274k1HWoD82eITZ0xQyD5yQBMpsHZ8iK5nSRkkxi3RGVufO-PpUPfRIp4G9HrN1EELe-EeIQvI-qj8K6xg2D4UcUuJCsF91c"/>
+<span class="absolute top-2 left-2 bg-surface/90 border border-outline-variant px-1.5 py-0.5 font-label-md text-label-md text-on-surface rounded-[1px]">小红书</span>
+<span class="absolute bottom-2 right-2 bg-surface/90 border border-outline-variant px-1.5 py-0.5 font-label-md text-label-md text-on-surface rounded-[1px]">02:05</span>
+</article>
+<article class="relative aspect-video border border-outline-variant rounded-[2px] overflow-hidden bg-surface-container group">
+<img alt="最近成片 4" class="w-full h-full object-cover grayscale sepia-[.25] contrast-95" data-alt="Architectural concrete corner of a quiet gallery with a single beam of natural sunlight casting geometric shadows, minimalist editorial photography, warm paper-sepia desaturated tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBCBo_KB_3_kQFTzgnpwNDQNBgqRDCtfU3OVpYLtWqIK0nC3LQyiZP8eswll69L2uAmfGAwpNzQpP2qflDS8yHAapthCxVqfKk0XslNXoBM8OWRdFZyO4Q7d0NLF0IjPanUFcQNFM7dphT16iDvqkg6LZHAObhxktRP53kzVlaRaXe6bcPXZTOPfz_3fZeo2CfEHz-b1pnxZu5GpjyC7njFBrjHsqdpXTtWY26HPJQcx1p5x-AeYLd72ipd0osB_0"/>
+<span class="absolute top-2 left-2 bg-surface/90 border border-outline-variant px-1.5 py-0.5 font-label-md text-label-md text-on-surface rounded-[1px]">B站</span>
+<span class="absolute bottom-2 right-2 bg-surface/90 border border-outline-variant px-1.5 py-0.5 font-label-md text-label-md text-on-surface rounded-[1px]">08:14</span>
+</article>
+</div>
+</section>
+</main>
+<script>
+    document.querySelectorAll('.platform-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.platform-tab').forEach(t => {
+          t.classList.remove('border-b-2', 'border-primary', 'text-primary', 'dark:border-inverse-primary', 'dark:text-inverse-primary');
+          t.classList.add('text-on-surface-variant', 'dark:text-surface-variant');
+        });
+        tab.classList.remove('text-on-surface-variant', 'dark:text-surface-variant');
+        tab.classList.add('border-b-2', 'border-primary', 'text-primary', 'dark:border-inverse-primary', 'dark:text-inverse-primary');
+      });
+    });
+
+    document.querySelectorAll('.pipeline-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.pipeline-filter').forEach(b => {
+          b.classList.remove('border-b-2', 'border-primary', 'text-primary');
+          b.classList.add('text-on-surface-variant');
+        });
+        btn.classList.remove('text-on-surface-variant');
+        btn.classList.add('border-b-2', 'border-primary', 'text-primary');
+
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.pipeline-row').forEach(row => {
+          if (filter === 'all' || row.getAttribute('data-category') === filter) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

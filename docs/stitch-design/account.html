@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>蒜鸟 · 账户工作台</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#c2542d",
+            "primary-fixed-dim": "#ffb59d",
+            "inverse-surface": "#31302e",
+            "tertiary-container": "#9f6c00",
+            "error-container": "#ffdad6",
+            "primary": "#a13c17",
+            "secondary-fixed-dim": "#a1d2ad",
+            "on-secondary-container": "#406e4f",
+            "surface": "#fcf9f5",
+            "tertiary": "#7f5500",
+            "outline-variant": "#dec0b7",
+            "surface-variant": "#e5e2de",
+            "surface-container": "#f0edea",
+            "background": "#fcf9f5",
+            "on-primary-fixed-variant": "#832701",
+            "primary-fixed": "#ffdbd0",
+            "on-tertiary-fixed": "#281800",
+            "on-surface": "#1c1c1a",
+            "on-background": "#1c1c1a",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#ffffff",
+            "secondary-fixed": "#bcefc8",
+            "on-primary-fixed": "#390c00",
+            "secondary": "#3a6849",
+            "on-error-container": "#93000a",
+            "on-surface-variant": "#57423b",
+            "secondary-container": "#bcefc8",
+            "on-tertiary-fixed-variant": "#614000",
+            "surface-container-high": "#ebe8e4",
+            "surface-bright": "#fcf9f5",
+            "surface-tint": "#a33e18",
+            "surface-dim": "#dcdad6",
+            "surface-container-highest": "#e5e2de",
+            "surface-container-low": "#f6f3ef",
+            "inverse-primary": "#ffb59d",
+            "on-secondary-fixed": "#00210e",
+            "tertiary-fixed": "#ffddaf",
+            "inverse-on-surface": "#f3f0ec",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "outline": "#8a726a",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#fbbb53",
+            "on-primary-container": "#fffeff",
+            "on-secondary-fixed-variant": "#224f33",
+            "surface-container-lowest": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-lg": ["\"PingFang SC, Noto Sans SC, sans-serif\""],
+            "headline-lg-mobile": ["\"Noto Serif SC, Source Han Serif, serif\""],
+            "label-md": ["\"PingFang SC, Noto Sans SC, sans-serif\""],
+            "body-sm": ["\"PingFang SC, Noto Sans SC, sans-serif\""],
+            "headline-sm": ["\"PingFang SC, Noto Sans SC, sans-serif\""],
+            "metric-sm": ["\"JetBrains Mono, monospace\""],
+            "metric-lg": ["\"JetBrains Mono, monospace\""],
+            "headline-md": ["\"Noto Serif SC, Source Han Serif, serif\""],
+            "body-md": ["\"PingFang SC, Noto Sans SC, sans-serif\""],
+            "label-sm": ["\"PingFang SC, Noto Sans SC, sans-serif\""],
+            "headline-lg": ["\"Noto Serif SC, Source Han Serif, serif\""]
+          },
+          "fontSize": {
+            "body-lg": ["15px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "metric-sm": ["13px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "metric-lg": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<aside class="fixed left-0 top-0 h-screen w-16 flex flex-col items-center py-4 z-40 bg-surface-container-lowest border-r border-outline-variant">
+<div class="flex flex-col items-center mb-6">
+<div aria-label="蒜鸟品牌标识" class="w-9 h-9 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center font-headline-md text-headline-md font-bold">
+        蒜
+      </div>
+<span class="mt-1 font-label-sm text-label-sm text-on-surface-variant">工作台</span>
+</div>
+<nav class="flex-1 flex flex-col items-center gap-3 w-full px-2">
+<a class="w-full py-2 rounded-lg flex flex-col items-center gap-1 text-primary font-bold bg-primary-fixed/40 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-sm text-label-sm">账户</span>
+</a>
+<a class="w-full py-2 rounded-lg flex flex-col items-center gap-1 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+<span class="font-label-sm text-label-sm">选题</span>
+</a>
+<a class="w-full py-2 rounded-lg flex flex-col items-center gap-1 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">send</span>
+<span class="font-label-sm text-label-sm">发布</span>
+</a>
+</nav>
+<div class="w-full px-2 pt-2 border-t border-outline-variant/60">
+<a class="w-full py-2 rounded-lg flex flex-col items-center gap-1 text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-sm text-label-sm">设置</span>
+</a>
+</div>
+</aside>
+<div class="pl-16 min-h-screen flex flex-col">
+<header class="sticky top-0 z-30 bg-surface border-b border-outline-variant flex justify-between items-center px-6 h-14 w-full">
+<div class="flex items-center gap-8 h-full">
+<h1 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">账户工作台</h1>
+<nav class="flex items-center gap-6 h-full">
+<a class="h-full flex items-center font-label-md text-label-md border-b-2 border-primary text-primary font-bold" href="#">全部平台</a>
+<a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" href="#">抖音</a>
+<a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" href="#">小红书</a>
+<a class="h-full flex items-center font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-150" href="#">B站</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant absolute left-2.5 top-1/2 -translate-y-1/2">search</span>
+<input class="w-56 h-8 pl-8 pr-3 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container transition-colors" placeholder="搜索剧集、选题或分镜..." type="text"/>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-fixed/50 text-on-secondary-fixed-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span>已同步 · 2分钟前</span>
+</div>
+<img alt="创作者头像" class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A minimalist editorial portrait of an independent Chinese short-drama director in a warm studio environment, wearing dark casual workwear. Soft natural daylight from a side window, warm archival paper background tones, crisp focus, calm and professional expression, muted earthy color palette matching #F6F3ED and #1A1A18." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQ15kb2xRV9ZcB5q3EyxFx1FnVQFljG5PdKxVuGJX7fVGrDZU-mHOTth-Cb8eaM6eMtvW0P8fB5Oan2ly0NH24S6m66JREYU86Y6DnaHRVwhTUDY146lEdiJOk2KcAhrxJn7yqnkv6pAqFVJda9g_55HLMLzIToB0ngpGDotCm4dvvvo30S4INh-eANnDNd0cm5-Xx-LqKj5gLysWVzgPQsHO0hpvgjQmE-r6rn0271x2ER4mIgxKxXw-RLyB_Atw"/>
+</div>
+</header>
+<main class="flex-1 p-6 max-w-[1440px] w-full mx-auto space-y-6">
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 flex items-center justify-between gap-6">
+<div class="space-y-1">
+<div class="flex items-center gap-2.5">
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-medium">今日主线</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+              3 条待发布，最近一条 <span class="font-metric-sm text-metric-sm text-primary font-semibold tabular-nums">19:30</span> 到点
+            </h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            昨日发布《赛博茶馆 第12集》24h 完播率达 <span class="font-metric-sm text-metric-sm text-on-surface tabular-nums">46.8%</span>（高于近7日均值 +4.2%），建议优先完成晚间黄金档排期。
+          </p>
+</div>
+<button class="shrink-0 h-9 px-5 rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md font-medium hover:bg-primary transition-colors duration-150 flex items-center gap-1.5">
+<span>去发布</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</section>
+<section class="grid grid-cols-12 gap-4">
+<div class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">B站粉丝</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-secondary-fixed/60 text-on-secondary-fixed-variant tabular-nums">+2.4%</span>
+</div>
+<div class="mt-3 flex items-end justify-between">
+<span class="font-metric-lg text-metric-lg text-on-surface tabular-nums">142,890</span>
+<svg class="w-16 h-6 text-secondary" fill="none" viewbox="0 0 64 24">
+<path d="M2 20 L14 16 L26 18 L38 11 L50 13 L62 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</div>
+</div>
+<div class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">抖音粉丝</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-secondary-fixed/60 text-on-secondary-fixed-variant tabular-nums">+5.1%</span>
+</div>
+<div class="mt-3 flex items-end justify-between">
+<span class="font-metric-lg text-metric-lg text-on-surface tabular-nums">386,410</span>
+<svg class="w-16 h-6 text-secondary" fill="none" viewbox="0 0 64 24">
+<path d="M2 21 L14 19 L26 14 L38 12 L50 7 L62 3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</div>
+</div>
+<div class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">近7日播放</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-primary-fixed/70 text-on-primary-fixed-variant tabular-nums">-1.2%</span>
+</div>
+<div class="mt-3 flex items-end justify-between">
+<span class="font-metric-lg text-metric-lg text-on-surface tabular-nums">1,284,500</span>
+<svg class="w-16 h-6 text-primary-container" fill="none" viewbox="0 0 64 24">
+<path d="M2 8 L14 10 L26 6 L38 14 L50 12 L62 16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</div>
+</div>
+<div class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">平均完播率</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-secondary-fixed/60 text-on-secondary-fixed-variant tabular-nums">+3.8%</span>
+</div>
+<div class="mt-3 flex items-end justify-between">
+<span class="font-metric-lg text-metric-lg text-on-surface tabular-nums">42.6%</span>
+<svg class="w-16 h-6 text-secondary" fill="none" viewbox="0 0 64 24">
+<path d="M2 18 L14 17 L26 13 L38 14 L50 8 L62 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
+</svg>
+</div>
+</div>
+</section>
+<section class="grid grid-cols-12 gap-4 items-start">
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between gap-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">待办流水线</h3>
+<div class="flex items-center gap-1.5 flex-wrap">
+<button class="px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-medium">全部 (6)</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">待补封面</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">待发布</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">待剪</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">待写稿</button>
+<button class="px-2.5 py-1 rounded hover:bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">待选题</button>
+</div>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="bg-surface-container-low/50">
+<div class="px-4 py-3 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3 min-w-0">
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm shrink-0">待补封面</span>
+<span class="font-body-md text-body-md font-medium text-on-surface truncate">《赛博茶馆 第13集：雨夜来客》</span>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">B站 · 抖音</span>
+<span class="font-metric-sm text-metric-sm text-primary tabular-nums">19:30 截止</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_less</span>
+</div>
+</div>
+<div class="px-4 pb-4 pt-1 flex items-center justify-between gap-4 border-t border-outline-variant/50 mx-4">
+<div class="flex items-center gap-3.5">
+<img alt="16:9 封面预览图" class="w-32 aspect-video rounded object-cover border border-outline-variant bg-surface-container" data-alt="A cinematic 16:9 AIGC short-drama still frame of a rainy cyberpunk teahouse at night. Warm amber paper lanterns reflecting on wet cobblestones, subtle mist, minimalist editorial framing, muted warm terracotta and deep charcoal palette matching #F6F3ED and #1A1A18." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX12nNXdYGrqS_cuDHEMugzIX64SNj1o6nlsmKD3RS2gEql1ZD2P0yuaAJRKjOyUMrx8kf6Eh1TG4Awk2HLOxcCNFOXl9LjekyJj3m91jPOo9Ag0P_K0nc_mIjtMPhq8VpZ3HDJfjzQLEGCAfIDF-JCMiwvaN5ni2R3bLlAQSwYYqtuuOYQPx07lj0QQIBudsEkeAJmlPbWi_Yh--FrVAc79p0f_Dt51p6GQ8H4L69K6EF4KfeeT49H3E92GP29QQ"/>
+<div class="space-y-1">
+<div class="font-label-md text-label-md text-on-surface">16:9 横版封面预览</div>
+<div class="font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">1920 × 1080 · PNG · 2.4 MB</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">缺少 3:4 小红书竖版裁剪</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="h-8 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors">编辑</button>
+<button class="h-8 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors">排期</button>
+<button class="h-8 px-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors">更多</button>
+</div>
+</div>
+</div>
+<div class="px-4 py-3 flex items-center justify-between gap-4 hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<span class="px-2 py-0.5 rounded bg-secondary-fixed/70 text-on-secondary-fixed-variant font-label-sm text-label-sm shrink-0">待发布</span>
+<span class="font-body-md text-body-md text-on-surface truncate">《民国奇探录 EP04：消失的底片》</span>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">小红书</span>
+<span class="font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">20:00 定时</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="px-4 py-3 flex items-center justify-between gap-4 hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed/70 text-on-tertiary-fixed-variant font-label-sm text-label-sm shrink-0">待剪</span>
+<span class="font-body-md text-body-md text-on-surface truncate">《AI 导演手记：第8期镜头调度》</span>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">B站</span>
+<span class="font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">明日 12:00</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="px-4 py-3 flex items-center justify-between gap-4 hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm shrink-0">待写稿</span>
+<span class="font-body-md text-body-md text-on-surface truncate">《赛博茶馆 第14集：旧账》</span>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">全平台</span>
+<span class="font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">周四 18:00</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<div class="px-4 py-3 flex items-center justify-between gap-4 hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm shrink-0">待选题</span>
+<span class="font-body-md text-body-md text-on-surface truncate">《周末番外：非遗手艺人的AI重塑》</span>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">抖音 · 小红书</span>
+<span class="font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">周六 10:00</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 space-y-4">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">发布检查</h3>
+<span class="font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">4/5 通过</span>
+</div>
+<ul class="space-y-2.5">
+<li class="flex items-center justify-between text-body-sm">
+<span class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+                  封面 16:9
+                </span>
+<span class="font-label-sm text-label-sm text-secondary">已就绪</span>
+</li>
+<li class="flex items-center justify-between text-body-sm">
+<span class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-primary-container">error</span>
+                  封面 3:4
+                </span>
+<span class="font-label-sm text-label-sm text-primary-container">待补齐</span>
+</li>
+<li class="flex items-center justify-between text-body-sm">
+<span class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+                  字幕对齐
+                </span>
+<span class="font-label-sm text-label-sm text-secondary">无偏差</span>
+</li>
+<li class="flex items-center justify-between text-body-sm">
+<span class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+                  音量 -16 LUFS
+                </span>
+<span class="font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">-15.8</span>
+</li>
+<li class="flex items-center justify-between text-body-sm">
+<span class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+                  合规词扫描
+                </span>
+<span class="font-label-sm text-label-sm text-secondary">0 风险</span>
+</li>
+</ul>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">热点雷达</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">今日候选</span>
+</div>
+<div class="space-y-3">
+<div class="space-y-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-on-surface truncate">AI 短剧分镜一致性工作流</span>
+<span class="font-metric-sm text-metric-sm text-primary tabular-nums">94</span>
+</div>
+<div class="h-1 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[94%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-on-surface truncate">国风悬疑微短剧叙事节奏</span>
+<span class="font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">82</span>
+</div>
+<div class="h-1 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[82%]"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-on-surface truncate">独立创作者音频母带标准</span>
+<span class="font-metric-sm text-metric-sm text-on-surface-variant tabular-nums">68</span>
+</div>
+<div class="h-1 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[68%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">最近成片</h3>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">查看全部</a>
+</div>
+<div class="grid grid-cols-12 gap-4">
+<article class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group">
+<div class="relative aspect-video bg-surface-container">
+<img alt="赛博茶馆 第12集" class="w-full h-full object-cover" data-alt="A 16:9 film still from a Chinese AIGC short drama set in an atmospheric vintage teahouse with warm paper lanterns, subtle steam rising from a porcelain cup, editorial lighting, muted warm paper and ink tones matching #F6F3ED and #1A1A18." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ77Pdwj1Pl73xwOdvIvqz2U5O3Od7exsif5M5v5nuY2sq8-pEeQBEfD9QqjFlpi-hBZi-h0hc1wLbFkj-xP1E2lFfgIkuVNdVwOlIL-ulGFlWFHfUGYc0nCRW0eIMqlEryApQEW-Pe5Ng8uRoZSt2LtXAN0V5qPVKKbAcp2YWX4zMxF_vS0I_y4FU8iX7PfZaX2jCxrfWdFqiCjAAHLK6QjeOmLda_XaZ39mfIruMAgvgy3KkSikKbFWBZAJCcho"/>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-inverse-surface/85 text-inverse-on-surface font-label-sm text-label-sm">B站</span>
+<span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-inverse-surface/85 text-inverse-on-surface font-metric-sm text-metric-sm tabular-nums">03:42</span>
+</div>
+<div class="p-3">
+<h4 class="font-body-md text-body-md font-medium text-on-surface truncate">《赛博茶馆 第12集：旧时钟》</h4>
+<p class="mt-0.5 font-body-sm text-body-sm text-on-surface-variant tabular-nums">昨日 19:30 发布 · 播放 18.4w</p>
+</div>
+</article>
+<article class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group">
+<div class="relative aspect-video bg-surface-container">
+<img alt="民国奇探录 EP03" class="w-full h-full object-cover" data-alt="A 16:9 cinematic still of a 1930s Shanghai detective desk with a vintage brass lamp, old photographs, and handwritten notes. Soft directional studio lighting, warm archival paper tones and deep charcoal shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdweX0txZCB0itM_aBt7saux9fsQCmccW1KpBzNPxzpcWU5MvGGtg7jP4IDf-0ljpiqjKT9NXXMaMbiRR9FicF1HnRoNE_epdKoWlU7LOK90GTH0u3pUPKMlMHQf5czUds1w9ns0HqOMpeCP9AEf6sieOd7tQEoQfKOLwzTet43ZX3g5dUZCvngTcAUfxaFMFp3y5BbEkJoptyujwColnBArpnm9Meys1wfJkDBfGke8zH_0DGD-amPiIWLfCQrvQ"/>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-inverse-surface/85 text-inverse-on-surface font-label-sm text-label-sm">抖音</span>
+<span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-inverse-surface/85 text-inverse-on-surface font-metric-sm text-metric-sm tabular-nums">02:18</span>
+</div>
+<div class="p-3">
+<h4 class="font-body-md text-body-md font-medium text-on-surface truncate">《民国奇探录 EP03：暗房》</h4>
+<p class="mt-0.5 font-body-sm text-body-sm text-on-surface-variant tabular-nums">2天前发布 · 播放 31.2w</p>
+</div>
+</article>
+<article class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group">
+<div class="relative aspect-video bg-surface-container">
+<img alt="AI 导演手记 第7期" class="w-full h-full object-cover" data-alt="A 16:9 minimalist overhead shot of a filmmaker storyboard notebook, mechanical pencil, and color swatch cards on a warm wooden desk. Natural daylight, clean editorial aesthetic matching #F6F3ED and #C2542D." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc7dNRwuW_ij3LN6qTd-E4nppibA3_2bQmOMwauPWUWVtLBflJLCzlEB-I7f0YooIu-6e1qVefGqcMDHvx0LEH_rOMXQumVF0qm5Fis0lTfSXCtWZtLkAZIiEeFPD16_LIM7k7Xg33udA9XDlxtovVr_034D7r5bFW6u7_FBYWf6dZrPzlCgzqaP7hb2cG74dgeENZuoC7CJAtdP8pp9yIQ0L02n6KK2FzgelrDGQRzZ0i7RQU5Lm6B0jCEq28lKo"/>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-inverse-surface/85 text-inverse-on-surface font-label-sm text-label-sm">小红书</span>
+<span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-inverse-surface/85 text-inverse-on-surface font-metric-sm text-metric-sm tabular-nums">04:05</span>
+</div>
+<div class="p-3">
+<h4 class="font-body-md text-body-md font-medium text-on-surface truncate">《AI 导演手记：第7期转场》</h4>
+<p class="mt-0.5 font-body-sm text-body-sm text-on-surface-variant tabular-nums">4天前发布 · 播放 9.6w</p>
+</div>
+</article>
+<article class="col-span-12 sm:col-span-6 lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden group">
+<div class="relative aspect-video bg-surface-container">
+<img alt="山居秋暝 番外篇" class="w-full h-full object-cover" data-alt="A 16:9 atmospheric film still of a quiet mountain bamboo courtyard in morning mist, warm terracotta roof tiles, minimalist Chinese architectural framing, soft diffused light and muted earthy palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOO8TQeVQ8OH9FMJV91DNEAevEr2uyPmE7URurfk6m9XRuQM2KF7ZWiTOvWd7Bv1xazGojvP9x1oh8OM4z3SyeCM_fPT0XseTOsGBUik3G1OYOHETRt4rTuez7NMURMUYb2Vx4mk7XXvn8U5zkLw2J30viAfT85ZJxErPCID0-aXz-6WzNSO8JHL5NakwaQny0dHdoLDJjM-cSrSJr4kDOXcqJIjiyW6PBKQ2qAVknpW_vfO0Q5yGKC-zV4EPzJSs"/>
+<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-inverse-surface/85 text-inverse-on-surface font-label-sm text-label-sm">B站</span>
+<span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-inverse-surface/85 text-inverse-on-surface font-metric-sm text-metric-sm tabular-nums">05:12</span>
+</div>
+<div class="p-3">
+<h4 class="font-body-md text-body-md font-medium text-on-surface truncate">《山居秋暝 番外篇：晨雾》</h4>
+<p class="mt-0.5 font-body-sm text-body-sm text-on-surface-variant tabular-nums">6天前发布 · 播放 14.1w</p>
+</div>
+</article>
+</div>
+</section>
+</main>
+</div>
+</body></html>

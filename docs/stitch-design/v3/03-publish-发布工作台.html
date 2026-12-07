@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html data-fx="03" data-fx-bg="#fcf9f3" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>蒜鸟 · 发布工作台 · 03 东方侘寂</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans:wght@400;500&amp;family=Noto+Serif:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#baccb5",
+            "surface": "#fcf9f3",
+            "tertiary-container": "#b64937",
+            "surface-container-highest": "#e5e2dc",
+            "on-background": "#1c1c18",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#111f11",
+            "on-secondary-fixed-variant": "#3b4b3a",
+            "surface-dim": "#dcdad4",
+            "inverse-primary": "#ffb597",
+            "background": "#fcf9f3",
+            "secondary-container": "#d5e8d0",
+            "surface-container": "#f1eee7",
+            "on-tertiary-fixed": "#3f0200",
+            "tertiary": "#963121",
+            "tertiary-fixed": "#ffdad4",
+            "on-surface-variant": "#53433d",
+            "surface-container-low": "#f6f3ed",
+            "on-primary-container": "#ffeae2",
+            "inverse-on-surface": "#f3f0ea",
+            "primary-fixed-dim": "#ffb597",
+            "surface-bright": "#fcf9f3",
+            "error-container": "#ffdad6",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#31302d",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#ebe8e2",
+            "outline-variant": "#d9c2b9",
+            "primary-fixed": "#ffdbcd",
+            "surface-tint": "#8e4d30",
+            "on-secondary-container": "#586956",
+            "on-tertiary-container": "#ffeae6",
+            "on-primary-fixed-variant": "#71361b",
+            "secondary-fixed": "#d5e8d0",
+            "primary-container": "#9e5a3c",
+            "on-surface": "#1c1c18",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#360f00",
+            "primary": "#814327",
+            "secondary": "#526350",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#842416",
+            "tertiary-fixed-dim": "#ffb4a6",
+            "surface-variant": "#e5e2dc",
+            "on-error-container": "#93000a",
+            "outline": "#86736c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "gutter": "1.5rem",
+            "margin": "2.5rem",
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Noto Serif"],
+            "display-lg": ["Noto Serif"],
+            "body-md": ["Noto Sans"],
+            "label-md": ["JetBrains Mono"],
+            "headline-sm": ["Noto Serif"],
+            "metric-md": ["JetBrains Mono"],
+            "label-lg": ["JetBrains Mono"],
+            "headline-lg": ["Noto Serif"],
+            "body-lg": ["Noto Sans"],
+            "body-sm": ["Noto Sans"],
+            "metric-lg": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "headline-md": ["22px", { "lineHeight": "32px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "display-lg": ["36px", { "lineHeight": "48px", "letterSpacing": "0.08em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "label-md": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-sm": ["18px", { "lineHeight": "28px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "metric-md": ["16px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "500" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-lg": ["28px", { "lineHeight": "40px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "metric-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+<!-- fx-layer -->
+<link rel="stylesheet" href="fx/fx.css">
+<style>
+</style>
+<script src="fx/fx.js" defer></script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<header class="bg-surface border-b border-outline-variant sticky top-0 z-30 w-full">
+<div class="flex justify-between items-center w-full px-margin py-space-md max-w-[1440px] mx-auto">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="w-7 h-7 border border-primary-container text-primary-container font-headline-sm text-headline-sm flex items-center justify-center leading-none select-none">蒜</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">蒜鸟</span>
+</div>
+<span class="text-outline-variant">|</span>
+<button aria-label="返回" class="text-on-surface-variant hover:text-on-surface transition-colors duration-150 flex items-center" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">赛博修仙 第13集：雨夜来客</h1>
+</div>
+<div class="flex items-center gap-space-md">
+<button class="px-space-md py-space-xs border border-outline-variant text-on-surface font-body-md text-body-md hover:bg-surface-container transition-colors duration-150" type="button">
+          存草稿
+        </button>
+<button class="px-space-md py-space-xs bg-primary-container text-on-primary font-body-md text-body-md hover:bg-primary transition-colors duration-150" type="button">
+          定时发布 19:30
+        </button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-[1440px] mx-auto flex flex-col lg:flex-row">
+<aside class="w-full lg:w-[300px] shrink-0 border-b lg:border-b-0 lg:border-r border-outline-variant p-space-lg flex flex-col gap-space-lg">
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">发布前检查</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">2/5 待处理</span>
+</div>
+<div class="relative pl-space-xs">
+<div class="absolute left-[11px] top-3 bottom-3 w-px bg-outline-variant"></div>
+<div class="flex flex-col gap-space-md">
+<div class="relative flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary relative z-10 ring-4 ring-surface"></span>
+<span class="font-body-md text-body-md text-on-surface">1. 素材校验</span>
+<span class="ml-auto font-label-md text-label-md text-secondary">已完成</span>
+</div>
+<div class="relative flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container relative z-10 ring-4 ring-surface"></span>
+<span class="font-body-md text-body-md text-primary-container font-medium">2. 平台差异</span>
+<span class="ml-auto font-label-md text-label-md text-primary-container">进行中</span>
+</div>
+<div class="relative flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant relative z-10 ring-4 ring-surface"></span>
+<span class="font-body-md text-body-md text-on-surface-variant">3. 定时确认</span>
+<span class="ml-auto font-label-md text-label-md text-on-surface-variant">未开始</span>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant divide-y divide-outline-variant">
+<div class="py-space-sm flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">封面 16:9</span>
+<span class="font-label-md text-label-md text-secondary">已就绪 1920×1080</span>
+</div>
+<div class="py-space-sm flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">封面 3:4</span>
+<span class="font-label-md text-label-md text-tertiary">待补齐 1080×1440</span>
+</div>
+<div class="py-space-sm flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">字幕对齐</span>
+<span class="font-label-md text-label-md text-secondary">无偏帧</span>
+</div>
+<div class="py-space-sm flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">音量</span>
+<span class="font-label-md text-label-md text-secondary">−15.8 LUFS</span>
+</div>
+<div class="py-space-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface">合规词扫描</span>
+<span class="font-label-md text-label-md text-tertiary">2 处风险</span>
+</div>
+<div class="bg-surface-container border border-outline-variant p-space-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface">「惨死」</span>
+<span class="font-label-md text-label-md text-on-surface-variant">02:14</span>
+</div>
+<button class="px-space-sm py-0.5 border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors duration-150" type="button">
+                去处理
+              </button>
+</div>
+<div class="h-px bg-outline-variant"></div>
+<div class="flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface">「血腥」</span>
+<span class="font-label-md text-label-md text-on-surface-variant">03:47</span>
+</div>
+<button class="px-space-sm py-0.5 border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors duration-150" type="button">
+                去处理
+              </button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<section class="flex-1 min-w-0 border-b lg:border-b-0 lg:border-r border-outline-variant p-space-lg flex flex-col gap-space-lg">
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">内容字段</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">双平台同步编辑</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface-variant" for="video-title">标题</label>
+<input class="w-full bg-surface border-0 border-b border-outline-variant focus:border-primary-container focus:ring-0 px-0 py-space-sm font-headline-md text-headline-md text-on-surface placeholder:text-on-surface-variant" id="video-title" type="text" value="赛博修仙第13集：雨夜来客为什么停在三点"/>
+<div class="flex justify-end">
+<span class="font-label-md text-label-md text-on-surface-variant" id="title-counter">共 20 字 / B站 80 / 抖音 55</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface-variant" for="video-desc">正文简介</label>
+<textarea class="w-full bg-surface border border-outline-variant focus:border-primary-container focus:ring-0 p-space-sm font-body-md text-body-md text-on-surface resize-none" id="video-desc" rows="3">子夜三点，雨幕笼罩九重霓虹坊市，一位身披蓑衣的机械剑修叩响了丹炉铺的门。
+他带来的不是灵石，而是一枚刻着旧日宗门编号的破损芯片。</textarea>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface-variant">标签</span>
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="px-space-sm py-space-xs bg-surface-container border border-outline-variant font-label-md text-label-md text-on-surface">#赛博修仙</span>
+<span class="px-space-sm py-space-xs bg-surface-container border border-outline-variant font-label-md text-label-md text-on-surface">#AI短剧</span>
+<span class="px-space-sm py-space-xs bg-surface-container border border-outline-variant font-label-md text-label-md text-on-surface">#悬疑</span>
+<button class="px-space-sm py-space-xs border border-dashed border-outline-variant font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:border-outline transition-colors duration-150" type="button">
+            + 添加
+          </button>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-lg text-label-lg text-on-surface-variant">封面选择</span>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="border-2 border-primary-container bg-surface-container aspect-video overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A cinematic widescreen cyber-xianxia scene set in a rainy midnight ancient Chinese street fused with subtle neon holograms. A lone swordsman in a woven bamboo hat and dark cloak stands beneath warm lantern light, rain droplets reflecting ochre and ink-green tones on wet stone pavement. Editorial Wabi-Sabi aesthetic, muted warm paper palette, calm and mysterious atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBa-nR2V0lHBtG5N0Meb2PFk5zsKVgbf4UrtNEWK__zX6jbiBACRuxiTWQHfBYcFFYZJ7bplKAPNJvhykRtLdLc3NXP6FT8JjwkNEAmUfkripqiYzC4BDaFR_jMzZ14LhHcPBxW3O8Re09ES6-R6yppo6aYgWjqyRzYTYzt1PaIPO3Ga84SX_wqmbPskfVb4ETA9KmkJL3Fr3KzvCeI7JwfP7wIWZywA8ED6QSyKm2NJNe0GLZ9Dyc7D9lfoe0ogIA"/>
+<span class="absolute top-2 left-2 px-space-xs py-0.5 bg-surface border border-outline-variant font-label-md text-label-md text-primary-container">已选 16:9</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">横版封面 · 1920×1080</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<button class="border border-dashed border-outline-variant bg-surface-container-low hover:bg-surface-container transition-colors duration-150 aspect-video flex flex-col items-center justify-center gap-space-xs text-on-surface-variant" type="button">
+<span class="material-symbols-outlined text-[24px]">add</span>
+<span class="font-label-md text-label-md">上传 3:4 竖版封面</span>
+</button>
+<span class="font-label-md text-label-md text-tertiary">待补齐 · 1080×1440</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface-variant">发布时间</span>
+<div class="flex flex-wrap items-center gap-space-md border-b border-outline-variant pb-space-xs" id="schedule-pills">
+<button class="schedule-pill pb-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-150" type="button">现在</button>
+<button class="schedule-pill pb-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-150" type="button">12:00</button>
+<button class="schedule-pill pb-space-xs font-label-lg text-label-lg text-primary-container border-b-2 border-primary-container font-medium" type="button">19:30</button>
+<button class="schedule-pill pb-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-150" type="button">21:00</button>
+<button class="schedule-pill pb-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-150" type="button">自定义</button>
+</div>
+</div>
+</section>
+<aside class="w-full lg:w-[420px] shrink-0 p-space-lg flex flex-col gap-space-lg">
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">双平台预览</h2>
+<div class="flex items-center gap-space-md">
+<button class="preview-tab pb-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-150" type="button">B站</button>
+<button class="preview-tab pb-space-xs font-label-lg text-label-lg text-primary-container border-b-2 border-primary-container font-bold" type="button">抖音</button>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">B站信息流预览</span>
+<span class="font-label-md text-label-md text-secondary">16:9 适配正常</span>
+</div>
+<div class="aspect-video bg-surface-container-high border border-outline-variant overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A moody cyber-xianxia landscape frame showing an ancient Chinese courtyard in heavy rain, glowing talisman circuits etched into wooden pillars, warm ochre lantern light contrasting with cool slate shadows, editorial paper-grain texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTw_SvL9XgDtNRttaqnHqEN6YB6APJ6JHvVsh8wgAW290X5Rs_Dngw_JYNUiwD5uRRYXlTX_UlX7rkpHnIlZCCC0v6rqpfLMPeYRSiYLgD8kcUALiN_0k6zqXY2tDpaV1aFAmOdXZ2Wlu8NHRDXhWceOkJgEPqtf859W3_8Jalo1z5W1aMdLzG9xt6H4-m5DXA_3fRK9VecW_7Vq4Rq6Epfr65rGOjN0fH_y6pc5YXYEDIkuQYHdO9kmlnhz2IFSk"/>
+</div>
+<h3 class="font-body-md text-body-md text-on-surface font-medium line-clamp-2">
+          赛博修仙第13集：雨夜来客为什么停在三点
+        </h3>
+<div class="flex items-center justify-between font-label-md text-label-md text-on-surface-variant pt-space-xs border-t border-outline-variant">
+<span>UP主：蒜鸟剧场</span>
+<span>12.4万 播放</span>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">抖音竖版信息流预览</span>
+<span class="font-label-md text-label-md text-tertiary">标题含折叠风险</span>
+</div>
+<div class="relative mx-auto w-[220px] aspect-[9/16] bg-surface-container-highest border border-outline-variant overflow-hidden flex flex-col justify-end">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A vertical 9:16 cyber-xianxia portrait of a mysterious hooded figure holding a glowing bronze compass in a misty bamboo forest at night, warm parchment and ochre highlights, subtle film grain, calm contemplative editorial mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuwG9SZVyAvf0uFgnYPVj74lMX0YGHkcDuriqL4Lm1cyH9xpYt5wEaFgSqRT3yUxYtGwdZjOSijAqFj3Qxzl5FQWq4DjY1ySXa0TkOGwYapSzBlW05EiYfgtxgnBPjb0lrPtE-SwjNTGO4up8bzpIhEdW4ppMXgcDN6dKqNnZGaINcGrrFQ6ZpBxwGhKVrqAd8KgXgcapvjtSxWTfd_7z545bX7WJXwvr_pm7SfIbtodpbYBMnAGmKP-mFbbilUrU"/>
+<div class="absolute right-2 bottom-16 flex flex-col items-center gap-space-sm text-surface z-10">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+<span class="font-label-md text-label-md">2.8w</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[20px]">chat_bubble</span>
+<span class="font-label-md text-label-md">1420</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[20px]">bookmark</span>
+<span class="font-label-md text-label-md">689</span>
+</div>
+</div>
+<div class="relative z-10 p-space-sm pr-10 bg-on-surface/75 text-surface flex flex-col gap-space-xs">
+<p class="font-body-sm text-body-sm leading-snug">
+              赛博修仙第13集：雨夜来客为什么<span class="border-r-2 border-tertiary pr-1 mr-1"></span><span class="font-label-md text-label-md text-tertiary-fixed">此后被折叠</span>
+</p>
+<p class="font-label-md text-label-md text-surface-variant">
+              #赛博修仙 #AI短剧 #悬疑
+            </p>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<script>
+    const titleInput = document.getElementById('video-title');
+    const titleCounter = document.getElementById('title-counter');
+    if (titleInput && titleCounter) {
+      const updateCount = () => {
+        const len = titleInput.value.length;
+        titleCounter.textContent = `共 ${len} 字 / B站 80 / 抖音 55`;
+      };
+      updateCount();
+      titleInput.addEventListener('input', updateCount);
+    }
+
+    document.querySelectorAll('.schedule-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.schedule-pill').forEach(b => {
+          b.className = 'schedule-pill pb-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-150';
+        });
+        btn.className = 'schedule-pill pb-space-xs font-label-lg text-label-lg text-primary-container border-b-2 border-primary-container font-medium';
+      });
+    });
+
+    document.querySelectorAll('.preview-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.preview-tab').forEach(t => {
+          t.className = 'preview-tab pb-space-xs font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-150';
+        });
+        tab.className = 'preview-tab pb-space-xs font-label-lg text-label-lg text-primary-container border-b-2 border-primary-container font-bold';
+      });
+    });
+  </script>
+</body></html>

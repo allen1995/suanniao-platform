@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+
+<html data-fx="01" data-fx-bg="#131313" data-fx-accent="#caf300" class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>蒜鸟 · 账户工作台 · 01 酸性金属</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-low": "#1c1b1b",
+            "surface-bright": "#3a3939",
+            "primary-container": "#caf300",
+            "on-error": "#690005",
+            "tertiary-fixed": "#cde7f3",
+            "inverse-primary": "#536600",
+            "on-surface-variant": "#c5c9ac",
+            "on-surface": "#e5e2e1",
+            "inverse-on-surface": "#313030",
+            "surface-container-high": "#2a2a2a",
+            "surface-tint": "#b0d500",
+            "surface": "#131313",
+            "error-container": "#93000a",
+            "on-primary": "#2a3400",
+            "tertiary-container": "#cde7f3",
+            "on-secondary-container": "#fff6f6",
+            "on-background": "#e5e2e1",
+            "on-tertiary-fixed-variant": "#324a54",
+            "on-secondary-fixed": "#40000f",
+            "on-tertiary": "#1b343d",
+            "on-tertiary-fixed": "#041e28",
+            "surface-container": "#201f1f",
+            "secondary-fixed-dim": "#ffb2b9",
+            "tertiary-fixed-dim": "#b1cad7",
+            "on-primary-fixed": "#171e00",
+            "primary": "#ffffff",
+            "secondary-fixed": "#ffdadc",
+            "surface-container-highest": "#353534",
+            "on-error-container": "#ffdad6",
+            "background": "#131313",
+            "on-secondary": "#67001e",
+            "error": "#ffb4ab",
+            "secondary-container": "#e2044d",
+            "outline": "#8f9378",
+            "outline-variant": "#444932",
+            "inverse-surface": "#e5e2e1",
+            "on-primary-container": "#596c00",
+            "secondary": "#ffb2b9",
+            "surface-dim": "#131313",
+            "on-secondary-fixed-variant": "#91002e",
+            "on-primary-fixed-variant": "#3e4c00",
+            "surface-variant": "#353534",
+            "on-tertiary-container": "#506873",
+            "primary-fixed": "#caf300",
+            "primary-fixed-dim": "#b0d500",
+            "surface-container-lowest": "#0e0e0e",
+            "tertiary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "display-lg": ["Space Grotesk"],
+            "label-lg": ["JetBrains Mono"],
+            "body-md": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "label-md": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Space Grotesk"],
+            "label-sm": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "display-lg": ["56px", { "lineHeight": "60px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 24s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .stroke-text {
+      -webkit-text-stroke: 1px #e5e2e1;
+      color: transparent;
+    }
+  </style>
+<!-- fx-layer -->
+<link rel="stylesheet" href="fx/fx.css">
+<style>
+</style>
+<script src="fx/fx.js" defer></script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- 1. TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-surface-container-lowest border-b border-outline-variant dark:border-outline-variant w-full">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-[1440px] mx-auto">
+<!-- Left: Brand Stamp + Name -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container text-on-primary-fixed flex items-center justify-center font-headline-sm text-headline-sm font-bold rounded-none shrink-0">
+          蒜
+        </div>
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-primary tracking-tight">
+          蒜鸟账户工作台
+        </span>
+</div>
+<!-- Center: Platform Navigation Links -->
+<nav aria-label="平台切换" class="hidden md:flex items-center gap-8">
+<button class="nav-platform-btn border-b-2 border-primary-container dark:border-primary-container text-primary-container dark:text-primary-container font-bold pb-1 font-label-md text-label-md transition-colors duration-150" data-platform="all" type="button">全部平台</button>
+<button class="nav-platform-btn text-on-surface-variant dark:text-on-surface-variant pb-1 font-label-md text-label-md hover:text-primary dark:hover:text-primary hover:border-b-2 hover:border-primary-container dark:hover:border-primary-container transition-colors duration-150" data-platform="bili" type="button">B站</button>
+<button class="nav-platform-btn text-on-surface-variant dark:text-on-surface-variant pb-1 font-label-md text-label-md hover:text-primary dark:hover:text-primary hover:border-b-2 hover:border-primary-container dark:hover:border-primary-container transition-colors duration-150" data-platform="dy" type="button">抖音</button>
+<button class="nav-platform-btn text-on-surface-variant dark:text-on-surface-variant pb-1 font-label-md text-label-md hover:text-primary dark:hover:text-primary hover:border-b-2 hover:border-primary-container dark:hover:border-primary-container transition-colors duration-150" data-platform="xhs" type="button">小红书</button>
+</nav>
+<!-- Right: Search + Theme Capsule + Avatar -->
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant absolute left-2.5 text-[16px]">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-none pl-8 pr-3 py-1.5 font-label-md text-label-md text-primary placeholder:text-outline focus:outline-none focus:border-primary-container w-48 transition-colors duration-150" placeholder="搜索项目 / 稿件..." type="text"/>
+</div>
+<div class="flex items-center border border-outline-variant bg-surface-container-low rounded-none">
+<button class="px-2.5 py-1.5 bg-primary-container text-on-primary-fixed font-label-sm text-label-sm font-bold rounded-none" type="button">01 酸性金属</button>
+<button class="px-2 py-1.5 text-on-surface-variant hover:text-primary font-label-sm text-label-sm border-l border-outline-variant rounded-none transition-colors duration-150" type="button">02</button>
+<button class="px-2 py-1.5 text-on-surface-variant hover:text-primary font-label-sm text-label-sm border-l border-outline-variant rounded-none transition-colors duration-150" type="button">03</button>
+</div>
+<div class="w-8 h-8 border border-outline-variant bg-surface-container-low overflow-hidden rounded-none shrink-0">
+<img alt="创作者头像" class="w-full h-full object-cover" data-alt="Minimalist industrial portrait of a digital creator in a dark studio, stark high-contrast lighting with sharp acid neon yellow rim light against deep matte black background, brutalist editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaqLWi31kcJPO3H3WtMQQHX3ar8cD7Ka9UmjzHJNyvrnhW2j2ZcXugGxp6gbhtshIdzNihQhX42rXV2tWBtvWyT9CQSQSePMAUnWqi9YsnPqxYTq-rrfxOUKYG1kjLcxU_M_DzNLBN92Jtip5DYb-bpoEMbGQqiSOzrLlPw55M4yS2s_tpjCsjYk_OpUG6wrDiV1FA3NE0Dp15L_sbOqAUrLgMwi6jJOmo2w6yNnydM6e8StIOQcdJZpmyZcKkgg0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace Canvas -->
+<main class="max-w-[1440px] mx-auto px-6 py-4 space-y-4">
+<!-- 2. 「今日主线」Hero Banner -->
+<section class="bg-surface-container-low border border-outline-variant grid grid-cols-12">
+<div class="col-span-12 lg:col-span-8 p-5 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-outline-variant">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2 h-2 bg-primary-container inline-block"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-widest">TODAY · 主线</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">
+<span class="text-primary-container">3 条待发布</span>，最近一条 <span class="font-label-lg text-headline-lg tabular-nums">19:30</span> 到点。
+          </h1>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-3">
+          昨日发布《赛博茶馆 第12集》24h 完播率达 <span class="font-label-md text-primary tabular-nums">46.8%</span>，高于近7日均值 <span class="font-label-md text-primary-container tabular-nums">+4.2%</span>。
+        </p>
+</div>
+<div class="col-span-12 lg:col-span-4 flex flex-col justify-between bg-surface-container-lowest">
+<div class="p-5 flex-1 flex items-center justify-between gap-4">
+<div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">NEXT SCHEDULE</div>
+<div class="font-label-lg text-label-lg text-primary tabular-nums mt-0.5">19:30:00 CST</div>
+</div>
+<button class="bg-primary-container text-on-primary-fixed hover:bg-primary hover:text-on-primary-fixed px-6 py-3 font-headline-sm text-headline-sm font-bold rounded-none transition-colors duration-150 shrink-0 cursor-pointer" type="button">
+            去发布
+          </button>
+</div>
+<!-- Marquee Ticker -->
+<div class="border-t border-outline-variant bg-surface-container-low py-1.5 overflow-hidden">
+<div class="marquee-track font-label-md text-label-md tracking-wider flex items-center gap-6 whitespace-nowrap">
+<span class="text-primary font-bold">赛博茶馆 EP.13</span>
+<span class="stroke-text font-bold">AI 硬件拆解 VOL.04</span>
+<span class="text-primary font-bold">桌面改造计划</span>
+<span class="stroke-text font-bold">酸性金属视觉规范</span>
+<span class="text-primary font-bold">赛博茶馆 EP.13</span>
+<span class="stroke-text font-bold">AI 硬件拆解 VOL.04</span>
+<span class="text-primary font-bold">桌面改造计划</span>
+<span class="stroke-text font-bold">酸性金属视觉规范</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Four Compact Metric Cards -->
+<section class="grid grid-cols-2 lg:grid-cols-4 border border-outline-variant bg-surface-container-low">
+<!-- Metric 1 -->
+<div class="p-4 border-b lg:border-b-0 border-r border-outline-variant flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">B站粉丝</span>
+<span class="font-label-sm text-label-sm text-primary-container tabular-nums">▲ +2.4%</span>
+</div>
+<div class="flex items-end justify-between gap-2">
+<span class="font-label-lg text-headline-md text-primary font-bold tabular-nums">142,890</span>
+<svg class="w-20 h-7 shrink-0" fill="none" viewbox="0 0 80 28">
+<polyline fill="none" points="2,22 15,19 28,21 41,14 54,16 67,8 78,4" stroke="#caf300" stroke-width="1.5"></polyline>
+</svg>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="p-4 border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">抖音粉丝</span>
+<span class="font-label-sm text-label-sm text-primary-container tabular-nums">▲ +5.1%</span>
+</div>
+<div class="flex items-end justify-between gap-2">
+<span class="font-label-lg text-headline-md text-primary font-bold tabular-nums">386,410</span>
+<svg class="w-20 h-7 shrink-0" fill="none" viewbox="0 0 80 28">
+<polyline fill="none" points="2,24 15,20 28,15 41,17 54,10 67,7 78,3" stroke="#caf300" stroke-width="1.5"></polyline>
+</svg>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="p-4 border-r border-outline-variant flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">近 7 日播放</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">▼ -1.2%</span>
+</div>
+<div class="flex items-end justify-between gap-2">
+<span class="font-label-lg text-headline-md text-primary font-bold tabular-nums">1,284,500</span>
+<svg class="w-20 h-7 shrink-0" fill="none" viewbox="0 0 80 28">
+<polyline fill="none" points="2,8 15,12 28,10 41,16 54,14 67,19 78,21" stroke="#caf300" stroke-width="1.5"></polyline>
+</svg>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="p-4 flex flex-col justify-between gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">平均完播率</span>
+<span class="font-label-sm text-label-sm text-primary-container tabular-nums">▲ +3.8%</span>
+</div>
+<div class="flex items-end justify-between gap-2">
+<span class="font-label-lg text-headline-md text-primary font-bold tabular-nums">42.6%</span>
+<svg class="w-20 h-7 shrink-0" fill="none" viewbox="0 0 80 28">
+<polyline fill="none" points="2,20 15,22 28,17 41,13 54,15 67,9 78,5" stroke="#caf300" stroke-width="1.5"></polyline>
+</svg>
+</div>
+</div>
+</section>
+<!-- 4. Middle Two-Column Split -->
+<section class="grid grid-cols-12 gap-4">
+<!-- Left Column: 「待办流水线」 -->
+<div class="col-span-12 lg:col-span-7 border border-outline-variant bg-surface-container-low flex flex-col">
+<!-- Header & Filter Tabs -->
+<div class="px-4 py-3 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-primary">待办流水线</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">[05]</span>
+</div>
+<div class="flex flex-wrap items-center gap-1.5" id="pipeline-filters">
+<button class="filter-chip px-2.5 py-1 bg-primary-container text-on-primary-fixed font-label-sm text-label-sm font-bold rounded-none" data-filter="all" type="button">全部 5</button>
+<button class="filter-chip px-2.5 py-1 bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary font-label-sm text-label-sm rounded-none transition-colors duration-150" data-filter="cover" type="button">待补封面</button>
+<button class="filter-chip px-2.5 py-1 bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary font-label-sm text-label-sm rounded-none transition-colors duration-150" data-filter="publish" type="button">待发布</button>
+<button class="filter-chip px-2.5 py-1 bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary font-label-sm text-label-sm rounded-none transition-colors duration-150" data-filter="edit" type="button">待剪</button>
+<button class="filter-chip px-2.5 py-1 bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary font-label-sm text-label-sm rounded-none transition-colors duration-150" data-filter="script" type="button">待写稿</button>
+<button class="filter-chip px-2.5 py-1 bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary font-label-sm text-label-sm rounded-none transition-colors duration-150" data-filter="topic" type="button">待选题</button>
+</div>
+</div>
+<!-- 5 Task Rows -->
+<div class="divide-y divide-outline-variant flex-1">
+<!-- Row 1: Selected State (Full Acid Yellow Fill) -->
+<div class="bg-primary-container text-on-primary-fixed p-4">
+<div class="flex items-center justify-between gap-4">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-label-md text-label-md font-bold tabular-nums">01</span>
+<span class="font-headline-sm text-headline-sm font-bold truncate">《赛博茶馆 第13集：AI 硬件拆解》</span>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="px-2 py-0.5 border border-on-primary-fixed font-label-sm text-label-sm font-bold">待补封面</span>
+<span class="font-label-md text-label-md font-bold tabular-nums">19:30</span>
+</div>
+</div>
+<!-- Expanded Detail -->
+<div class="mt-3 pt-3 border-t border-on-primary-fixed/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="w-28 aspect-video border border-on-primary-fixed bg-surface-container-lowest overflow-hidden shrink-0">
+<img alt="16:9 封面缩略图" class="w-full h-full object-cover" data-alt="Brutalist technical exhibition poster style 16:9 thumbnail showing disassembled AI hardware circuit boards on a stark matte black workbench with fluorescent yellow technical callout lines and sharp geometric typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4n9yoebsxzX5Gy3mPhpbEAWqOj0z0BPBs6miB88aDKNmi64GmRIaljk1c0Ij0BSdtjinZzimX7egIGHx0xfKqAfPrbiCv6HmJq40mWSKCqSzBXKg6hOK5mwJ-TDZMlMMr1jQ9mEZO6vcrxvHijfQ5960bVBj2R-BHpQV6Ie3asfCcuPWHOeeKWKlGgFlhkLtOAW0YeJN3C0O5rDPLDLATj5tDv0UhPcc9S2u5rq03TsPiaFvsAa659xpC1ZGaXrA"/>
+</div>
+<div class="space-y-1">
+<div class="font-label-md text-label-md font-bold tabular-nums">1920×1080 · PNG · 2.4 MB</div>
+<div class="font-body-sm text-body-sm font-medium">缺少 3:4 竖版裁剪，需补齐小红书端分发素材</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="px-3 py-1.5 bg-on-primary-fixed text-primary-container font-label-sm text-label-sm font-bold rounded-none hover:opacity-90 transition-opacity" type="button">编辑封面</button>
+<button class="px-3 py-1.5 border border-on-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold rounded-none hover:bg-on-primary-fixed/10 transition-colors" type="button">排期</button>
+<button class="px-2.5 py-1.5 border border-on-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold rounded-none hover:bg-on-primary-fixed/10 transition-colors" type="button">更多</button>
+</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="p-3.5 bg-surface-container-low hover:bg-surface-container flex items-center justify-between gap-4 transition-colors duration-150">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">02</span>
+<span class="font-body-md text-body-md text-primary truncate">《极简桌面 2025：全黑金属工业风改造》</span>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="px-2 py-0.5 border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">待发布</span>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">20:00</span>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="p-3.5 bg-surface-container-low hover:bg-surface-container flex items-center justify-between gap-4 transition-colors duration-150">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">03</span>
+<span class="font-body-md text-body-md text-primary truncate">《3分钟看懂 WebGPU 实时着色器管线》</span>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="px-2 py-0.5 border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">待发布</span>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">21:15</span>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="p-3.5 bg-surface-container-low hover:bg-surface-container flex items-center justify-between gap-4 transition-colors duration-150">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">04</span>
+<span class="font-body-md text-body-md text-primary truncate">《独立开发者工具链：终端与字体美学》</span>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="px-2 py-0.5 border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">待剪</span>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">明日</span>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="p-3.5 bg-surface-container-low hover:bg-surface-container flex items-center justify-between gap-4 transition-colors duration-150">
+<div class="flex items-center gap-3 min-w-0">
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">05</span>
+<span class="font-body-md text-body-md text-primary truncate">《印刷粗野主义在数字展刊中的复兴》</span>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<span class="px-2 py-0.5 border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">待写稿</span>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">周五</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: 「发布检查」 + 「热点雷达」 -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-4">
+<!-- Right Top: 「发布检查」 -->
+<div class="border border-outline-variant bg-surface-container-low">
+<div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-primary">发布检查</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">PRE-FLIGHT · 4/5</span>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="px-4 py-2.5 flex items-center justify-between">
+<span class="font-body-md text-body-md text-primary">封面 16:9 已就绪</span>
+<span class="font-label-md text-label-md text-primary-container tabular-nums">1920×1080</span>
+</div>
+<div class="px-4 py-2.5 flex items-center justify-between bg-secondary-container/10">
+<span class="font-body-md text-body-md text-secondary font-medium">封面 3:4 待补齐</span>
+<span class="font-label-md text-label-md text-secondary font-bold tabular-nums">MISSING</span>
+</div>
+<div class="px-4 py-2.5 flex items-center justify-between">
+<span class="font-body-md text-body-md text-primary">字幕对齐无偏差</span>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">0.00s</span>
+</div>
+<div class="px-4 py-2.5 flex items-center justify-between">
+<span class="font-body-md text-body-md text-primary">音量 -16 LUFS</span>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums">-16.0 LUFS</span>
+</div>
+<div class="px-4 py-2.5 flex items-center justify-between">
+<span class="font-body-md text-body-md text-primary">合规词扫描 0 风险</span>
+<span class="font-label-md text-label-md text-primary-container tabular-nums">0 RISK</span>
+</div>
+</div>
+</div>
+<!-- Right Bottom: 「热点雷达」 -->
+<div class="border border-outline-variant bg-surface-container-low flex-1 flex flex-col justify-between">
+<div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-primary">热点雷达</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">TREND SCORE</span>
+</div>
+<div class="p-4 space-y-4">
+<!-- Trend 1 -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-body-md text-body-md text-primary truncate">本地部署多模态模型实测</span>
+<span class="font-label-lg text-label-lg text-primary-container font-bold tabular-nums">94</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-lowest">
+<div class="h-full bg-primary-container" style="width: 94%;"></div>
+</div>
+</div>
+<!-- Trend 2 -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-body-md text-body-md text-on-surface-variant truncate">机械键盘客制化退烧指南</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant tabular-nums">82</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-lowest">
+<div class="h-full bg-outline-variant" style="width: 82%;"></div>
+</div>
+</div>
+<!-- Trend 3 -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-body-md text-body-md text-on-surface-variant truncate">2025 开源硬件展刊速览</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant tabular-nums">68</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-lowest">
+<div class="h-full bg-outline-variant" style="width: 68%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Bottom 「最近成片」 -->
+<section class="border border-outline-variant bg-surface-container-low">
+<div class="px-4 py-3 border-b border-outline-variant flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-primary">最近成片</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">ARCHIVE · 04</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-outline-variant">
+<!-- Video 1 -->
+<article class="p-4 hover:bg-surface-container transition-colors duration-150">
+<div class="relative aspect-video border border-outline-variant bg-surface-container-lowest overflow-hidden mb-3">
+<img alt="赛博茶馆 第12集" class="w-full h-full object-cover" data-alt="Dark industrial cyberpunk teahouse interior with glowing neon yellow signage, brutalist concrete walls, and high-contrast editorial lighting for a video thumbnail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6d7WgkpXC2DlUMZ2YboIK5-uKlrSH6hDMcC8C-uqhHCbctx0iHB9z4GAy6Pye3lvQbem81zFR8NdiZvHdlUp3hToHfWMe2vqR3VRWCh5HPm1RsUah-qDLKI2B_j218vgwi7J71FSI-m0fOeZG1BidICfgP9xKtN3OObNuujVEorr9yhryL44czOGVGsdPg2HWjS1airc2eZ41OF_qaVMsJLTPEsRf1UpPmpQHDn42tZCPxSOG6MovwKYTbTzCmew"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-primary">B站</span>
+<span class="absolute bottom-2 right-2 px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-primary-container tabular-nums">03:42</span>
+</div>
+<h3 class="font-body-md text-body-md text-primary font-medium line-clamp-2">
+            《赛博茶馆 第12集》：为什么我们还在迷恋实体按键的物理反馈？
+          </h3>
+</article>
+<!-- Video 2 -->
+<article class="p-4 hover:bg-surface-container transition-colors duration-150">
+<div class="relative aspect-video border border-outline-variant bg-surface-container-lowest overflow-hidden mb-3">
+<img alt="桌面声学改造" class="w-full h-full object-cover" data-alt="Minimalist matte black aluminum synthesizer and audio interface on a dark studio desk, illuminated by a single sharp overhead spotlight in a print brutalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRz710KbJVBpeSA_dNg2ac0ilMpPDP39OPPoJfvDOOZoulgh0yFu_nAwPNqIxVkMW1KwjshTIZx0sfyE6y_GxT13rbQi4zLZVBmzXGhVHm5uUjPVdyp3-BzcJOW3EOMHRPDeDh3FEoCMhWJMkveyrb0MC5QcLfMzoSNDI5Dx1iuFvyPAVRidZg7Ukk22IB1a_jvqUXIkt59ui7kj-awJU0wis2iZ48Z59Go4GhtYZmYjecR4eFaCft7DT9OWRf06A"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-primary">抖音</span>
+<span class="absolute bottom-2 right-2 px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-primary-container tabular-nums">01:18</span>
+</div>
+<h3 class="font-body-md text-body-md text-primary font-medium line-clamp-2">
+            60秒搞定桌面声学：低成本消除麦克风底噪的硬核方案
+          </h3>
+</article>
+<!-- Video 3 -->
+<article class="p-4 hover:bg-surface-container transition-colors duration-150">
+<div class="relative aspect-video border border-outline-variant bg-surface-container-lowest overflow-hidden mb-3">
+<img alt="酸性金属主题桌搭" class="w-full h-full object-cover" data-alt="High-contrast macro photography of a mechanical keyboard with black keycaps and a single fluorescent yellow accent key, stark editorial lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBLZYmZuNN16Syxdo-biP9zySH3G3dwcWMygTBQ_eF-cBGZEiCBt6UdO8RBpkxR940WJ6eG1NyRksEaIKqd2M1fnY1r1dh5sIYt_gKAf4E0ZvwAhQgZB9o9XkZkpupF0vyoypN9B773Ck2LCM2v37fvzy19jzqEtoDcbz-sEnwx65b8tM5Lf7fskvRtk3elJIqRm0aVC98biXbWKm5bBA4u989w4dQ4pOGUBHb8X1GqGNrb6xPaw-oht7kvEX9I7Y"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-primary">小红书</span>
+<span class="absolute bottom-2 right-2 px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-primary-container tabular-nums">02:05</span>
+</div>
+<h3 class="font-body-md text-body-md text-primary font-medium line-clamp-2">
+            酸性金属桌搭指南：#0A0A0A 与 #D4FF00 的空间秩序感
+          </h3>
+</article>
+<!-- Video 4 -->
+<article class="p-4 hover:bg-surface-container transition-colors duration-150">
+<div class="relative aspect-video border border-outline-variant bg-surface-container-lowest overflow-hidden mb-3">
+<img alt="WebGL 着色器入门" class="w-full h-full object-cover" data-alt="Technical exhibition display showing wireframe 3D geometry on a dark CRT monitor, stark monochrome and acid yellow color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2Ac0nNNnBC0cNNW-qQSimk64FUs5b6v5iB0kx-Arcg8s-EYjoZiL2my7sIWwKmZd6bm0qQg39FV8DbszS-sL8mewpuoIEe--P2vsF8Tp9w_GvOoU_e2AsZOHUDHr6YWNEdBiUDkUk0iEXprU4U9B-dM1UbnzoDIObOkvmdOWSzetFbz0QvLH_vsULizO41Cx_CnRt0ww0EhmfWjmsAC8pITPbz18h-hYaC2mpywYmf0bIVKRb4Skn2-qRhBQOWV4"/>
+<span class="absolute top-2 left-2 px-2 py-0.5 bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-primary">B站</span>
+<span class="absolute bottom-2 right-2 px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant font-label-sm text-label-sm text-primary-container tabular-nums">08:14</span>
+</div>
+<h3 class="font-body-md text-body-md text-primary font-medium line-clamp-2">
+            从零手写故障艺术 Shader：扫描线与 RGB 色散原理拆解
+          </h3>
+</article>
+</div>
+</section>
+</main>
+<script>
+    document.querySelectorAll('.nav-platform-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-platform-btn').forEach(b => {
+          b.className = 'nav-platform-btn text-on-surface-variant dark:text-on-surface-variant pb-1 font-label-md text-label-md hover:text-primary dark:hover:text-primary hover:border-b-2 hover:border-primary-container dark:hover:border-primary-container transition-colors duration-150';
+        });
+        btn.className = 'nav-platform-btn border-b-2 border-primary-container dark:border-primary-container text-primary-container dark:text-primary-container font-bold pb-1 font-label-md text-label-md transition-colors duration-150';
+      });
+    });
+
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.filter-chip').forEach(c => {
+          c.className = 'filter-chip px-2.5 py-1 bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary font-label-sm text-label-sm rounded-none transition-colors duration-150';
+        });
+        chip.className = 'filter-chip px-2.5 py-1 bg-primary-container text-on-primary-fixed font-label-sm text-label-sm font-bold rounded-none';
+      });
+    });
+  </script>
+</body></html>

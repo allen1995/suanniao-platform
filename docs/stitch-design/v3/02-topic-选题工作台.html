@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+
+<html data-fx="02" data-fx-bg="#120f2c" data-fx-cols="#6D28D9,#FF4D8D,#38BDF8,#4F46E5" class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>蒜鸟 · 选题工作台 · 02 弥散光影</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface-variant": "#bdc8d1",
+            "primary-container": "#38bdf8",
+            "on-secondary-fixed-variant": "#8f0043",
+            "on-primary-fixed-variant": "#004c69",
+            "surface": "#120f2c",
+            "tertiary-container": "#c1a1ff",
+            "surface-variant": "#343150",
+            "on-error-container": "#ffdad6",
+            "surface-tint": "#7bd0ff",
+            "secondary-container": "#b20055",
+            "on-tertiary-container": "#5700be",
+            "surface-container-highest": "#343150",
+            "on-tertiary": "#3f008d",
+            "secondary-fixed-dim": "#ffb1c4",
+            "on-background": "#e4dfff",
+            "on-primary-container": "#004965",
+            "error-container": "#93000a",
+            "on-secondary-fixed": "#3f001a",
+            "background": "#120f2c",
+            "on-primary": "#00354a",
+            "on-primary-fixed": "#001e2c",
+            "inverse-surface": "#e4dfff",
+            "secondary-fixed": "#ffd9e0",
+            "on-secondary": "#65002e",
+            "inverse-on-surface": "#302d4b",
+            "tertiary": "#d8c3ff",
+            "primary-fixed-dim": "#7bd0ff",
+            "on-tertiary-fixed-variant": "#5b00c5",
+            "secondary": "#ffb1c4",
+            "on-tertiary-fixed": "#250059",
+            "inverse-primary": "#00668a",
+            "error": "#ffb4ab",
+            "surface-container-low": "#1b1835",
+            "primary": "#8ed5ff",
+            "on-error": "#690005",
+            "surface-bright": "#383654",
+            "surface-container-lowest": "#0d0a27",
+            "surface-dim": "#120f2c",
+            "on-surface": "#e4dfff",
+            "tertiary-fixed-dim": "#d3bbff",
+            "tertiary-fixed": "#ebddff",
+            "surface-container-high": "#292644",
+            "primary-fixed": "#c4e7ff",
+            "surface-container": "#1f1c39",
+            "outline": "#87929a",
+            "outline-variant": "#3e484f",
+            "on-secondary-container": "#ffc0cf"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1.25rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "metric-md": ["JetBrains Mono"],
+            "metric-lg": ["JetBrains Mono"],
+            "headline-lg": ["Space Grotesk"],
+            "label-md": ["JetBrains Mono"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "metric-md": ["20px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "metric-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .aurora-glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+    }
+    .aurora-glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      transition: all 0.2s ease;
+    }
+    .aurora-glass-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    }
+    .aurora-glass-selected {
+      background: rgba(56, 189, 248, 0.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-left: 2px solid #38BDF8;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.16);
+      border-radius: 16px;
+    }
+    .aurora-orb-1 {
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(56, 189, 248, 0) 70%);
+    }
+    .aurora-orb-2 {
+      background: radial-gradient(circle, rgba(255, 77, 141, 0.22) 0%, rgba(255, 77, 141, 0) 70%);
+    }
+    .aurora-orb-3 {
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.24) 0%, rgba(168, 85, 247, 0) 70%);
+    }
+    .aurora-orb-4 {
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.16) 0%, rgba(45, 212, 191, 0) 70%);
+    }
+    .cta-gradient {
+      background: linear-gradient(135deg, #38BDF8 0%, #FF4D8D 100%);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.3);
+    }
+    .cta-gradient:hover {
+      box-shadow: 0 0 32px rgba(255, 77, 141, 0.42);
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+  </style>
+<!-- fx-layer -->
+<link rel="stylesheet" href="fx/fx.css">
+<style>
+  :root {
+    --orb-1: #6D28D9; --orb-2: #FF4D8D; --orb-3: #38BDF8; --orb-4: #4F46E5;
+    --fx-spot-a: rgba(56, 189, 248, 0.16);
+    --fx-spot-b: rgba(255, 77, 141, 0.08);
+    --fx-spot-c: rgba(56, 189, 248, 0.62);
+  }
+</style>
+<script src="fx/fx.js" defer></script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md min-h-screen overflow-x-hidden selection:bg-primary-container/30 selection:text-on-surface">
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="aurora-orb-1 absolute -top-32 -left-24 w-[620px] h-[620px] rounded-full blur-3xl"></div>
+<div class="aurora-orb-2 absolute top-1/4 -right-32 w-[560px] h-[560px] rounded-full blur-3xl"></div>
+<div class="aurora-orb-3 absolute -bottom-40 left-1/3 w-[640px] h-[640px] rounded-full blur-3xl"></div>
+<div class="aurora-orb-4 absolute bottom-12 right-1/4 w-[440px] h-[440px] rounded-full blur-3xl"></div>
+</div>
+<header class="sticky top-0 z-40 w-full bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-xl shadow-none">
+<div class="flex justify-between items-center w-full max-w-[1440px] mx-auto px-6 py-3">
+<div class="flex items-center gap-3 shrink-0">
+<div class="w-9 h-9 rounded-full cta-gradient flex items-center justify-center shadow-lg">
+<span class="font-headline-sm text-headline-sm font-bold text-surface-container-lowest leading-none">蒜</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface dark:text-on-surface tracking-tight">蒜鸟</span>
+</div>
+<nav class="hidden md:flex items-center gap-7" id="platform-nav">
+<button class="nav-tab text-primary dark:text-primary border-b-2 border-primary dark:border-primary pb-1 font-medium font-body-md text-body-md transition-colors duration-200" data-platform="all" type="button">全部平台</button>
+<button class="nav-tab text-on-surface-variant dark:text-on-surface-variant pb-1 font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" data-platform="bilibili" type="button">B站</button>
+<button class="nav-tab text-on-surface-variant dark:text-on-surface-variant pb-1 font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" data-platform="douyin" type="button">抖音</button>
+<button class="nav-tab text-on-surface-variant dark:text-on-surface-variant pb-1 font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200" data-platform="xiaohongshu" type="button">小红书</button>
+</nav>
+<div class="flex items-center gap-3 shrink-0">
+<div class="relative hidden lg:flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 pointer-events-none">search</span>
+<input class="w-48 pl-9 pr-3 py-1.5 rounded-xl bg-on-surface/5 border border-on-surface/10 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/25 transition-all" placeholder="搜索选题、关键词..." type="text"/>
+</div>
+<div class="hidden xl:flex items-center p-1 rounded-full bg-on-surface/5 border border-on-surface/10 gap-1">
+<button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" type="button">01 酸性金属</button>
+<button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-primary-container/20 text-primary border border-primary-container/40" type="button">02 弥散光影</button>
+<button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors" type="button">03 东方侘寂</button>
+</div>
+<button class="relative w-9 h-9 rounded-full overflow-hidden border border-on-surface/20 hover:border-primary-container transition-colors shrink-0" type="button">
+<img class="w-full h-full object-cover" data-alt="A stylish portrait of a young Chinese digital content creator wearing minimalist dark techwear in a dimly lit studio illuminated by soft cyan and magenta aurora rim lighting, frosted glass aesthetic, deep midnight purple background, crisp editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPBwYhd6yWppcjMwQdroCxW-WO5XdAZaKYNOUIe-8mTbMWhifORegxqrDDivSzAG2079VVyLRmrN76tsIep0X6PQkeHFq_eLH_VMicx7WocKne7Ys7FvPff-syo752TGrGwL6udY04MHdA28GUAaRbABeZWrH4Rlvzgmz6sWpdeDJNO0GZBTsHtkrhrA9-yYrb46XVLiDSy7PglgukuOOgWKmE1i_GVweMLYyhOyMO1i6q1MMX3Rom5NVWma0tBTI"/>
+</button>
+</div>
+</div>
+</header>
+<main class="relative z-10 max-w-[1440px] mx-auto px-6 py-5">
+<div class="flex flex-col lg:flex-row gap-5 items-stretch h-auto lg:h-[calc(100vh-100px)] min-h-[760px]">
+<section class="w-full lg:w-[380px] shrink-0 aurora-glass p-5 flex flex-col overflow-hidden">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">候选池</h2>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/15 text-primary font-label-sm text-label-sm">6</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">按综合分排序</span>
+</div>
+<div class="flex items-center gap-1.5 mb-4 overflow-x-auto pb-1">
+<button class="px-3 py-1 rounded-full bg-primary-container/15 text-primary border border-primary-container/30 font-label-sm text-label-sm shrink-0" type="button">平台</button>
+<button class="px-3 py-1 rounded-full bg-on-surface/5 text-on-surface-variant border border-on-surface/10 hover:text-on-surface font-label-sm text-label-sm shrink-0 transition-colors" type="button">领域</button>
+<button class="px-3 py-1 rounded-full bg-on-surface/5 text-on-surface-variant border border-on-surface/10 hover:text-on-surface font-label-sm text-label-sm shrink-0 transition-colors" type="button">热度</button>
+<button class="px-3 py-1 rounded-full bg-on-surface/5 text-on-surface-variant border border-on-surface/10 hover:text-on-surface font-label-sm text-label-sm shrink-0 transition-colors" type="button">时效</button>
+</div>
+<div class="flex-1 overflow-y-auto pr-1 space-y-2.5" id="candidate-list">
+<article class="topic-card aurora-glass-selected p-3.5 cursor-pointer" data-topic-id="1">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0 flex-1">
+<h3 class="font-body-md text-body-md font-semibold text-on-surface line-clamp-2 leading-snug">赛博修仙：分镜一致性怎么锁</h3>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/25 text-secondary font-label-sm text-label-sm">热搜</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">12分钟前</span>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<span class="font-metric-lg text-metric-lg text-primary">94</span>
+</div>
+</div>
+<p class="mt-2.5 pt-2 border-t border-on-surface/10 font-body-sm text-body-sm text-on-surface-variant line-clamp-1">
+              分镜锁死痛点切中 AI 漫剧刚需，完播率预期极高。
+            </p>
+</article>
+<article class="topic-card aurora-glass-card p-3.5 cursor-pointer" data-topic-id="2">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0 flex-1">
+<h3 class="font-body-md text-body-md font-medium text-on-surface line-clamp-2 leading-snug">盗墓笔记的小说节奏拆解</h3>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/15 text-primary font-label-sm text-label-sm">评论区</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">38分钟前</span>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<span class="font-metric-md text-metric-md text-on-surface">88</span>
+</div>
+</div>
+</article>
+<article class="topic-card aurora-glass-card p-3.5 cursor-pointer" data-topic-id="3">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0 flex-1">
+<h3 class="font-body-md text-body-md font-medium text-on-surface line-clamp-2 leading-snug">普通人第 7 期为什么能留人</h3>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm">竞品</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">1小时前</span>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<span class="font-metric-md text-metric-md text-on-surface">83</span>
+</div>
+</div>
+</article>
+<article class="topic-card aurora-glass-card p-3.5 cursor-pointer" data-topic-id="4">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0 flex-1">
+<h3 class="font-body-md text-body-md font-medium text-on-surface line-clamp-2 leading-snug">AI 短剧的字幕与口型对齐</h3>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 rounded-full bg-on-surface/10 text-on-surface-variant font-label-sm text-label-sm">自提</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2小时前</span>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<span class="font-metric-md text-metric-md text-on-surface">79</span>
+</div>
+</div>
+</article>
+<article class="topic-card aurora-glass-card p-3.5 cursor-pointer" data-topic-id="5">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0 flex-1">
+<h3 class="font-body-md text-body-md font-medium text-on-surface line-clamp-2 leading-snug">西藏吉隆泥石流的现场重建</h3>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/25 text-secondary font-label-sm text-label-sm">热搜</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3小时前</span>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<span class="font-metric-md text-metric-md text-on-surface-variant">74</span>
+</div>
+</div>
+</article>
+<article class="topic-card aurora-glass-card p-3.5 cursor-pointer" data-topic-id="6">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0 flex-1">
+<h3 class="font-body-md text-body-md font-medium text-on-surface line-clamp-2 leading-snug">民国奇探录：民国质感的低成本做法</h3>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/15 text-primary font-label-sm text-label-sm">评论区</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4小时前</span>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<span class="font-metric-md text-metric-md text-on-surface-variant">69</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section class="flex-1 min-w-0 aurora-glass flex flex-col overflow-hidden">
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<div class="flex items-start justify-between gap-4 pb-5 border-b border-on-surface/10">
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/25 text-secondary font-label-sm text-label-sm">热搜</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">B站 / 抖音双端适配 · 预计时长 06:30</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface" id="detail-title">赛博修仙：分镜一致性怎么锁</h1>
+</div>
+<div class="shrink-0 px-4 py-2.5 rounded-2xl bg-primary-container/12 border border-primary-container/35 text-center">
+<div class="font-label-sm text-label-sm text-primary">综合评分</div>
+<div class="font-metric-lg text-metric-lg text-primary" id="detail-score">94</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">评分拆解</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">模型评估 v2.4</span>
+</div>
+<div class="aurora-glass-card p-4 space-y-3">
+<div class="flex items-center gap-4">
+<span class="w-24 font-body-sm text-body-sm text-on-surface-variant shrink-0">热度</span>
+<div class="flex-1 h-1.5 rounded-full bg-on-surface/10 overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 96%;"></div>
+</div>
+<span class="w-8 text-right font-label-md text-label-md text-on-surface">96</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-24 font-body-sm text-body-sm text-on-surface-variant shrink-0">竞争度</span>
+<div class="flex-1 h-1.5 rounded-full bg-on-surface/10 overflow-hidden">
+<div class="h-full rounded-full bg-tertiary-container" style="width: 82%;"></div>
+</div>
+<span class="w-8 text-right font-label-md text-label-md text-on-surface">82</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-24 font-body-sm text-body-sm text-on-surface-variant shrink-0">账号适配</span>
+<div class="flex-1 h-1.5 rounded-full bg-on-surface/10 overflow-hidden">
+<div class="h-full rounded-full bg-primary-container" style="width: 95%;"></div>
+</div>
+<span class="w-8 text-right font-label-md text-label-md text-on-surface">95</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-24 font-body-sm text-body-sm text-on-surface-variant shrink-0">素材可得性</span>
+<div class="flex-1 h-1.5 rounded-full bg-on-surface/10 overflow-hidden">
+<div class="h-full rounded-full bg-primary" style="width: 91%;"></div>
+</div>
+<span class="w-8 text-right font-label-md text-label-md text-on-surface">91</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="w-24 font-body-sm text-body-sm text-on-surface-variant shrink-0">时效</span>
+<div class="flex-1 h-1.5 rounded-full bg-on-surface/10 overflow-hidden">
+<div class="h-full rounded-full bg-secondary" style="width: 98%;"></div>
+</div>
+<span class="w-8 text-right font-label-md text-label-md text-on-surface">98</span>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">脚本结构建议</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 段式节奏</span>
+</div>
+<div class="space-y-2.5" id="script-accordion">
+<div class="accordion-item aurora-glass-card overflow-hidden">
+<button class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left" type="button">
+<div class="flex items-center gap-2.5">
+<span class="w-5 h-5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm flex items-center justify-center">01</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">开场钩子</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] transition-transform duration-200 rotate-180">expand_more</span>
+</button>
+<div class="accordion-content px-4 pb-4 pt-1 border-t border-on-surface/10">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    前 5 秒直接并排对比「角色脸崩的 AI 漫剧片段」与「全片脸型服饰完全锁死的赛博修仙成片」。抛出核心悬念：不用微调模型，只靠 3 组固定种子与参考图权重即可把一致性拉到 95%。
+                  </p>
+</div>
+</div>
+<div class="accordion-item aurora-glass-card overflow-hidden">
+<button class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left" type="button">
+<div class="flex items-center gap-2.5">
+<span class="w-5 h-5 rounded-full bg-on-surface/10 text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center">02</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">单案例贯穿</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] transition-transform duration-200">expand_more</span>
+</button>
+<div class="accordion-content hidden px-4 pb-4 pt-1 border-t border-on-surface/10">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    以「霓虹道观御剑」同一场戏贯穿全片，依次演示三视图定妆、多机位景别切换与打斗动态帧的提示词锚点写法。
+                  </p>
+</div>
+</div>
+<div class="accordion-item aurora-glass-card overflow-hidden">
+<button class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left" type="button">
+<div class="flex items-center gap-2.5">
+<span class="w-5 h-5 rounded-full bg-on-surface/10 text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center">03</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">角色化拆解</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] transition-transform duration-200">expand_more</span>
+</button>
+<div class="accordion-content hidden px-4 pb-4 pt-1 border-t border-on-surface/10">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    拆解主角机械义肢、道袍纹样与光剑色温三项视觉锚点，给出可直接复制的参数对照表。
+                  </p>
+</div>
+</div>
+<div class="accordion-item aurora-glass-card overflow-hidden">
+<button class="accordion-trigger w-full px-4 py-3.5 flex items-center justify-between text-left" type="button">
+<div class="flex items-center gap-2.5">
+<span class="w-5 h-5 rounded-full bg-on-surface/10 text-on-surface-variant font-label-sm text-label-sm flex items-center justify-center">04</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">升维收尾</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] transition-transform duration-200">expand_more</span>
+</button>
+<div class="accordion-content hidden px-4 pb-4 pt-1 border-t border-on-surface/10">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+                    总结「先锁角色资产、再做镜头调度」的工业化工作流，引导评论区领取测试提示词模板。
+                  </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="shrink-0 px-6 py-4 bg-surface-container/60 backdrop-blur-xl border-t border-on-surface/10 flex items-center justify-between gap-4">
+<button class="px-5 py-2.5 rounded-full bg-on-surface/8 border border-on-surface/15 text-on-surface font-body-md text-body-md font-medium hover:bg-on-surface/12 transition-all" type="button">
+            加入候选
+          </button>
+<button class="px-6 py-2.5 rounded-full cta-gradient text-surface-container-lowest font-body-md text-body-md font-semibold transition-all active:scale-95" type="button">
+            定稿并排期
+          </button>
+</div>
+</section>
+<section class="w-full lg:w-[360px] shrink-0 aurora-glass p-5 flex flex-col overflow-hidden">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">未来七天</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">排期时间轴</span>
+</div>
+<div class="flex-1 overflow-y-auto pr-1 space-y-5">
+<div class="flex gap-3">
+<div class="w-11 shrink-0 pt-1">
+<div class="font-metric-md text-metric-md text-primary leading-none">14</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">今天</div>
+</div>
+<div class="flex-1 space-y-2">
+<div class="aurora-glass-card p-3 flex items-start gap-2.5 cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface-variant shrink-0 pt-0.5">19:30</span>
+<div class="flex-1 min-w-0 flex items-start gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0 mt-1.5"></span>
+<span class="font-body-sm text-body-sm text-on-surface leading-snug line-clamp-2">赛博修仙：分镜一致性怎么锁</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] shrink-0 pt-0.5">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-11 shrink-0 pt-1">
+<div class="font-metric-md text-metric-md text-on-surface leading-none">15</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">明天</div>
+</div>
+<div class="flex-1 space-y-2">
+<div class="px-3 py-1.5 rounded-lg bg-primary-container/12 border border-primary-container/30 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary">释放以排入明天</span>
+<span class="font-label-sm text-label-sm text-primary">18:00</span>
+</div>
+<div class="border-t-2 border-dashed border-primary-container w-full"></div>
+<div class="aurora-glass-card p-3 flex items-start gap-2.5 cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface-variant shrink-0 pt-0.5">20:00</span>
+<div class="flex-1 min-w-0 flex items-start gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0 mt-1.5"></span>
+<span class="font-body-sm text-body-sm text-on-surface leading-snug line-clamp-2">普通人第 7 期为什么能留人</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] shrink-0 pt-0.5">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-11 shrink-0 pt-1">
+<div class="font-metric-md text-metric-md text-on-surface leading-none">16</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">周四</div>
+</div>
+<div class="flex-1 space-y-2">
+<div class="w-4/5 -skew-x-3 border border-dashed border-primary-container/70 bg-primary-container/10 rounded-xl p-3 flex items-start gap-2.5 opacity-90 shadow-lg">
+<span class="font-label-md text-label-md text-primary shrink-0 pt-0.5">12:30</span>
+<div class="flex-1 min-w-0 flex items-start gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-container shrink-0 mt-1.5"></span>
+<span class="font-body-sm text-body-sm text-on-surface leading-snug line-clamp-2">盗墓笔记的小说节奏拆解</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="w-11 shrink-0 pt-1">
+<div class="font-metric-md text-metric-md text-on-surface leading-none">17</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">周五</div>
+</div>
+<div class="flex-1 space-y-2">
+<div class="aurora-glass-card p-3 flex items-start gap-2.5 cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface-variant shrink-0 pt-0.5">21:00</span>
+<div class="flex-1 min-w-0 flex items-start gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0 mt-1.5"></span>
+<span class="font-body-sm text-body-sm text-on-surface leading-snug line-clamp-2">AI 短剧的字幕与口型对齐</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] shrink-0 pt-0.5">chevron_right</span>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-on-surface/10 space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">本周待定</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 条</span>
+</div>
+<div class="aurora-glass-card p-3 flex items-start gap-2.5 cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface-variant shrink-0 pt-0.5">待定</span>
+<div class="flex-1 min-w-0 flex items-start gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary shrink-0 mt-1.5"></span>
+<span class="font-body-sm text-body-sm text-on-surface leading-snug line-clamp-2">西藏吉隆泥石流的现场重建</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] shrink-0 pt-0.5">chevron_right</span>
+</div>
+<div class="aurora-glass-card p-3 flex items-start gap-2.5 cursor-pointer">
+<span class="font-label-md text-label-md text-on-surface-variant shrink-0 pt-0.5">待定</span>
+<div class="flex-1 min-w-0 flex items-start gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-container shrink-0 mt-1.5"></span>
+<span class="font-body-sm text-body-sm text-on-surface leading-snug line-clamp-2">民国奇探录：民国质感的低成本做法</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px] shrink-0 pt-0.5">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script>
+    const topicData = {
+      "1": { title: "赛博修仙：分镜一致性怎么锁", score: "94" },
+      "2": { title: "盗墓笔记的小说节奏拆解", score: "88" },
+      "3": { title: "普通人第 7 期为什么能留人", score: "83" },
+      "4": { title: "AI 短剧的字幕与口型对齐", score: "79" },
+      "5": { title: "西藏吉隆泥石流的现场重建", score: "74" },
+      "6": { title: "民国奇探录：民国质感的低成本做法", score: "69" }
+    };
+
+    document.querySelectorAll(".topic-card").forEach(card => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".topic-card").forEach(c => {
+          c.classList.remove("aurora-glass-selected");
+          c.classList.add("aurora-glass-card");
+        });
+        card.classList.remove("aurora-glass-card");
+        card.classList.add("aurora-glass-selected");
+
+        const id = card.getAttribute("data-topic-id");
+        if (topicData[id]) {
+          document.getElementById("detail-title").textContent = topicData[id].title;
+          document.getElementById("detail-score").textContent = topicData[id].score;
+        }
+      });
+    });
+
+    document.querySelectorAll(".accordion-trigger").forEach(trigger => {
+      trigger.addEventListener("click", () => {
+        const item = trigger.closest(".accordion-item");
+        const content = item.querySelector(".accordion-content");
+        const icon = trigger.querySelector(".material-symbols-outlined");
+        const isHidden = content.classList.contains("hidden");
+
+        if (isHidden) {
+          content.classList.remove("hidden");
+          icon.classList.add("rotate-180");
+        } else {
+          content.classList.add("hidden");
+          icon.classList.remove("rotate-180");
+        }
+      });
+    });
+
+    document.querySelectorAll(".nav-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach(t => {
+          t.className = "nav-tab text-on-surface-variant dark:text-on-surface-variant pb-1 font-body-md text-body-md hover:text-on-surface dark:hover:text-on-surface transition-colors duration-200";
+        });
+        tab.className = "nav-tab text-primary dark:text-primary border-b-2 border-primary dark:border-primary pb-1 font-medium font-body-md text-body-md transition-colors duration-200";
+      });
+    });
+  </script>
+</body></html>

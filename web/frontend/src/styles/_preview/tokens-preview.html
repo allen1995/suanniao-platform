@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>蒜鸟 · tokens.css 试色与验收</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { background: #0a0a0c; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: #d8d8de; }
+
+  .pagehead {
+    padding: 32px 40px 24px; border-bottom: 1px solid #24242c;
+    background: #111114; position: sticky; top: 0; z-index: 10;
+  }
+  .pagehead h1 { margin: 0 0 6px; font: 600 22px/1.3 "Space Grotesk", sans-serif; color: #fff; letter-spacing: -.01em; }
+  .pagehead p { margin: 0; font-size: 13px; color: #86868f; }
+  .pagehead .stat { display: flex; gap: 20px; margin-top: 14px; font: 500 12px/1 "JetBrains Mono", monospace; color: #9a9aa4; }
+  .pagehead .stat b { color: #6ee7b7; font-weight: 600; }
+
+  .set { border-bottom: 1px solid #1e1e25; }
+  .set-head {
+    display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+    padding: 22px 40px 16px;
+  }
+  .set-head h2 { margin: 0; font: 600 16px/1.2 "Space Grotesk", sans-serif; }
+  .set-head .sel { font: 11px/1.4 "JetBrains Mono", monospace; opacity: .55; }
+  .set-head .tag {
+    font: 500 10px/1 "JetBrains Mono", monospace; letter-spacing: .06em;
+    padding: 4px 7px; border-radius: 3px; border: 1px solid currentColor; opacity: .7;
+  }
+
+  .set-body { padding: 0 40px 30px; }
+
+  /* 色板 */
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 26px; }
+  .sw { border-radius: 6px; overflow: hidden; border: 1px solid rgba(128,128,128,.22); }
+  .sw .chip { height: 46px; }
+  .sw .meta { padding: 6px 7px 7px; background: rgba(0,0,0,.18); }
+  .sw .nm { font: 500 10px/1.3 "JetBrains Mono", monospace; opacity: .85; word-break: break-all; }
+  .sw .hx { font: 400 9px/1.3 "JetBrains Mono", monospace; opacity: .5; text-transform: uppercase; }
+
+  /* 对比度审计 */
+  .audit { margin-bottom: 26px; }
+  .audit h3, .spec h3, .space h3 {
+    font: 600 11px/1 "JetBrains Mono", monospace; letter-spacing: .1em;
+    text-transform: uppercase; opacity: .5; margin: 0 0 10px;
+  }
+  .audit table { border-collapse: collapse; width: 100%; font: 400 11px/1.5 "JetBrains Mono", monospace; }
+  .audit th { text-align: left; font-weight: 500; opacity: .5; padding: 4px 10px 4px 0; border-bottom: 1px solid rgba(128,128,128,.25); }
+  .audit td { padding: 5px 10px 5px 0; border-bottom: 1px solid rgba(128,128,128,.12); }
+  .audit .ratio { font-weight: 600; }
+  .ok { color: #4ade80; } .warn { color: #fbbf24; } .bad { color: #f87171; }
+  .audit .pair { display: flex; align-items: center; gap: 7px; }
+  .audit .dot { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(128,128,128,.3); }
+
+  /* 字号样张 */
+  .spec { margin-bottom: 22px; }
+  .spec-row { display: flex; align-items: baseline; gap: 16px; padding: 7px 0; border-bottom: 1px solid rgba(128,128,128,.1); }
+  .spec-row .k { width: 150px; flex: none; font: 400 10px/1.4 "JetBrains Mono", monospace; opacity: .45; }
+  .spec-row .v { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 间距 */
+  .space { margin-bottom: 8px; }
+  .space-row { display: flex; align-items: center; gap: 12px; padding: 4px 0; font: 400 10px/1 "JetBrains Mono", monospace; opacity: .75; }
+  .space-row .bar { height: 9px; border-radius: 2px; background: currentColor; opacity: .45; }
+  .space-row .k { width: 90px; }
+</style>
+</head>
+<body>
+
+<div class="pagehead">
+  <h1>tokens.css 试色与验收</h1>
+  <p>全部数值由 <code>_refs/gen_tokens.py</code> 从 13 个 Stitch 原型的 tailwind.config 机械抽取，未手写。</p>
+  <div class="stat">
+    <span>主题 <b>7</b> 套</span>
+    <span>色值 <b>47</b> × 7</span>
+    <span>字号角色 <b>14</b></span>
+    <span>对比度审计 <b>自动计算</b></span>
+  </div>
+</div>
+
+<div id="host"></div>
+
+<script>
+const SETS = [
+  { theme: "01", way: null,     name: "01 酸性金属",            tag: "DARK"  },
+  { theme: "02", way: "aurora", name: "02 弥散光影 · 极光蓝紫", tag: "DARK · 默认" },
+  { theme: "02", way: "tide",   name: "02 弥散光影 · 青碧深海", tag: "DARK" },
+  { theme: "02", way: "ember",  name: "02 弥散光影 · 琥珀落日", tag: "DARK" },
+  { theme: "02", way: "silver", name: "02 弥散光影 · 铅灰月光", tag: "DARK" },
+  { theme: "02", way: "moss",   name: "02 弥散光影 · 苔原极光", tag: "DARK" },
+  { theme: "03", way: null,     name: "03 东方侘寂",            tag: "LIGHT" },
+];
+
+const ROLES = ["display-lg", "display-lg-mobile", "headline-lg", "headline-lg-mobile",
+  "headline-md", "headline-sm", "body-lg", "body-md", "body-sm",
+  "label-lg", "label-md", "label-sm", "metric-lg", "metric-md"];
+
+const SPACES = ["space-xs", "space-sm", "space-md", "space-lg", "space-xl", "gutter", "margin"];
+
+const PAIRS = [
+  ["on-surface", "background", 4.5, "正文 / 页面底"],
+  ["on-surface", "surface-container", 4.5, "正文 / 卡片"],
+  ["on-surface-variant", "surface-container", 4.5, "次级文字 / 卡片"],
+  ["outline", "surface-container", 3.0, "描边 / 卡片"],
+  ["on-primary", "primary", 4.5, "主按钮文字 / 主色"],
+  ["on-primary-container", "primary-container", 4.5, "按钮文字 / 容器"],
+  ["on-error", "error", 4.5, "错误按钮"],
+  ["on-tertiary-container", "tertiary-container", 4.5, "强调文字 / 容器"],
+  ["on-secondary-container", "secondary-container", 4.5, "次强调文字 / 容器"],
+  ["on-error-container", "error-container", 4.5, "错误文字 / 容器"],
+  ["on-surface", "surface-container-high", 4.5, "正文 / 高层卡片"],
+];
+
+const DARK_HEX = {};       // 用于图例
+
+function parseColor(v) {
+  v = v.trim();
+  if (v.startsWith("#")) {
+    let h = v.slice(1);
+    if (h.length === 3) h = h.split("").map(c => c + c).join("");
+    return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+  }
+  const m = v.match(/rgba?\(([^)]+)\)/);
+  if (m) {
+    const p = m[1].split(/[,\s/]+/).map(Number);
+    return [p[0], p[1], p[2]];
+  }
+  return null;
+}
+function lin(c) { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+function lum(rgb) { return 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]); }
+function ratio(a, b) {
+  if (!a || !b) return NaN;
+  const l1 = lum(a), l2 = lum(b);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+const host = document.getElementById("host");
+const report = { total: 0, fail: [] };
+
+for (const s of SETS) {
+  const sec = document.createElement("section");
+  sec.className = "set";
+  sec.dataset.theme = s.theme;
+  if (s.way) sec.dataset.colorway = s.way;
+
+  const cs = getComputedStyle(sec);
+  // 需要先挂到文档里，CSS 变量才生效
+  host.appendChild(sec);
+  const cs2 = getComputedStyle(sec);
+
+  const bg = cs2.getPropertyValue("--sn-background").trim();
+  const surface = cs2.getPropertyValue("--sn-surface-container").trim();
+  const onsurf = cs2.getPropertyValue("--sn-on-surface").trim();
+  sec.style.background = bg;
+  sec.style.color = onsurf;
+
+  const colorNames = [];
+  for (let i = 0; i < cs2.length; i++) {
+    const p = cs2[i];
+    if (p.startsWith("--sn-") && cs2.getPropertyValue(p).trim().startsWith("#")
+        && !p.startsWith("--sn-fx-")) colorNames.push(p);
+  }
+  colorNames.sort();
+
+  const head = document.createElement("div");
+  head.className = "set-head";
+  head.innerHTML = `<h2>${s.name}</h2>
+    <span class="tag">${s.tag}</span>
+    <span class="sel">${s.way ? `data-theme="${s.theme}" data-colorway="${s.way}"` : `data-theme="${s.theme}"`}
+    &nbsp;·&nbsp; ${colorNames.length} 色</span>`;
+  sec.appendChild(head);
+
+  const body = document.createElement("div");
+  body.className = "set-body";
+  sec.appendChild(body);
+
+  // ---- 色板 ----
+  const grid = document.createElement("div");
+  grid.className = "swatches";
+  for (const n of colorNames) {
+    const v = cs2.getPropertyValue(n).trim();
+    const d = document.createElement("div");
+    d.className = "sw";
+    d.innerHTML = `<div class="chip" style="background:${v}"></div>
+      <div class="meta"><div class="nm">${n.replace("--sn-","")}</div>
+      <div class="hx">${v}</div></div>`;
+    grid.appendChild(d);
+  }
+  body.appendChild(grid);
+
+  // ---- 对比度审计 ----
+  const au = document.createElement("div");
+  au.className = "audit";
+  au.innerHTML = `<h3>对比度审计（WCAG 2.1）</h3>`;
+  const tb = document.createElement("table");
+  tb.innerHTML = `<thead><tr><th>组合</th><th>用途</th><th>实测</th><th>要求</th><th>判定</th></tr></thead>`;
+  const tbody = document.createElement("tbody");
+  for (const [fgN, bgN, need, label] of PAIRS) {
+    const fgv = cs2.getPropertyValue(`--sn-${fgN}`).trim();
+    const bgv = cs2.getPropertyValue(`--sn-${bgN}`).trim();
+    const r = ratio(parseColor(fgv), parseColor(bgv));
+    report.total++;
+    const pass = r >= need;
+    if (!pass) report.fail.push({ set: s.name, pair: `${fgN} / ${bgN}`, r: r.toFixed(2), need, label });
+    const cls = !pass ? "bad" : (r >= need + 1.5 ? "ok" : "warn");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><span class="pair"><span class="dot" style="background:${bgv}"></span>
+        <span class="dot" style="background:${fgv}"></span>${fgN} / ${bgN}</span></td>
+      <td>${label}</td>
+      <td class="ratio ${cls}">${r.toFixed(2)}:1</td>
+      <td>≥${need}</td>
+      <td class="${cls}">${pass ? "通过" : "未达标"}</td>`;
+    tbody.appendChild(tr);
+  }
+  tb.appendChild(tbody);
+  au.appendChild(tb);
+  body.appendChild(au);
+
+  // ---- 字号样张 ----
+  const spec = document.createElement("div");
+  spec.className = "spec";
+  spec.innerHTML = `<h3>字号角色 · 14</h3>`;
+  for (const r of ROLES) {
+    const size = cs2.getPropertyValue(`--sn-type-${r}-size`).trim();
+    const lh = cs2.getPropertyValue(`--sn-type-${r}-lh`).trim();
+    const ls = cs2.getPropertyValue(`--sn-type-${r}-ls`).trim();
+    const w = cs2.getPropertyValue(`--sn-type-${r}-weight`).trim();
+    // 按角色选字体栈：metric/label → mono，body → body，其余 → display
+    const fam = /^(metric|label)/.test(r) ? "--sn-font-mono"
+              : /^body/.test(r) ? "--sn-font-body" : "--sn-font-display";
+    const row = document.createElement("div");
+    row.className = "spec-row";
+    row.innerHTML = `<span class="k">${r}<br>${size}/${lh}/${w}</span>
+      <span class="v" style="font:${w} ${size}/${lh} var(${fam});letter-spacing:${ls}">
+      蒜鸟说算了 · 本周新增 3 条成片 42.8 万播放</span>`;
+    spec.appendChild(row);
+  }
+  body.appendChild(spec);
+
+  // ---- 间距 ----
+  const sp = document.createElement("div");
+  sp.className = "space";
+  sp.innerHTML = `<h3>间距</h3>`;
+  for (const k of SPACES) {
+    const v = cs2.getPropertyValue(`--sn-${k}`).trim();
+    const px = parseFloat(v) * 16;
+    const row = document.createElement("div");
+    row.className = "space-row";
+    row.innerHTML = `<span class="k">${k}</span>
+      <span class="bar" style="width:${px}px"></span>
+      <span>${v} · ${px}px</span>`;
+    sp.appendChild(row);
+  }
+  body.appendChild(sp);
+}
+
+// 顶部汇总追加失败项
+const st = document.querySelector(".pagehead .stat");
+const bad = document.createElement("span");
+bad.innerHTML = report.fail.length
+  ? `对比度未达标 <b style="color:#f87171">${report.fail.length}/${report.total}</b>`
+  : `对比度 <b>${report.total}/${report.total} 通过</b>`;
+st.appendChild(bad);
+
+window.__TOKEN_REPORT__ = report;
+document.title = `tokens 试色 · ${report.fail.length} 项未达标`;
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html data-fx="01" data-fx-bg="#131313" data-fx-accent="#caf300" class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>蒜鸟 · 发布工作台 · 01 酸性金属</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#e5e2e1",
+            "on-secondary-fixed": "#40000f",
+            "on-primary": "#2a3400",
+            "on-tertiary-fixed": "#041e28",
+            "primary-fixed-dim": "#b0d500",
+            "error-container": "#93000a",
+            "background": "#131313",
+            "primary": "#ffffff",
+            "on-tertiary": "#1b343d",
+            "secondary-fixed": "#ffdadc",
+            "on-tertiary-container": "#506873",
+            "inverse-on-surface": "#313030",
+            "secondary": "#ffb2b9",
+            "surface-variant": "#353534",
+            "primary-fixed": "#caf300",
+            "surface-container-highest": "#353534",
+            "on-surface-variant": "#c5c9ac",
+            "outline": "#8f9378",
+            "on-error-container": "#ffdad6",
+            "tertiary-container": "#cde7f3",
+            "surface-container-lowest": "#0e0e0e",
+            "surface-bright": "#3a3939",
+            "tertiary-fixed": "#cde7f3",
+            "surface-container": "#201f1f",
+            "on-secondary": "#67001e",
+            "tertiary-fixed-dim": "#b1cad7",
+            "on-primary-fixed-variant": "#3e4c00",
+            "primary-container": "#caf300",
+            "on-error": "#690005",
+            "on-surface": "#e5e2e1",
+            "on-primary-fixed": "#171e00",
+            "outline-variant": "#444932",
+            "on-background": "#e5e2e1",
+            "surface": "#131313",
+            "surface-container-low": "#1c1b1b",
+            "surface-tint": "#b0d500",
+            "on-primary-container": "#596c00",
+            "on-secondary-container": "#fff6f6",
+            "surface-dim": "#131313",
+            "tertiary": "#ffffff",
+            "surface-container-high": "#2a2a2a",
+            "error": "#ffb4ab",
+            "on-secondary-fixed-variant": "#91002e",
+            "secondary-container": "#e2044d",
+            "on-tertiary-fixed-variant": "#324a54",
+            "secondary-fixed-dim": "#ffb2b9",
+            "inverse-primary": "#536600"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Space Grotesk"],
+            "label-lg": ["JetBrains Mono"],
+            "display-lg": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "label-md": ["JetBrains Mono"],
+            "display-lg-mobile": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-lg": ["56px", { "lineHeight": "60px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #0e0e0e; }
+    ::-webkit-scrollbar-thumb { background: #444932; }
+    ::-webkit-scrollbar-thumb:hover { background: #caf300; }
+  </style>
+<!-- fx-layer -->
+<link rel="stylesheet" href="fx/fx.css">
+<style>
+</style>
+<script src="fx/fx.js" defer></script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-fixed h-screen flex flex-col overflow-hidden">
+<!-- 1. 顶栏 -->
+<header class="w-full h-14 bg-surface-container-lowest border-b border-outline-variant px-6 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 bg-primary-container text-on-primary-fixed flex items-center justify-center font-headline-sm text-headline-sm font-bold rounded-none">
+          蒜
+        </div>
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight">蒜鸟</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors duration-150 group" type="button">
+<span class="font-label-lg text-label-lg">←</span>
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary-container transition-colors">赛博修仙 第13集：雨夜来客</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-1.5 bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary-container hover:text-primary transition-colors duration-150 font-label-md text-label-md rounded-none" type="button">
+        存草稿
+      </button>
+<button class="px-5 py-1.5 bg-primary-container text-on-primary-fixed hover:bg-primary transition-colors duration-150 font-label-md text-label-md font-bold rounded-none tabular-nums" type="button">
+        定时发布 19:30
+      </button>
+</div>
+</header>
+<!-- 2. 三栏主体布局 -->
+<main class="flex-1 flex min-h-0 w-full overflow-hidden">
+<!-- 左栏「发布前检查」(300px) -->
+<aside class="w-[300px] shrink-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col overflow-y-auto">
+<div class="px-5 py-3.5 border-b border-outline-variant flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">发布前检查</span>
+<span class="font-label-sm text-label-sm text-secondary tabular-nums">2 项待处理</span>
+</div>
+<!-- 顶部纵向三步步骤条 -->
+<div class="px-5 py-5 border-b border-outline-variant">
+<div class="relative flex flex-col gap-5">
+<!-- 1px 墨线连接 -->
+<div class="absolute left-[9px] top-3 bottom-3 w-px bg-outline-variant z-0"></div>
+<!-- Step 1 -->
+<div class="relative z-10 flex items-center gap-3">
+<div class="w-5 h-5 bg-surface-container-low border border-primary-container text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="flex items-center justify-between flex-1">
+<span class="font-body-md text-body-md text-on-surface">1) 素材校验</span>
+<span class="font-label-sm text-label-sm text-primary-container">已完成</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex items-center gap-3">
+<div class="w-5 h-5 bg-surface-container-lowest border border-primary-container flex items-center justify-center shrink-0">
+<div class="w-2.5 h-2.5 bg-primary-container"></div>
+</div>
+<div class="flex items-center justify-between flex-1">
+<span class="font-body-md text-body-md text-primary font-bold">2) 平台差异</span>
+<span class="font-label-sm text-label-sm text-primary-container">当前步</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex items-center gap-3">
+<div class="w-5 h-5 bg-surface-container-lowest border border-outline-variant flex items-center justify-center shrink-0">
+<div class="w-2 h-2 bg-on-surface-variant"></div>
+</div>
+<div class="flex items-center justify-between flex-1">
+<span class="font-body-md text-body-md text-on-surface-variant">3) 定时确认</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">未开始</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 五条校验清单 -->
+<div class="flex flex-col divide-y divide-outline-variant">
+<!-- Item 1 -->
+<div class="px-5 py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-primary-container">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">封面 16:9</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">已就绪 1920×1080</span>
+</div>
+<!-- Item 2 -->
+<div class="px-5 py-3.5 flex items-center justify-between bg-surface-container-low">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-secondary-container">error</span>
+<span class="font-body-md text-body-md text-on-surface">封面 3:4</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary-container font-bold tabular-nums">待补齐 1080×1440</span>
+</div>
+<!-- Item 3 -->
+<div class="px-5 py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-primary-container">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">字幕对齐</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">无偏帧</span>
+</div>
+<!-- Item 4 -->
+<div class="px-5 py-3.5 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-primary-container">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">音量</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">−15.8 LUFS</span>
+</div>
+<!-- Item 5 (Expanded) -->
+<div class="px-5 py-3.5 bg-surface-container-low flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[16px] text-secondary-container">warning</span>
+<span class="font-body-md text-body-md text-on-surface font-bold">合规词扫描</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary-container font-bold tabular-nums">2 处风险</span>
+</div>
+<div class="flex flex-col gap-2 pl-6">
+<div class="flex items-center justify-between py-1.5 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-secondary">「惨死」</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">02:14</span>
+</div>
+<button class="px-2 py-0.5 border border-outline-variant text-on-surface hover:border-primary-container hover:text-primary-container transition-colors font-label-sm text-label-sm rounded-none" type="button">
+                去处理
+              </button>
+</div>
+<div class="flex items-center justify-between py-1.5">
+<div class="flex items-center gap-2">
+<span class="font-body-sm text-body-sm text-secondary">「血腥」</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">03:47</span>
+</div>
+<button class="px-2 py-0.5 border border-outline-variant text-on-surface hover:border-primary-container hover:text-primary-container transition-colors font-label-sm text-label-sm rounded-none" type="button">
+                去处理
+              </button>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- 中栏「内容字段」(弹性宽度) -->
+<section class="flex-1 min-w-0 bg-surface border-r border-outline-variant flex flex-col overflow-y-auto">
+<div class="px-6 py-3.5 border-b border-outline-variant flex items-center justify-between shrink-0">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">内容字段</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">自动同步至双平台</span>
+</div>
+<div class="p-6 flex flex-col gap-6 max-w-3xl">
+<!-- 标题输入框 -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="title-input">作品标题</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary-container focus:ring-0 text-on-surface font-body-lg text-body-lg px-3.5 py-2.5 pb-8 rounded-none outline-none transition-colors" id="title-input" type="text" value="赛博修仙第13集：雨夜来客为什么停在三点"/>
+<div class="absolute right-3 bottom-2 font-label-sm text-label-sm text-on-surface-variant tabular-nums">
+              共 <span class="text-primary" id="title-count">23</span> 字 / B站 80 / 抖音 55 <span class="text-secondary-container ml-1">· 抖音超长部分将折叠</span>
+</div>
+</div>
+</div>
+<!-- 正文简介多行输入框 -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant" for="desc-input">正文简介</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary-container focus:ring-0 text-on-surface font-body-md text-body-md px-3.5 py-2.5 rounded-none outline-none resize-none transition-colors" id="desc-input" rows="3">霓虹雨夜，机械剑修林渊在义体诊所外截获一段加密神识残片。
+三点整的钟声敲响，来客究竟是宗门追兵，还是十年前陨落的故人？</textarea>
+</div>
+<!-- 话题标签区 -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">话题标签</span>
+<div class="flex flex-wrap items-center gap-2" id="tag-container">
+<span class="px-2.5 py-1 bg-surface-container-low border border-outline-variant text-on-surface font-label-md text-label-md rounded-none">#赛博修仙</span>
+<span class="px-2.5 py-1 bg-surface-container-low border border-outline-variant text-on-surface font-label-md text-label-md rounded-none">#AI短剧</span>
+<span class="px-2.5 py-1 bg-surface-container-low border border-outline-variant text-on-surface font-label-md text-label-md rounded-none">#悬疑</span>
+<button class="px-2.5 py-1 bg-transparent border border-dashed border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary-container transition-colors font-label-md text-label-md rounded-none" id="add-tag-btn" type="button">
+              + 添加
+            </button>
+</div>
+</div>
+<!-- 封面选择 -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">封面选择</span>
+<div class="flex items-start gap-4">
+<!-- 16:9 已选 -->
+<div class="flex flex-col gap-1.5">
+<div class="w-60 aspect-video border-2 border-primary-container bg-surface-container-lowest relative overflow-hidden group cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A dark cyberpunk cultivation scene in heavy neon rain at night, featuring a lone futuristic sword cultivator wearing a black technical trench coat holding a glowing acid-yellow energy blade. The background shows towering brutalist concrete skyscrapers with holographic Chinese talismans in stark black, dark gray, and acid yellow tones. High contrast, sharp editorial lighting, Print Brutalism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMQRchEDaQs9q4qMN69c5bNYsroj5gu2rLW_kYrxo_89jih78UL3DA7JG4PnjOmlFHQJsAAwZAbUTuO2ESSBm6P28i0gbaWg_d3nNUGgOPQEeAuwJjGuxOIsCQu4CIO3GM0fIx_xcbypGRVd-38IOaAbtSuVen9N2cH6YQXWnRWgKIhGq5ToHo-4akC1qJRkBcsePuIU5PYeZp1MgHWiiOBDbG36bBPMkp48t5A9ZHL-ck4Q-Qfmlu6qm2ECJQMAU"/>
+<div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-primary-container text-on-primary-fixed font-label-sm text-label-sm font-bold">
+                  16:9 已选
+                </div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">1920 × 1080 · 横版主封面</span>
+</div>
+<!-- 3:4 待补 -->
+<div class="flex flex-col gap-1.5">
+<button class="w-28 aspect-[3/4] border border-dashed border-outline-variant hover:border-primary-container bg-surface-container-lowest flex flex-col items-center justify-center gap-1.5 text-on-surface-variant hover:text-primary-container transition-colors group" type="button">
+<span class="font-headline-md text-headline-md">+</span>
+<span class="font-label-sm text-label-sm">上传 3:4</span>
+</button>
+<span class="font-label-sm text-label-sm text-secondary-container tabular-nums">1080 × 1440 · 待补齐</span>
+</div>
+</div>
+</div>
+<!-- 发布时间 -->
+<div class="flex flex-col gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">发布时间</span>
+<div class="flex flex-wrap items-center gap-2" id="time-pills">
+<button class="time-pill px-3.5 py-1.5 bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary font-label-md text-label-md rounded-none transition-colors" data-time="现在" type="button">现在</button>
+<button class="time-pill px-3.5 py-1.5 bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary font-label-md text-label-md rounded-none transition-colors tabular-nums" data-time="12:00" type="button">12:00</button>
+<button class="time-pill px-3.5 py-1.5 bg-primary-container border border-primary-container text-on-primary-fixed font-bold font-label-md text-label-md rounded-none transition-colors tabular-nums" data-time="19:30" type="button">19:30</button>
+<button class="time-pill px-3.5 py-1.5 bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary font-label-md text-label-md rounded-none transition-colors tabular-nums" data-time="21:00" type="button">21:00</button>
+<button class="time-pill px-3.5 py-1.5 bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary-container hover:text-primary font-label-md text-label-md rounded-none transition-colors" data-time="自定义" type="button">自定义</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 右栏「双平台预览」(420px) -->
+<aside class="w-[420px] shrink-0 bg-surface-container-lowest flex flex-col overflow-y-auto">
+<div class="px-5 py-3 border-b border-outline-variant flex items-center justify-between shrink-0">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">双平台预览</span>
+<!-- 直角分段控件 -->
+<div class="flex border border-outline-variant" id="platform-switch">
+<button class="platform-tab px-3 py-1 bg-surface-container-low text-on-surface-variant hover:text-primary font-label-sm text-label-sm rounded-none transition-colors" data-platform="bili" type="button">
+            B站
+          </button>
+<button class="platform-tab px-3 py-1 bg-primary-container text-on-primary-fixed font-bold font-label-sm text-label-sm rounded-none transition-colors" data-platform="douyin" type="button">
+            抖音
+          </button>
+</div>
+</div>
+<div class="p-5 flex flex-col gap-5">
+<!-- 上方「B站信息流卡」 -->
+<div class="bg-surface-container-low border border-outline-variant flex flex-col">
+<div class="px-3 py-2 border-b border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">B站信息流卡</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">16:9</span>
+</div>
+<div class="p-3 flex flex-col gap-2.5">
+<div class="w-full aspect-video bg-surface-container-lowest border border-outline-variant relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A dark cyberpunk cultivation scene in heavy neon rain at night, featuring a lone futuristic sword cultivator wearing a black technical trench coat holding a glowing acid-yellow energy blade. The background shows towering brutalist concrete skyscrapers with holographic Chinese talismans in stark black, dark gray, and acid yellow tones. High contrast, sharp editorial lighting, Print Brutalism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuzLhyiM8eRupT0-nv_WLqSfskVZFURqI5RPIqwlIDRHbr_6ogJx8guBj00X3IfpPy3v0FDxl-R9Sj4VWV6XkcwoZXxnXT8oiP0mOTZA5ipvg8xVZtvb49EunTSS6y1Kq_4aQ0lf8b7R7oGcYS2AuNOhjP_PYxbVf1mMQYSsCkOAkvYzDlo8jQUv9vhGpgXumz2oqHVlKTbHCxxxVW9NJLCGpTvCXpURxjqj88hqU3B8N5v6OtffOOco6ZQoL4NhA"/>
+<span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 bg-surface-container-lowest border border-outline-variant text-on-surface font-label-sm text-label-sm tabular-nums">04:18</span>
+</div>
+<h3 class="font-body-md text-body-md text-on-surface font-bold line-clamp-2 leading-snug">
+              赛博修仙第13集：雨夜来客为什么停在三点
+            </h3>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>UP主：蒜鸟剧场</span>
+<span class="tabular-nums">12.4万 播放</span>
+</div>
+</div>
+</div>
+<!-- 下方「抖音竖版信息流卡」 -->
+<div class="bg-surface-container-low border border-outline-variant flex flex-col">
+<div class="px-3 py-2 border-b border-outline-variant flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">抖音竖版信息流卡</span>
+<span class="font-label-sm text-label-sm text-primary-container tabular-nums">9:16 激活预览</span>
+</div>
+<div class="p-3 flex justify-center">
+<div class="w-56 aspect-[9/16] bg-surface-container-lowest border border-outline-variant relative overflow-hidden flex flex-col justify-end">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Vertical 9:16 dark cyberpunk cultivation portrait in heavy neon rain, showing a cybernetic sword cultivator standing under a brutalist concrete archway with glowing acid-yellow holographic runes. Deep black shadows, stark contrast, Print Brutalism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1rO6HmuwvGVTCVNnAVTZKr9xvXOShY2Phd4uBtsHalyI3SyLKbs-d_cVHJ9vzCig8NwAGZEfT8l8aDWTrf1XDdGXe0u1ZaETOiXyPWxTkhwygdrKykj76u3-sdpE_fLZEfNwe2-LB-eSoIhZQRmol5snlIU6B4-oOS1O_RvhID-XSQuLpWv7QaPqDP_mhYuo3l42oOmNusaQtqg-xi7tW8ovR8P1bAEQwrZX2OKeW3OJ3xYn4VCe1gBeH6A0P_YA"/>
+<!-- 右侧一排互动图标 -->
+<div class="absolute right-2.5 bottom-16 flex flex-col items-center gap-3.5 z-10 text-primary">
+<div class="flex flex-col items-center gap-0.5">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="font-label-sm text-label-sm tabular-nums">1.8w</span>
+</div>
+<div class="flex flex-col items-center gap-0.5">
+<span class="material-symbols-outlined text-[20px]">chat_bubble</span>
+<span class="font-label-sm text-label-sm tabular-nums">426</span>
+</div>
+<div class="flex flex-col items-center gap-0.5">
+<span class="material-symbols-outlined text-[20px]">star</span>
+<span class="font-label-sm text-label-sm tabular-nums">912</span>
+</div>
+<div class="flex flex-col items-center gap-0.5">
+<span class="material-symbols-outlined text-[20px]">share</span>
+<span class="font-label-sm text-label-sm tabular-nums">105</span>
+</div>
+</div>
+<!-- 底部标题与话题标签分两行排列互不重叠 -->
+<div class="relative z-10 p-3 pr-12 bg-surface-container-lowest border-t border-outline-variant flex flex-col gap-1.5">
+<div class="font-body-sm text-body-sm text-primary leading-tight flex items-center flex-wrap">
+<span>赛博修仙第13集：雨夜来客为什么</span>
+<span class="inline-block w-0.5 h-3.5 bg-secondary-container mx-1 align-middle" title="此后被折叠"></span>
+<span class="font-label-sm text-label-sm text-secondary-container">此后被折叠</span>
+</div>
+<div class="font-label-sm text-label-sm text-primary-container truncate">
+                  #赛博修仙 #AI短剧 #悬疑
+                </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<script>
+    // 标题字数实时统计
+    const titleInput = document.getElementById('title-input');
+    const titleCount = document.getElementById('title-count');
+    titleInput.addEventListener('input', () => {
+      titleCount.textContent = titleInput.value.length;
+    });
+
+    // 发布时间胶囊切换
+    const timePills = document.querySelectorAll('.time-pill');
+    timePills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        timePills.forEach(p => {
+          p.classList.remove('bg-primary-container', 'border-primary-container', 'text-on-primary-fixed', 'font-bold');
+          p.classList.add('bg-surface-container-low', 'border-outline-variant', 'text-on-surface-variant');
+        });
+        pill.classList.remove('bg-surface-container-low', 'border-outline-variant', 'text-on-surface-variant');
+        pill.classList.add('bg-primary-container', 'border-primary-container', 'text-on-primary-fixed', 'font-bold');
+      });
+    });
+
+    // 平台分段控件切换
+    const platformTabs = document.querySelectorAll('.platform-tab');
+    platformTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        platformTabs.forEach(t => {
+          t.classList.remove('bg-primary-container', 'text-on-primary-fixed', 'font-bold');
+          t.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        tab.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        tab.classList.add('bg-primary-container', 'text-on-primary-fixed', 'font-bold');
+      });
+    });
+  </script>
+</body></html>
