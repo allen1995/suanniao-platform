@@ -16,12 +16,11 @@ type ColorwayId = 'tide' | 'ember' | 'silver' | 'moss';
 /**
  * 默认主题（存储无值 / 值非法时的回落值）。
  *
- * 现在取 '03' 是排期决定：legacy.css 里还有 25 条局部浅底阻断（对话页 13 条、
- * 设置页 8 条等），02 深色默认会让这些位置从「可读但难看」直接变成不可读。
- * **M13 逐页视觉替换完成后，把这里改成 '02'（方案定稿的默认主题），只需改这一行。**
+ * 现在切回 '02'（方案定稿的默认主题）：M13-3 已清零 22 条阻断及 10 条明显浅底，
+ * 02 下全站 14 视图实测对比度 ≥4.5:1。
  * index.html 的静态 data-theme 与预渲染脚本的回落值必须与它保持一致。
  */
-const DEFAULT_THEME: ThemeId = '03';
+const DEFAULT_THEME: ThemeId = '02';
 
 // Keep these keys in sync with the pre-paint script in index.html.
 const THEME_KEY = 'easel_theme';
