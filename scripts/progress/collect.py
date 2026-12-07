@@ -18,7 +18,9 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 from datetime import datetime
@@ -35,9 +37,22 @@ ATTRIBUTION_DIR_OK = {"docs"}
 
 # ---------------------------------------------------------------- 基础工具
 def git(*args: str) -> str:
+    # git 不一定在 PATH 里（Windows 上从 IDE/受限终端起脚本时常见）。
+    # 先用 PATH，再退到 GIT_EXE 环境变量或常见安装位置，都没有就返回空串，
+    # 看板照常出，只是 commit/branch 显示 —。
+    exe = shutil.which("git")
+    if not exe:
+        for cand in (os.environ.get("GIT_EXE"),
+                     r"D:\software\Git\cmd\git.exe",
+                     r"C:\Program Files\Git\cmd\git.exe"):
+            if cand and Path(cand).is_file():
+                exe = cand
+                break
+    if not exe:
+        return ""
     try:
         r = subprocess.run(
-            ["git", *args], cwd=str(ROOT), capture_output=True, text=True,
+            [exe, *args], cwd=str(ROOT), capture_output=True, text=True,
             encoding="utf-8", errors="replace",
         )
         return r.stdout.strip() if r.returncode == 0 else ""
@@ -240,13 +255,21 @@ def probe_m6() -> list[dict]:
 
 
 def probe_m7() -> list[dict]:
+    # 落盘路径以 easel/integrations/douyin_cli.py 的 DEFAULT_WORKS_DIR 为准：
+    # outputs/_data/works/douyin。早先按 _data/works/douyin 探测，路径少一层 outputs，
+    # 无论跑没跑过都是红的。
     return [
-        exists_ev("_data/works/douyin", "抖音作品落盘目录"),
+        exists_ev("easel/integrations/douyin_cli.py", "抖音 CLI 封装模块"),
+        exists_ev("tests/test_douyin_cli.py", "抖音 CLI 单测"),
+        exists_ev("outputs/_data/works/douyin", "抖音作品落盘目录"),
     ]
 
 
 def probe_m8() -> list[dict]:
     return [
+        exists_ev("easel/lead", "获客后端模块 easel/lead"),
+        exists_ev("web/lead.py", "获客路由 web/lead.py"),
+        has_text_ev("web/app.py", ["lead"], "路由已挂载到 web/app.py"),
         exists_ev("outputs/_leads", "获客数据目录 outputs/_leads"),
     ]
 
@@ -259,7 +282,9 @@ def probe_m9() -> list[dict]:
 
 def probe_m10() -> list[dict]:
     return [
-        exists_ev("_data/works", "统一作品快照目录"),
+        exists_ev("easel/snapshots", "统一快照层 easel/snapshots"),
+        exists_ev("tests/test_snapshots.py", "快照层单测"),
+        exists_ev("outputs/_data/works", "统一作品快照目录"),
     ]
 
 
@@ -454,6 +479,10 @@ def load_ledger() -> dict:
 def build() -> dict:
     ms = parse_plan()
     base = baseline_info()
+    led = load_ledger()
+    pts_by_ms: dict[str, list[dict]] = {}
+    for p in led.get("points", []):
+        pts_by_ms.setdefault(p.get("milestone", ""), []).append(p)
     for m in ms:
         fn = PROBES.get(m["code"])
         m["evidence"] = fn() if fn else []
@@ -468,6 +497,25 @@ def build() -> dict:
             m["status"] = "doing"
         else:
             m["status"] = "todo"
+
+        # 账本与探测器各管一段：账本记「代码入库并通过验收」，探测器只能看见
+        # 「现在机器上有没有那份产物」。两者不一致时不能各说一套，也不能让
+        # 账本把状态直接顶成 done——M13 的 4 个点全 committed，但逐页替换本身
+        # 没做完。折中：账本全 committed 的里程碑，最低状态抬到 doing，
+        # 并在证据里明写运行数据还没产出。
+        pts = pts_by_ms.get(m["code"]) or []
+        if pts:
+            done_pts = sum(1 for p in pts if p.get("state") == "committed")
+            all_done = done_pts == len(pts)
+            m["ledger"] = {"points": len(pts), "committed": done_pts}
+            m["evidence"].append(ev(
+                "账本验收", f"{done_pts}/{len(pts)} committed", all_done,
+                "docs/progress/ledger.json；本行只反映账本，不代替运行数据探测"))
+            m["total"] = len(m["evidence"])
+            m["passed"] = sum(1 for e in m["evidence"] if e["ok"])
+            m["ratio"] = m["passed"] / m["total"] if m["total"] else 0.0
+            if all_done and m["status"] == "todo":
+                m["status"] = "doing"
 
     total_days = sum(m["days"] for m in ms)
     done_days = sum(m["days"] for m in ms if m["status"] == "done")
@@ -506,7 +554,7 @@ def build() -> dict:
             "pages": len(list((ROOT / "web/frontend/src/components").glob("*.tsx"))),
             "page_lines": sum(len(read(f"web/frontend/src/components/{p.name}").splitlines())
                               for p in (ROOT / "web/frontend/src/components").glob("*.tsx")),
-            "legacy_css_lines": len(read("web/frontend/src/styles/index.css").splitlines()),
+            "legacy_css_lines": len(read("web/frontend/src/styles/legacy.css").splitlines()),
             "token_lines": len(read("web/frontend/src/styles/tokens.css").splitlines()),
         },
     }
