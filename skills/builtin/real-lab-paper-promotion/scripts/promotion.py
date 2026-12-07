@@ -80,7 +80,7 @@ def prepare(a):
         resolved = str(local.resolve())
     else:
         url = source_url(a.source)
-        req = urllib.request.Request(url, headers={'User-Agent': 'REAL-Lab-Paper-Promotion/1.0'})
+        req = urllib.request.Request(url, headers={'User-Agent': 'paper-promotion/1.0'})
         tmp = child(work, 'download.part')
         try:
             with urllib.request.urlopen(req, timeout=60) as response, tmp.open('wb') as out:

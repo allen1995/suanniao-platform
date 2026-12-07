@@ -1,4 +1,4 @@
-# REAL Lab Paper Promotion
+# 论文宣传（Paper Promotion）
 
 可复用的 Agent Skill：提供论文即可生成一篇小红书中文文案和原始 PDF 截图。
 
