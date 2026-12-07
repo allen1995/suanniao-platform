@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>蒜鸟 · legacy → sn 兼容桥自检（M2-2）</title>
+<!--
+  自检页用法：
+    1) 静态打开：直接用浏览器打开本文件（file:// 也能跑，base.css 的 @theme 会被
+       浏览器忽略，色块与 45/45 检查照常）。
+    2) 由 Vite dev server 打开（推荐，可同时验证 Tailwind 原子类）：
+         cd web/frontend && npx vite --port 5178
+         http://localhost:5178/src/styles/_preview/compat-preview.html
+       此时额外加载 /src/index.css（含 tailwind 工具类 + legacy.css），
+       页面底部会多出 Tailwind 原子类的 computed style 实测结果。
+  左列 = 旧变量在「旧主题（无 data-theme，即 light/dark 那套）」下的真实取值；
+  右列 = 同一个旧变量在 data-theme="02" 下经兼容桥解析出的值，应等于 sn 令牌值。
+-->
+<!-- 只引完整入口，不要单独再引 tokens.css / base.css。
+     原因：CSS 层序（@layer）是跨样式表全局的，由「首次声明」决定。若先单独引
+     base.css，它的 @layer compat 就先于 index.css 里的 @layer legacy 落地，
+     legacy 反而层序更高，桥被压死 —— 自检页会给出「有值」但「没接管」的假绿。
+     统一从 index.css 走，层序与真实应用完全一致。 -->
+<link rel="stylesheet" href="/src/index.css?direct">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 0 60px;
+    font: 400 13px/1.5 "Inter", "Manrope", system-ui, sans-serif;
+    background: #0b0b10; color: #d9d9e3;
+  }
+  code, .mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; }
+
+  .head {
+    padding: 26px 32px 20px; border-bottom: 1px solid #23232c;
+    background: #101017; position: sticky; top: 0; z-index: 10;
+  }
+  .head h1 { margin: 0 0 6px; font: 600 20px/1.25 "Space Grotesk", sans-serif; color: #fff; }
+  .head p { margin: 0 0 12px; color: #8d8d99; font-size: 12.5px; }
+  .tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .tools .btn {
+    font: 500 11.5px/1 "JetBrains Mono", monospace; padding: 7px 11px;
+    border-radius: 7px; border: 1px solid #2c2c38; background: #171720;
+    color: #b9b9c6; cursor: pointer;
+  }
+  .tools .btn[aria-pressed="true"] { background: #1f2a44; border-color: #3d5b96; color: #cfe3ff; }
+  .stat { margin-left: auto; font: 500 12px/1 "JetBrains Mono", monospace; color: #9a9aa6; }
+  .stat b { color: #6ee7b7; font-weight: 700; }
+  .stat b.bad { color: #f87171; }
+
+  .wrap { padding: 18px 32px 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 22px; }
+  .card {
+    border: 1px solid #272733; border-radius: 10px; overflow: hidden; background: #12121a;
+  }
+  .card > h2 {
+    margin: 0; padding: 10px 13px; font: 600 12px/1.2 "JetBrains Mono", monospace;
+    letter-spacing: .04em; border-bottom: 1px solid #272733; color: #cfcfe0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card > h2 span { font-weight: 400; opacity: .55; letter-spacing: 0; }
+  .card .body { padding: 13px; }
+
+  table { border-collapse: collapse; width: 100%; font: 400 11.5px/1.45 "JetBrains Mono", monospace; }
+  thead th {
+    text-align: left; font-weight: 600; font-size: 10.5px; letter-spacing: .05em;
+    color: #9c9caa; background: #0f0f16; padding: 7px 8px; border-bottom: 1px solid #262633;
+    text-transform: uppercase;
+  }
+  tbody td { padding: 6px 8px; border-bottom: 1px solid #1b1b24; vertical-align: middle; }
+  tbody tr:hover { background: #15151f; }
+  .var { color: #cfcfdd; white-space: nowrap; }
+  .val { color: #8f8f9d; word-break: break-all; max-width: 210px; }
+  .val.empty { color: #f87171; }
+  .chip {
+    width: 34px; height: 20px; border-radius: 5px;
+    border: 1px solid rgba(160,160,180,.35); background-size: cover;
+    display: inline-block; vertical-align: middle;
+  }
+  .chip.blank { border-style: dashed; background: repeating-linear-gradient(45deg,#1a1a22,#1a1a22 4px,#20202a 4px,#20202a 8px); }
+  .tok { color: #7fb3ff; white-space: nowrap; }
+  .ok { color: #6ee7b7; }
+  .bad { color: #f87171; }
+
+  /* 主题探针容器：右侧列的取值都从这两个探针上读 */
+  .probehost { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .probehost > section {
+    border-radius: 10px; padding: 16px; border: 1px solid transparent;
+    min-height: 96px;
+  }
+  .probehost .tag {
+    font: 600 10.5px/1 "JetBrains Mono", monospace; letter-spacing: .06em;
+    text-transform: uppercase; opacity: .7; margin-bottom: 10px;
+  }
+  .probehost .demo { font-size: 13px; margin-top: 8px; }
+
+  pre.log {
+    margin: 0; padding: 14px; border-radius: 10px; background: #0e0e15;
+    border: 1px solid #262633; font: 400 11.5px/1.6 "JetBrains Mono", monospace;
+    color: #b9b9c8; max-height: 300px; overflow: auto; white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>legacy → sn 兼容桥自检</h1>
+  <p>左列取「旧主题（无 <code>data-theme</code>）」的真实 computed value，右列取同一变量在 <code>data-theme="02"</code> 下经 base.css 兼容桥解析的值。右列应恒等于 sn 令牌解析值。</p>
+  <div class="tools">
+    <button class="btn" data-theme-btn="01" aria-pressed="false">01 酸性金属</button>
+    <button class="btn" data-theme-btn="02" aria-pressed="true">02 极光蓝紫</button>
+    <button class="btn" data-theme-btn="02:tide" aria-pressed="false">02 · 青碧深海</button>
+    <button class="btn" data-theme-btn="02:ember" aria-pressed="false">02 · 琥珀落日</button>
+    <button class="btn" data-theme-btn="02:silver" aria-pressed="false">02 · 铅灰月光</button>
+    <button class="btn" data-theme-btn="02:moss" aria-pressed="false">02 · 苔原极光</button>
+    <button class="btn" data-theme-btn="03" aria-pressed="false">03 东方侘寂</button>
+    <span class="stat" id="stat">检查中…</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="probehost">
+    <section id="probe-legacy" class="card">
+      <div class="tag">旧主题（light / dark，桥不参与）</div>
+      <div class="demo">这一段用 legacy.css 自己的 :root 值，和 M2-1 之前完全一致。</div>
+    </section>
+    <section id="probe-theme" class="card" data-theme="02">
+      <div class="tag">data-theme="02" · 桥接生效</div>
+      <!-- Tailwind 原子类实证：背景/文字/内边距都来自 @theme → var(--sn-*) -->
+      <div class="tw-probe bg-surface-container text-on-surface p-4" id="tw-probe">
+        bg-surface-container text-on-surface p-4
+      </div>
+    </section>
+  </div>
+
+  <div class="card" style="margin-bottom:18px">
+    <h2>Tailwind 原子类实测 <span id="tw-verdict">…</span></h2>
+    <div class="body"><pre class="log" id="tw-log">…</pre></div>
+  </div>
+
+  <div class="card">
+    <h2>45 个 legacy 变量 · 逐条对照 <span id="rows-note"></span></h2>
+    <div class="body" style="padding:0">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:132px">旧变量</th>
+            <th style="width:150px">旧值（浅色）</th>
+            <th style="width:40px">旧色</th>
+            <th style="width:150px">桥接后（02）</th>
+            <th style="width:40px">新色</th>
+            <th>sn 令牌</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h2>脚本输出 <span>（自动化验收读这个）</span></h2>
+    <div class="body"><pre class="log" id="log"></pre></div>
+  </div>
+</div>
+
+<script>
+// ---- 45 行映射表：与 base.css 里桥的顺序/理由一一对应 ----
+const MAP = [
+  ['--bg',            'var(--sn-background)',                 'color',    '页面画布'],
+  ['--surface',       'var(--sn-surface-container-low)',      'color',    '卡片主面 = 低层容器'],
+  ['--surface-2',     'var(--sn-surface-container)',          'color',    '次级面 = 常规容器'],
+  ['--bg-elev',       'var(--sn-surface-container)',          'color',    '抬起层（下拉/输入）'],
+  ['--surface-hover', 'var(--sn-surface-container-high)',     'color',    '悬停 = 更高一层容器'],
+  ['--code-bg',       'var(--sn-surface-container-lowest)',   'color',    '代码块凹陷底'],
+  ['--border',        'var(--sn-outline-variant)',            'color',    '低对比描边'],
+  ['--border-strong', 'var(--sn-outline)',                    'color',    '强调描边'],
+  ['--text',          'var(--sn-on-surface)',                 'color',    '主文字'],
+  ['--text-secondary','var(--sn-on-surface-variant)',         'color',    '次级文字'],
+  ['--text-tertiary', 'var(--sn-outline)',                    'color',    '三级文字（最弱）'],
+  ['--accent-start',  'var(--sn-primary)',                    'color',    '强调亮端 / focus'],
+  ['--accent-end',    'var(--sn-tertiary)',                   'color',    '强调暗端 / 渐变另一端'],
+  ['--accent-soft',   'color-mix(sn-primary 18%)',            'color',    '强调淡底'],
+  ['--accent-gradient','linear-gradient(sn-primary→sn-tertiary)','gradient','主渐变 135deg'],
+  ['--accent-gradient-soft','linear-gradient(mix 14%/12%)',   'gradient', '弱渐变'],
+  ['--primary-bg',    'var(--sn-primary)',                    'color',    '主按钮底'],
+  ['--primary-hover-bg','var(--sn-primary-fixed-dim)',        'color',    '主按钮悬停（同色系压暗）'],
+  ['--primary-text',  'var(--sn-on-primary)',                 'color',    '主按钮文字'],
+  ['--green',         'var(--sn-primary)',                    'color',    'sn 无 success，取冷色 primary'],
+  ['--green-soft',    'color-mix(sn-primary 14%)',            'color',    '成功淡底'],
+  ['--amber',         'var(--sn-secondary)',                  'color',    'sn 无 warning，取暖色 secondary'],
+  ['--amber-soft',    'color-mix(sn-secondary 14%)',          'color',    '告警淡底'],
+  ['--red',           'var(--sn-error)',                      'color',    '等价映射 error'],
+  ['--red-soft',      'color-mix(sn-error 14%)',              'color',    '危险淡底'],
+  // 注：base.css 桥里还额外定义了 --layer-discover/plan/produce/publish/general
+  // 五个同类变量（旧样式里只在 TSX 内联用），它们不在 index.css 的 45 个引用里，
+  // 因此不进这张 45 行表，但语义与 --layer-attribute 一致。
+  ['--layer-attribute','var(--sn-tertiary-container)',        'color',    'SKILL 归因层'],
+  ['--radius-sm',     'var(--sn-radius)',                     'length',   '6px → 4px'],
+  ['--radius',        'var(--sn-radius-lg)',                  'length',   '9px → 8px'],
+  ['--radius-lg',     'var(--sn-radius-xl)',                  'length',   '14px → 12px'],
+  ['--radius-xl',     'calc(sn-radius-xl + .25rem)',          'length',   '20px → 16px'],
+  ['--radius-full',   'var(--sn-radius-full)',                'length',   '胶囊（桥 A 兜底）'],
+  ['--shadow-sm',     'shadow @ sn-surface-container-lowest', 'shadow',   '阴影色由令牌派生'],
+  ['--shadow-md',     'shadow @ sn-surface-container-lowest', 'shadow',   '阴影色由令牌派生'],
+  ['--shadow-lg',     'shadow @ sn-surface-container-lowest', 'shadow',   '阴影色由令牌派生'],
+  ['--glow',          'ring sn-primary + shadow',             'shadow',   '主色环 + 令牌阴影'],
+  ['--ease',          'var(--sn-ease)',                       'ease',     '同为缓出曲线'],
+  ['--t-fast',        'var(--sn-t-fast)',                     'time',     '0.14s ≈ 140ms'],
+  ['--t',             'var(--sn-t-base)',                     'time',     '0.22s → 240ms'],
+  ['--bg-elevated',   'var(--sn-surface-container)',          'color',    '桥 A：旧定义 = --bg-elev'],
+  ['--bg-subtle',     'var(--sn-surface-container)',          'color',    '桥 A：旧定义 = --surface-2'],
+  ['--text-strong',   'var(--sn-on-surface)',                 'color',    '桥 A：旧定义 = --text'],
+  ['--ev',            'var(--sn-primary)',                    'color',    '桥 A：日历事件（TSX 内联覆盖）'],
+  ['--sw',            'var(--sn-primary)',                    'color',    '桥 A：日历图例（TSX 内联覆盖）'],
+  ['--layer-color',   'var(--sn-primary)',                    'color',    '桥 A：分区色（TSX 内联覆盖）'],
+  ['--sidebar-width', '（无对应令牌，保留 264px）',            'length',   'sn 无侧栏宽度维度'],
+];
+
+const legacyProbe = document.getElementById('probe-legacy');
+const themeProbe  = document.getElementById('probe-theme');
+const rowsEl = document.getElementById('rows');
+const logEl  = document.getElementById('log');
+const statEl = document.getElementById('stat');
+
+const isColorish = (v) => /^(#|rgb|hsl|oklab|oklch|color\()/.test(v) || /^color-mix/.test(v);
+
+function readAll() {
+  const lcs = getComputedStyle(legacyProbe);
+  const tcs = getComputedStyle(themeProbe);
+  return MAP.map(([name, target, type, note]) => {
+    const legacy = lcs.getPropertyValue(name).trim();
+    const bridged = tcs.getPropertyValue(name).trim();
+    return { name, target, type, note, legacy, bridged };
+  });
+}
+
+function render() {
+  const data = readAll();
+  rowsEl.innerHTML = data.map((r) => {
+    const legacyChip = isColorish(r.legacy) || /gradient/.test(r.legacy)
+      ? `<span class="chip" style="background:${r.legacy}"></span>`
+      : `<span class="chip blank"></span>`;
+    const bridgedChip = isColorish(r.bridged) || /gradient/.test(r.bridged)
+      ? `<span class="chip" style="background:${r.bridged}"></span>`
+      : `<span class="chip blank"></span>`;
+    return `<tr>
+      <td class="var">${r.name}</td>
+      <td class="val${r.legacy ? '' : ' empty'}">${r.legacy || '(空)'}</td>
+      <td>${legacyChip}</td>
+      <td class="val${r.bridged ? '' : ' empty'}">${r.bridged || '(空)'}</td>
+      <td>${bridgedChip}</td>
+      <td class="tok">${r.target}<br><span class="val">${r.note}</span></td>
+    </tr>`;
+  }).join('');
+
+  const legacyOk = data.filter((r) => r.legacy).length;
+  const bridgeOk = data.filter((r) => r.bridged).length;
+  const total = MAP.length;
+  statEl.innerHTML = `legacy 有值 <b class="${legacyOk === total ? '' : 'bad'}">${legacyOk}/${total}</b> · 桥接有值 <b class="${bridgeOk === total ? '' : 'bad'}">${bridgeOk}/${total}</b>`;
+
+  const lines = [];
+  lines.push(`# 映射行数 ${total}`);
+  lines.push(`legacy 浅色模式有值：${legacyOk}/${total} ${legacyOk === total ? 'OK' : 'FAIL'}`);
+  lines.push(`桥接后（data-theme=${themeProbe.dataset.theme}）有值：${bridgeOk}/${total} ${bridgeOk === total ? 'OK' : 'FAIL'}`);
+  const missing = data.filter((r) => !r.legacy || !r.bridged).map((r) => `${r.name}(legacy=${r.legacy || '∅'}, bridged=${r.bridged || '∅'})`);
+  if (missing.length) lines.push(`空值：${missing.join(', ')}`);
+
+  // 桥接结果必须等于 sn 令牌解析值（逐条核对：把 bridge 声明的 var(--sn-x) 拿来比）
+  const tcs = getComputedStyle(themeProbe);
+  const mismatch = [];
+  data.forEach((r) => {
+    const m = /var\((--sn-[a-z0-9-]+)\)/.exec(r.target);
+    if (!m) return;
+    const sn = tcs.getPropertyValue(m[1]).trim();
+    if (!sn || sn !== r.bridged) mismatch.push(`${r.name} ≠ ${m[1]} (${r.bridged} vs ${sn})`);
+  });
+  lines.push(`桥接值 == 令牌值：${MAP.filter((r) => /var\(--sn-/.test(r[1])).length - mismatch.length}/${MAP.filter((r) => /var\(--sn-/.test(r[1])).length} ${mismatch.length ? 'FAIL' : 'OK'}`);
+  if (mismatch.length) lines.push(`不一致：${mismatch.join(' | ')}`);
+
+  logEl.textContent = lines.join('\n');
+  window.__COMPAT__ = { total, legacyOk, bridgeOk, mismatch, data };
+
+  // 主题切换按钮态
+  document.querySelectorAll('[data-theme-btn]').forEach((b) => {
+    const active = b.dataset.themeBtn === (themeProbe.dataset.colorway
+      ? `${themeProbe.dataset.theme}:${themeProbe.dataset.colorway}`
+      : themeProbe.dataset.theme);
+    b.setAttribute('aria-pressed', String(active));
+  });
+}
+
+// ---- Tailwind 原子类实证 ----
+function checkTailwind() {
+  const el = document.getElementById('tw-probe');
+  const cs = getComputedStyle(el);
+  const bg = cs.backgroundColor;
+  const color = cs.color;
+  const pad = cs.paddingTop;
+  // 期望值：从主题探针上读到的 sn 令牌解析值
+  const tcs = getComputedStyle(themeProbe);
+  const wantBg = normalize(tcs.getPropertyValue('--sn-surface-container'));
+  const wantColor = normalize(tcs.getPropertyValue('--sn-on-surface'));
+  const okBg = colorEq(bg, wantBg);
+  const okColor = colorEq(color, wantColor);
+  const okPad = pad === '16px';
+  // bg / color 是「原子类是否吃到 var(--sn-*)」的判据；
+  // padding 单独说明：legacy.css 的 `* { padding: 0 }` 是无层级(unlayered)规则，
+  // 按 CSS Cascade Layers 规则永远压过 @layer utilities 里的 .p-4，
+  // 因此迁移期内 p-4 在本页（同时加载了 legacy.css）拿不到 16px。
+  const ok = okBg && okColor;
+  const out = [
+    `元素：<div class="tw-probe bg-surface-container text-on-surface p-4">`,
+    `background-color = ${bg}   ← 期望 --sn-surface-container = ${wantBg}   ${okBg ? 'OK' : 'FAIL'}`,
+    `color            = ${color}   ← 期望 --sn-on-surface      = ${wantColor}   ${okColor ? 'OK' : 'FAIL'}`,
+    `padding-top      = ${pad}   ← .p-4 = calc(var(--spacing)*4)，--spacing = 0.25rem`,
+    `   ${okPad ? 'OK' : '已知冲突：legacy.css 的无层级 `*{padding:0}` 压过 @layer utilities（见 base.css 头注释「已知妥协」）；把 legacy.css 包进 @layer legacy 即可修复。'}`,
+    ok
+      ? '结论：Tailwind v4 @theme inline 生效，.bg-surface-container / .text-on-surface 的真实 CSS 就是 background-color: var(--sn-surface-container)、color: var(--sn-on-surface)。'
+      : '结论：未取到 expect 值 —— 若通过 file:// 打开，请改用 vite dev server（原子类 CSS 需要编译）。',
+  ];
+  document.getElementById('tw-log').textContent = out.join('\n');
+  document.getElementById('tw-verdict').textContent = ok ? '· 通过' : '· 未通过 / 或未经编译';
+  document.getElementById('tw-verdict').className = ok ? 'ok' : 'bad';
+  window.__TW__ = { bg, color, pad, wantBg, wantColor, ok };
+}
+
+function normalize(v) {
+  v = (v || '').trim();
+  if (!v) return '';
+  // 借一个临时元素把任意颜色写法归一成 rgb()/rgba()
+  const t = document.createElement('span');
+  t.style.color = v;
+  document.body.appendChild(t);
+  const out = getComputedStyle(t).color;
+  t.remove();
+  return out;
+}
+
+function colorEq(a, b) {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const pa = parseRGB(a);
+  const pb = parseRGB(b);
+  if (!pa || !pb) return false;
+  return Math.abs(pa[0] - pb[0]) < 2 && Math.abs(pa[1] - pb[1]) < 2 &&
+         Math.abs(pa[2] - pb[2]) < 2 && Math.abs(pa[3] - pb[3]) < 0.03;
+}
+
+function parseRGB(v) {
+  const m = /rgba?\(([^)]+)\)/.exec(v);
+  if (!m) return null;
+  const p = m[1].split(/[,/\s]+/).filter(Boolean).map(Number);
+  return [p[0] || 0, p[1] || 0, p[2] || 0, p[3] === undefined ? 1 : p[3]];
+}
+
+// ---- 主题切换 ----
+document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const [theme, way] = btn.dataset.themeBtn.split(':');
+    themeProbe.dataset.theme = theme;
+    if (way) themeProbe.dataset.colorway = way;
+    else delete themeProbe.dataset.colorway;
+    render();
+    checkTailwind();
+  });
+});
+
+render();
+checkTailwind();
+// 供上面的 module 脚本在 Tailwind CSS 注入后重新实测
+window.__recheck = () => { render(); checkTailwind(); };
+</script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+/* =====================================================================
+ * 蒜鸟自媒体平台 · 基础层（M2-2）
+ *
+ * 职责三件事：
+ *   1. reset + 基础排版（body 用 sn 令牌，带旧变量兜底）
+ *   2. Tailwind v4 @theme：把 sn 令牌注册成 --color-* 原子类
+ *   3. legacy → sn 兼容桥：旧样式里 45 个不带 sn- 前缀的变量全部有值
+ *
+ * ---------------------------------------------------------------------
+ * 层序（在 src/index.css 顶部用 @layer 语句声明，必须先于 tailwindcss 的 import）
+ *
+ *   theme < base < legacy < compat < components < utilities
+ *
+ *   base     ← 本文件 reset/排版。刻意排在 legacy 之前：legacy 的
+ *              `*{margin:0;padding:0}`、`body{}` 继续赢，旧页面零位移。
+ *   legacy   ← legacy.css + theme.css，用 @import … layer(legacy) 装进去。
+ *              内容逐字未改，只是从「无层级」变成「有层级」。
+ *   compat   ← 本文件兼容桥。排在 legacy 之后，才能压过 legacy 自带的 :root；
+ *              又排在 utilities 之前，原子类依然最高优先级。
+ *   utilities← Tailwind 原子类。因此 .p-4 现在能压过 legacy 的 *{padding:0}。
+ *
+ * 一句话：分层不是为了改观感，是为了让「谁赢」可声明、可预期。
+ *
+ * ---------------------------------------------------------------------
+ * 为什么兼容桥挂在 [data-theme="01"|"02"|"03"] 上，而不是无条件 :root？
+ *
+ * 若桥无条件接管，今天 index.html 默认的 data-theme="light" 和 theme.css 的
+ * [data-theme="dark"] 都会被同时打穿，旧页面立刻整体变色，违反「观感不回归」。
+ * 所以桥只在「新主题体系真的启用」时接管：
+ *   - <html data-theme="02">            → 全站接管（后续功能点会切过来）
+ *   - <div data-theme="02"> … </div>    → 该子树接管（自检页用这个做对照）
+ *   - data-theme="light" / "dark" 或未设置 → 桥不参与，旧样式逐字生效，零变化
+ * 选择器用 :is(:root, [data-theme]) 把特异性提到 (0,2,0) 只是双保险，真正
+ * 决定胜负的是上面的层序（compat 在 legacy 之后）。
+ *
+ * ---------------------------------------------------------------------
+ * 已知妥协（编译期无解，写在这里备案）：
+ *   - sn 令牌体系（Material 3）里只有 error 一个状态色，没有 success/warning，
+ *     也没有阴影令牌。--green / --amber / --shadow-* 只能选「语义最接近」的
+ *     令牌派生，理由逐条写在桥里。
+ * ===================================================================== */
+
+/* ---------------------------------------------------------------------
+ * Tailwind v4 · CSS-first 主题
+ *
+ * 只注册颜色与字体两族，值一律是 var(--sn-*)，不写任何十六进制。
+ * 刻意不注册 --radius-* / --spacing-*：legacy.css 已经占用了 --radius、
+ * --radius-lg 这些名字，@theme 会往 :root 写同名变量，容易打架。
+ *
+ * 用 `@theme inline` 而不是普通 `@theme`：--sn-* 只在 [data-theme] 元素上定义，
+ * 普通 @theme 会把 `--color-x: var(--sn-x)` 落到 :root，在 :root 上解析不出来
+ * 就变成「保证无效值」（guaranteed-invalid），整条链条连带原子类一起失效。
+ * inline 让工具类直接输出 `background-color: var(--sn-surface-container)`，
+ * 在哪个元素上用就在哪个元素上解析，子树换主题也能正确跟随。
+ * ------------------------------------------------------------------- */
+@theme inline {
+  --color-background: var(--sn-background);
+  --color-surface: var(--sn-surface);
+  --color-surface-dim: var(--sn-surface-dim);
+  --color-surface-bright: var(--sn-surface-bright);
+  --color-surface-variant: var(--sn-surface-variant);
+  --color-surface-container: var(--sn-surface-container);
+  --color-surface-container-low: var(--sn-surface-container-low);
+  --color-surface-container-lowest: var(--sn-surface-container-lowest);
+  --color-surface-container-high: var(--sn-surface-container-high);
+  --color-surface-container-highest: var(--sn-surface-container-highest);
+  --color-surface-tint: var(--sn-surface-tint);
+  --color-on-surface: var(--sn-on-surface);
+  --color-on-surface-variant: var(--sn-on-surface-variant);
+  --color-on-background: var(--sn-on-background);
+  --color-outline: var(--sn-outline);
+  --color-outline-variant: var(--sn-outline-variant);
+  --color-primary: var(--sn-primary);
+  --color-primary-container: var(--sn-primary-container);
+  --color-primary-fixed: var(--sn-primary-fixed);
+  --color-primary-fixed-dim: var(--sn-primary-fixed-dim);
+  --color-on-primary: var(--sn-on-primary);
+  --color-on-primary-container: var(--sn-on-primary-container);
+  --color-secondary: var(--sn-secondary);
+  --color-secondary-container: var(--sn-secondary-container);
+  --color-on-secondary: var(--sn-on-secondary);
+  --color-on-secondary-container: var(--sn-on-secondary-container);
+  --color-tertiary: var(--sn-tertiary);
+  --color-tertiary-container: var(--sn-tertiary-container);
+  --color-on-tertiary: var(--sn-on-tertiary);
+  --color-on-tertiary-container: var(--sn-on-tertiary-container);
+  --color-error: var(--sn-error);
+  --color-error-container: var(--sn-error-container);
+  --color-on-error: var(--sn-on-error);
+  --color-on-error-container: var(--sn-on-error-container);
+  --color-inverse-surface: var(--sn-inverse-surface);
+  --color-inverse-on-surface: var(--sn-inverse-on-surface);
+  --color-inverse-primary: var(--sn-inverse-primary);
+
+  --font-display: var(--sn-font-display), 'Noto Serif SC', serif;
+  --font-body: var(--sn-font-body), 'Manrope', system-ui, sans-serif;
+  --font-mono: var(--sn-font-mono), ui-monospace, monospace;
+}
+
+/* ---------------------------------------------------------------------
+ * 扫描范围
+ * 自检页 _preview/ 不该贡献生产 CSS（它的类只为自己演示用），整体排除；
+ * 但自检页要证明「Tailwind 原子类真的取到 var(--sn-*)」，所以把演示用的
+ * 三个类用 @source inline 显式钉住，生产 CSS 里只会多这 3 条声明。
+ * ------------------------------------------------------------------- */
+@source not "../styles/_preview/**";
+@source inline("bg-surface-container text-on-surface p-4");
+
+/* ---------------------------------------------------------------------
+ * 分层说明
+ * 本文件的正文全部进了 @layer base / @layer compat（不含 @theme、@source，
+ * 这两个指令按 Tailwind 要求必须在顶层）。层序在 src/index.css 顶部声明：
+ *   theme < base < legacy < compat < components < utilities
+ * @layer base   —— reset / 排版。排在 legacy 之前，所以 legacy 的
+ *                  `*{margin:0;padding:0}`、`body{}` 依然赢，旧页面不变形。
+ * @layer compat —— legacy→sn 兼容桥。排在 legacy 之后，所以能压过 legacy
+ *                  自带的 :root 取值；utilities 又排在它之后，原子类始终最高。
+ * ------------------------------------------------------------------- */
+
+/* =====================================================================
+ * @layer base · reset + 基础排版
+ * ===================================================================== */
+@layer base {
+
+/* ---------------------------------------------------------------------
+ * Reset
+ * legacy.css 里已有等价的 *{box-sizing;margin;padding} 与 html/body/#root
+ * 高度，这里写一份是为了让 base.css 自身独立可用（legacy 被删后不塌）；
+ * 顺序上 legacy 在后，旧页面最终命中的仍是 legacy 的那份，观感不变。
+ * ------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  /* --sn-* 只在 data-theme="01|02|03" 下定义；其余情况回退到旧变量，
+     保证浅色/暗色旧主题下 body 取值与 index.css 原文完全一致。 */
+  background: var(--sn-background, var(--bg));
+  color: var(--sn-on-surface, var(--text));
+  font-family: var(--sn-font-body, 'Manrope'), 'Avenir Next', 'Noto Sans SC',
+    'Microsoft YaHei', sans-serif;
+  font-size: var(--sn-type-body-md-size, 14px);
+  line-height: var(--sn-type-body-md-lh, 1.6);
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sn-primary, var(--accent-start));
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--sn-primary, var(--accent-start)) 34%, transparent);
+  color: var(--sn-on-surface, inherit);
+}
+
+/* 滚动条：与 legacy 同款式，颜色改走令牌（无令牌时回退旧变量） */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--sn-outline-variant, var(--border));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sn-outline, var(--border-strong));
+}
+
+} /* ===== end @layer base ===== */
+
+/* =====================================================================
+ * @layer compat · 兼容桥
+ * ===================================================================== */
+@layer compat {
+
+/* =====================================================================
+ * 兼容桥 A：旧样式里「被引用但从未定义」的 7 个变量
+ *
+ * 这 7 个在 legacy.css 的 :root 里没有，只在 theme.css 的
+ * [data-theme='dark'] 里出现（--ev/--sw/--layer-color 更是全部由 TSX 内联
+ * 注入，根上没有兜底）。浅色模式下它们取值为空 → 引用它们的声明被丢弃。
+ * 这里给出「sn 令牌 + 旧值兜底」的默认值：既让 45/45 有值，也让新主题下
+ * 这些位置直接吃到 sn 色卡。
+ * 顺带的观感影响只在「原值为空 = 声明失效」的地方（日历圆点、layer 底色），
+ * 属于修掉空值，不是改颜色。
+ * ===================================================================== */
+:root {
+  /* 幽灵变量：挡位更高一层（旧 --bg-elevated 在 theme.css 里就等价 --bg-elev） */
+  --bg-elevated: var(--sn-surface-container, var(--bg-elev));
+  /* 次级底：等价于旧 --surface-2 */
+  --bg-subtle: var(--sn-surface-container, var(--surface-2));
+  /* 强调文字：旧定义本来 = --text */
+  --text-strong: var(--sn-on-surface, var(--text));
+  /* 日历事件色：由 CalendarPage.tsx 逐元素内联覆盖，根上给个起手色 */
+  --ev: var(--sn-primary, var(--accent-start));
+  /* 日历图例色块：同上 */
+  --sw: var(--sn-primary, var(--accent-start));
+  /* SKILL 分区色：由 SkillPage.tsx 内联覆盖，根上给个起手色 */
+  --layer-color: var(--sn-primary, var(--accent-start));
+  /* 胶囊半径：legacy 只写了 var(--radius-full, 999px) 的兜底形式 */
+  --radius-full: var(--sn-radius-full, 999px);
+}
+
+/* =====================================================================
+ * 兼容桥 B：38 个旧变量 → sn 令牌（主题生效时接管）
+ *
+ * 选色原则（逐条理由见每行注释）：
+ *   1. Material 3 的 surface-container-* 是一条「离底面的层级」阶梯，
+ *      旧样式里 --bg / --surface / --surface-2 / --surface-hover / --bg-elev
+ *      正好也是这么个阶梯，按层级 1:1 对位，不按色值对位。
+ *   2. 文字三档 --text / --text-secondary / --text-tertiary 对位
+ *      on-surface / on-surface-variant / outline（对比度逐档递减）。
+ *   3. 涨跌、告警这类「旧样式自己造的状态语义」，sn 里只有 error，
+ *      因此 red→error 是等价映射，green/amber 只能取最接近的强调色，
+ *      绝不做红绿对调（否则「在线绿点」会变成「错误红」）。
+ *   4. 需要半透明底的地方用 color-mix 从令牌派生，不引入新色值。
+ * ===================================================================== */
+:is(:root, [data-theme])[data-theme='01'],
+:is(:root, [data-theme])[data-theme='02'],
+:is(:root, [data-theme])[data-theme='03'] {
+  /* ---- 面 / 底：按「离画布的层级」对位 ---- */
+  /* 页面画布 */
+  --bg: var(--sn-background);
+  /* 卡片主面：旧 --surface 就是白卡片，对应低层容器 */
+  --surface: var(--sn-surface-container-low);
+  /* 次级面：旧 --surface-2 用于按钮/输入底，比卡片再抬一档 */
+  --surface-2: var(--sn-surface-container);
+  /* 抬起层：旧 --bg-elev 是下拉框/composer 的浮起底 */
+  --bg-elev: var(--sn-surface-container);
+  /* 悬停态：旧 --surface-hover 比常态深一档 → 再高一档容器 */
+  --surface-hover: var(--sn-surface-container-high);
+  /* 代码块：旧 --code-bg 是「陷进面里」的底，取最低层容器 */
+  --code-bg: var(--sn-surface-container-lowest);
+
+  /* ---- 线 ---- */
+  /* 常规分隔线/输入框边框：低对比，对应 outline-variant */
+  --border: var(--sn-outline-variant);
+  /* 强调描边（hover/focus 边框）：提到 outline */
+  --border-strong: var(--sn-outline);
+
+  /* ---- 文字三档 ---- */
+  /* 主文字 */
+  --text: var(--sn-on-surface);
+  /* 次级文字：说明文字、导航常态 */
+  --text-secondary: var(--sn-on-surface-variant);
+  /* 三级文字：最小的标签/占位，sn 里再弱一档落在 outline（与旧 #979799 的灰度位置一致） */
+  --text-tertiary: var(--sn-outline);
+
+  /* ---- 强调色 ---- */
+  /* 强调亮端：旧 #158f9a 用于 focus 边框、链接、进度条 → 主色 */
+  --accent-start: var(--sn-primary);
+  /* 强调暗端：旧 #3f56a8 是渐变另一端 → 第二强调色 tertiary（02 下为紫） */
+  --accent-end: var(--sn-tertiary);
+  /* 强调淡底：旧 rgba(220,234,251,.72) 是主色的低透明度 → 令牌派生 */
+  --accent-soft: color-mix(in srgb, var(--sn-primary) 18%, transparent);
+  /* 主渐变：两端的令牌版，角度沿用旧值 135deg */
+  --accent-gradient: linear-gradient(135deg, var(--sn-primary), var(--sn-tertiary));
+  /* 弱渐变：旧值是两色极淡底，同样用令牌淡化派生 */
+  --accent-gradient-soft: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--sn-primary) 14%, transparent),
+    color-mix(in srgb, var(--sn-tertiary) 12%, transparent)
+  );
+
+  /* ---- 主按钮三件套 ---- */
+  /* 主按钮底：旧 #17191c 是「最深的那块」→ sn 主色（按钮用主色打底是 M3 的常规做法） */
+  --primary-bg: var(--sn-primary);
+  /* 主按钮悬停：同一色系压暗一档，用 primary-fixed-dim 而不是自造灰 */
+  --primary-hover-bg: var(--sn-primary-fixed-dim);
+  /* 主按钮文字：主色之上的 on-* 对位色 */
+  --primary-text: var(--sn-on-primary);
+
+  /* ---- 状态色（sn 只有 error，其余取最接近的强调色） ---- */
+  /* 成功/在线：sn 无 success 令牌；旧 --green 是冷色正向暗示 → 取冷色 primary，
+     不做红绿对调，也不留十六进制 */
+  --green: var(--sn-primary);
+  /* 成功淡底 */
+  --green-soft: color-mix(in srgb, var(--sn-primary) 14%, transparent);
+  /* 告警：sn 无 warning；旧 --amber 是暖色 → secondary 是唯一暖色强调 */
+  --amber: var(--sn-secondary);
+  /* 告警淡底 */
+  --amber-soft: color-mix(in srgb, var(--sn-secondary) 14%, transparent);
+  /* 危险/失败：语义 1:1 等价 */
+  --red: var(--sn-error);
+  /* 危险淡底 */
+  --red-soft: color-mix(in srgb, var(--sn-error) 14%, transparent);
+
+  /* ---- SKILL 六层分区色：旧值是 6 个色相，sn 只有 3 个强调色相 + 中性 ---- */
+  /* 发现层：主色 */
+  --layer-discover: var(--sn-primary);
+  /* 策划层：第二强调色（旧值是紫） */
+  --layer-plan: var(--sn-tertiary);
+  /* 生产层：旧值品红 → 唯一偏暖的强调色 secondary */
+  --layer-produce: var(--sn-secondary);
+  /* 发布层：主色容器（浅一档，和发现层区分开） */
+  --layer-publish: var(--sn-primary-container);
+  /* 归因层：旧值琥珀 → tertiary-container（暖紫浅档） */
+  --layer-attribute: var(--sn-tertiary-container);
+  /* 通用层：中性 outline，和旧值 #64748b 的灰度位置一致 */
+  --layer-general: var(--sn-outline);
+
+  /* ---- 圆角：sn 的半径档位比旧值小，按最接近的一档对位 ---- */
+  /* 旧 6px → sn 基准 4px */
+  --radius-sm: var(--sn-radius);
+  /* 旧 9px → sn radius-lg 8px（最接近） */
+  --radius: var(--sn-radius-lg);
+  /* 旧 14px → sn radius-xl 12px（最接近） */
+  --radius-lg: var(--sn-radius-xl);
+  /* 旧 20px：sn 最大只有 12px，用令牌算式补出 16px，不引入新魔法数 */
+  --radius-xl: calc(var(--sn-radius-xl) + 0.25rem);
+
+  /* ---- 阴影：sn 无阴影令牌，阴影色从「最深层容器」派生，保证随主题走 ---- */
+  /* 旧 0 1px 3px / 5% 黑 → 同结构，色取 surface-container-lowest 的 45% */
+  --shadow-sm: 0 1px 3px 0 color-mix(in srgb, var(--sn-surface-container-lowest) 45%, transparent);
+  /* 旧 0 10px 30px / 8% 黑 */
+  --shadow-md: 0 10px 30px -6px color-mix(in srgb, var(--sn-surface-container-lowest) 62%, transparent);
+  /* 旧 0 20px 50px / 14% 黑 */
+  --shadow-lg: 0 20px 50px -10px color-mix(in srgb, var(--sn-surface-container-lowest) 74%, transparent);
+  /* 旧 glow = 1px 主色环 + 大范围阴影 → 主色环 + 令牌阴影 */
+  --glow: 0 0 0 1px color-mix(in srgb, var(--sn-primary) 26%, transparent),
+    0 10px 30px color-mix(in srgb, var(--sn-surface-container-lowest) 40%, transparent);
+
+  /* ---- 动效 ---- */
+  /* 旧 cubic-bezier(.4,0,.2,1) → sn 的 ease-out 曲线（同为缓出） */
+  --ease: var(--sn-ease);
+  /* 旧 0.14s → sn 快速档 140ms，数值等价 */
+  --t-fast: var(--sn-t-fast);
+  /* 旧 0.22s → sn 基准档 240ms，最接近 */
+  --t: var(--sn-t-base);
+
+  /* ---- 桥 A 的 7 个变量在主题下重述一遍 ----
+   * 桥 A 写在 html 的 :root 上，那里取不到 --sn-*（主题变量挂在
+   * [data-theme] 元素上），只能走旧值兜底；所以主题生效时在这里用
+   * 纯令牌值重新声明，让它们也随主题走。浅色模式仍由桥 A 兜底。 */
+  --bg-elevated: var(--sn-surface-container);
+  --bg-subtle: var(--sn-surface-container);
+  --text-strong: var(--sn-on-surface);
+  --ev: var(--sn-primary);
+  --sw: var(--sn-primary);
+  --layer-color: var(--sn-primary);
+  --radius-full: var(--sn-radius-full);
+}
+
+} /* ===== end @layer compat ===== */
+
+/* ---------------------------------------------------------------------
+ * 无法映射的 1 个：--sidebar-width（264px）
+ * sn 令牌体系没有侧栏宽度这一维度（只有 gutter/margin 间距），保留原值。
+ * 它是 45 个里的最后一个，legacy :root 已给值，桥里不重复声明。
+ * ------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+

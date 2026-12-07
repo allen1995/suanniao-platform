@@ -1,4 +1,31 @@
-@import '../../static/dropdown.css';
+/* 样式入口（M2-2 起的顺序，改动请同步更新 styles/base.css 头注释）
+ *
+ * 1. @layer 语句   显式声明层序，必须在 tailwindcss 的 import 之前。
+ *                   Tailwind 内部会再声明 theme/base/components/utilities，
+ *                   先声明才能把 legacy 插到 base 与 components 之间；
+ *                   否则 legacy 会被排到 utilities 之后，仍然压制原子类。
+ * 2. tailwindcss   Tailwind v4 CSS-first 运行时（本项目的 @theme 在 base.css）
+ * 3. dropdown.css  web/static 下维护的独立组件样式（.model-dd 系列，20 行）
+ * 4. tokens.css    M2-1 生成的 sn 设计令牌（自动生成，勿手改）
+ * 5. base.css      reset + 排版（layer base）+ Tailwind @theme + 兼容桥（layer compat）
+ * 6. legacy.css    旧全局样式（1525 行，逐字未改，仅从 index.css 改名）→ layer legacy
+ * 7. theme.css     旧 light/dark 主题覆盖层，随 legacy 一起待废 → layer legacy
+ *
+ * 层序：theme < base < legacy < compat < components < utilities
+ *       base 在 legacy 之前 → 旧 reset 继续赢，旧页面零位移；
+ *       compat 在 legacy 之后 → 兼容桥压得过 legacy 自带的 :root；
+ *       utilities 最后 → 原子类压得过 legacy。
+ * dropdown.css 也一起装进 layer(legacy)：它原本与 legacy.css 同为无层级、且
+ * 在 legacy.css 之前导入，装进同一层后相对顺序不变（零观感变化），但不再
+ * 免疫于原子类。
+ * 说明：tokens.css 仍保持无层级——它只定义 --sn-* 与半径/动效/层级令牌，
+ * 不与任何旧样式抢同一个属性，且作为生成物不该被我们的层序影响。
+ */
+@layer theme, base, legacy, compat, components, utilities;
+
+@import 'tailwindcss';
+@import '../../static/dropdown.css' layer(legacy);
 @import './styles/tokens.css';
-@import './styles/index.css';
-@import './styles/theme.css';
+@import './styles/base.css';
+@import './styles/legacy.css' layer(legacy);
+@import './styles/theme.css' layer(legacy);
