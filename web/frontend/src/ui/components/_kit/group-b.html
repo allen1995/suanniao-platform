@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="02">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>蒜鸟 · 组 B 试色页（Card / TableRow / Progress / Badge）</title>
+
+    <!-- 主题必须在样式前定，避免闪一下 -->
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search);
+          var t = q.get('theme');
+          document.documentElement.dataset.theme = t === '01' || t === '02' || t === '03' ? t : '02';
+        } catch (_) {}
+      })();
+    </script>
+
+    <!-- 试色页专用：legacy 把 html/body/#root 钉成 100% 高，整页截图会被裁掉。
+         这里用无层声明覆盖掉（unlayered > @layer legacy）。
+         底色也必须在这里给：body 不给就是浏览器默认浅灰，
+         三套主题截出来会是同一个灰壳，等于没证明「深底浅底都可读」。 -->
+    <style>
+      html,
+      body,
+      #root {
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+      }
+
+      body {
+        background-color: var(--sn-background);
+        color: var(--sn-on-background);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- 内联 module：只为试色，不落任何 .tsx 文件（白名单只允许这一个 html） -->
+    <script type="module">
+      import React, { useState } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import '../../../index.css';
+      import { Card } from '../Card.tsx';
+      import { TableRow } from '../TableRow.tsx';
+      import { Progress } from '../Progress.tsx';
+      import { Badge } from '../Badge.tsx';
+
+      const h = React.createElement;
+
+      /** 页面内部给读数接口用的挂点（不污染 window） */
+      const hooks = {};
+
+      const THEMES = ['01', '02', '03'];
+
+      function ThemeBar() {
+        const [theme, setTheme] = useState(document.documentElement.dataset.theme || '02');
+        function pick(t) {
+          setTheme(t);
+          document.documentElement.dataset.theme = t;
+        }
+        return h(
+          'div',
+          { className: 'flex flex-wrap items-center gap-2' },
+          h(
+            'span',
+            { className: 'text-xs text-on-surface-variant' },
+            '主题',
+          ),
+          ...THEMES.map((t) =>
+            h(
+              'button',
+              {
+                key: t,
+                type: 'button',
+                'data-theme-btn': t,
+                'aria-pressed': theme === t,
+                onClick: () => pick(t),
+                className:
+                  'rounded-lg border px-3 py-1.5 text-sm transition-colors ' +
+                  (theme === t
+                    ? 'border-primary bg-primary text-on-primary'
+                    : 'border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-high'),
+              },
+              t === '02' ? '02 弥散光影（默认）' : t === '01' ? '01 酸性金属' : '03 东方侘寂',
+            ),
+          ),
+        );
+      }
+
+      /** 5 条不同数值：宽度必须肉眼可见地不同 */
+      const PROGRESS = [
+        { label: '选题完成度', value: 8 },
+        { label: '脚本撰写', value: 27 },
+        { label: '剪辑进度', value: 46 },
+        { label: '审核通过率', value: 73 },
+        { label: '本周发布', value: 100 },
+      ];
+
+      const ROWS = [
+        { name: '三条视频挤在周日发', views: '12.4 万', ctr: '6.8%', state: '已发布' },
+        { name: '标题里不要再写「干货」', views: '4,120', ctr: '2.1%', state: '待审核' },
+        { name: '封面留白实验 B 组', views: '88,903', ctr: '9.4%', state: '已发布' },
+        { name: '口播前 3 秒的定式', views: '1,204', ctr: '0.9%', state: '失败' },
+      ];
+
+      function TableBlock() {
+        const [expanded, setExpanded] = useState(1);
+        return h(
+          Card,
+          { title: '内容表现', subtitle: '点行首箭头展开详情（不做 modal）', padding: 'none' },
+          h(
+            'div',
+            { role: 'table', 'aria-label': '内容表现', className: 'mt-3' },
+            h(
+              'div',
+              {
+                role: 'row',
+                className:
+                  'flex items-stretch gap-1 border-b border-outline-variant text-xs text-on-surface-variant',
+              },
+              h('div', { className: 'w-9 shrink-0' }),
+              h(
+                'div',
+                {
+                  className:
+                    'grid flex-1 grid-cols-4 items-center gap-3 py-2 pr-3',
+                },
+                h('div', { role: 'columnheader', className: 'text-left' }, '选题'),
+                h('div', { role: 'columnheader', className: 'text-right' }, '播放'),
+                h('div', { role: 'columnheader', className: 'text-right' }, '点击率'),
+                h('div', { role: 'columnheader', className: 'text-left' }, '状态'),
+              ),
+            ),
+            ...ROWS.map((row, i) =>
+              h(
+                TableRow,
+                {
+                  key: row.name,
+                  columns: [
+                    row.name,
+                    row.views,
+                    row.ctr,
+                    h(
+                      Badge,
+                      {
+                        key: 'b',
+                        tone: row.state === '失败' ? 'danger' : row.state === '待审核' ? 'neutral' : 'accent',
+                        size: 'sm',
+                      },
+                      row.state,
+                    ),
+                  ],
+                  expandable: true,
+                  expanded: expanded === i,
+                  selected: i === 2,
+                  onToggle: () => setExpanded(expanded === i ? -1 : i),
+                  'data-row': i,
+                },
+                h(
+                  'div',
+                  { className: 'grid gap-2 text-sm text-on-surface-variant' },
+                  h('div', null, '详情：这条内容在 24 小时内跑完了 3 轮流量池，第 2 轮出现留存拐点。'),
+                  h(
+                    'div',
+                    { className: 'flex flex-wrap items-center gap-2 pt-1' },
+                    h(Badge, { tone: 'accent', size: 'sm' }, '留存 41.2%'),
+                    h(Badge, { tone: 'muted', size: 'sm' }, '完播 38.7%'),
+                    h(Badge, { tone: 'danger', size: 'sm' }, '跌幅 12.4%'),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+
+      /** 6 张：低于阈值，tilt 应全部为 on */
+      function TiltBelowBlock() {
+        return h(
+          Card,
+          { title: '6 张 tilt 卡（阈值内）', subtitle: '单独挂载时 data-tilt=on；与下方 25 张同时挂载则全关（阈值是全局的）' },
+          h(
+            'div',
+            { className: 'mt-3 grid grid-cols-3 gap-3' },
+            ...Array.from({ length: 6 }, (_, i) =>
+              h(
+                Card,
+                { key: i, tilt: true, depth: 'raised', padding: 'sm', 'data-tilt-card': 'below' },
+                h('div', { className: 'text-xs text-on-surface-variant' }, '主题 ' + (i + 1)),
+                h('div', { className: 'mt-1 font-mono text-sm tabular-nums text-on-surface' }, (i + 1) * 137),
+              ),
+            ),
+          ),
+        );
+      }
+
+      /** 25 张：超过 24 张阈值，全部自动关（不是第 25 张单独关） */
+      function TiltOverBlock() {
+        return h(
+          Card,
+          { title: '25 张 tilt 卡（超阈值）', subtitle: '全部 data-tilt="off"，性能保护生效' },
+          h(
+            'div',
+            { className: 'mt-3 grid grid-cols-5 gap-2' },
+            ...Array.from({ length: 25 }, (_, i) =>
+              h(
+                Card,
+                {
+                  key: i,
+                  tilt: true,
+                  interactive: true,
+                  depth: 'flat',
+                  padding: 'sm',
+                  'data-tilt-card': 'over',
+                },
+                h('div', { className: 'font-mono text-sm tabular-nums text-on-surface' }, i + 1),
+                h('div', { className: 'mt-1 text-[11px] text-on-surface-variant' }, 'tilt'),
+              ),
+            ),
+          ),
+        );
+      }
+
+      function App() {
+        // 25 张区块默认挂载（页面上要有它）；卸载它就能看到 6 张回到 tilt=on，
+        // 证明「阈值判定是全局的」而不是某一张单独失效。
+        const [over, setOver] = useState(true);
+        hooks.mountOver = setOver;
+
+        return h(
+          'div',
+          { className: 'min-h-screen bg-surface p-8 text-on-surface' },
+          h(
+            'div',
+            { className: 'mx-auto flex max-w-5xl flex-col gap-6' },
+            h('h1', { className: 'text-xl font-semibold text-on-surface' }, '组 B · 容器与数据组件'),
+            h(ThemeBar, null),
+            h(
+              'button',
+              {
+                type: 'button',
+                'data-over-toggle': '',
+                onClick: () => setOver(!over),
+                className:
+                  'self-start rounded-lg border border-outline-variant bg-surface-container px-3 py-1.5 text-xs text-on-surface-variant hover:bg-surface-container-high',
+              },
+              over ? '卸载 25 张超阈值区块（看 tilt 回暖）' : '挂载 25 张超阈值区块（看 tilt 全关）',
+            ),
+
+            h(
+              'div',
+              { className: 'grid grid-cols-2 gap-4' },
+              h(
+                Card,
+                { title: 'Progress · 五条不同数值', subtitle: '宽度按 value 变化，role=progressbar', 'data-block': 'progress' },
+                h(
+                  'div',
+                  { className: 'mt-4 flex flex-col gap-3' },
+                  ...PROGRESS.map((p) =>
+                    h(Progress, { key: p.label, label: p.label, value: p.value, 'data-progress': p.value }),
+                  ),
+                  h(Progress, { key: 'danger', label: '违规率', value: 64, tone: 'danger', size: 'sm' }),
+                  h(Progress, { key: 'muted', label: '待完成', value: 35, tone: 'muted', size: 'sm' }),
+                ),
+              ),
+              h(
+                Card,
+                { title: 'Badge · 文字 + 色点', subtitle: '没有纯色块徽章', tilt: true, interactive: true },
+                h(
+                  'div',
+                  { className: 'mt-4 flex flex-wrap items-center gap-2' },
+                  h(Badge, { tone: 'accent' }, '正向'),
+                  h(Badge, { tone: 'neutral' }, '中性'),
+                  h(Badge, { tone: 'muted' }, '次要'),
+                  h(Badge, { tone: 'danger' }, '危险'),
+                  h(Badge, { tone: 'accent', size: 'sm' }, '小号'),
+                  h(Badge, { tone: 'neutral', dot: false, size: 'sm' }, '无点'),
+                ),
+                h(
+                  'div',
+                  { className: 'mt-4 flex flex-col gap-2 text-xs text-on-surface-variant' },
+                  h('div', null, '涨跌不用红绿：涨 text-primary、跌 text-on-surface-variant、跌幅 >10% 才 text-error。'),
+                  h('div', { className: 'font-mono tabular-nums' }, '+12.8%  +3.1%  -12.4%'),
+                ),
+                // 空文字徽章必须被丢掉（结构上不允许「只有一个色块」）
+                h('div', { 'data-empty-slot': '', className: 'hidden' }, h(Badge, { tone: 'accent' }, '')),
+              ),
+            ),
+
+            h(
+              'div',
+              { className: 'grid grid-cols-2 gap-4' },
+              h(
+                Card,
+                { title: 'Card · depth 三档', subtitle: 'flat / raised / float' },
+                h(
+                  'div',
+                  { className: 'mt-4 grid grid-cols-3 gap-3' },
+                  h(Card, { depth: 'flat', padding: 'sm' }, h('div', { className: 'text-xs' }, 'flat')),
+                  h(Card, { depth: 'raised', padding: 'sm' }, h('div', { className: 'text-xs' }, 'raised')),
+                  h(Card, { depth: 'float', padding: 'sm' }, h('div', { className: 'text-xs' }, 'float')),
+                ),
+              ),
+              h(
+                Card,
+                { title: 'Card · padding 四档', subtitle: 'none / sm / md / lg' },
+                h(
+                  'div',
+                  { className: 'mt-4 grid grid-cols-4 gap-2' },
+                  ...[['none', 'none'], ['sm', 'sm'], ['md', 'md'], ['lg', 'lg']].map(([label, p]) =>
+                    h(Card, { key: label, padding: p, depth: 'flat' }, h('div', { className: 'text-[11px]' }, label)),
+                  ),
+                ),
+              ),
+            ),
+
+            h(TableBlock, null),
+            h(TiltBelowBlock, null),
+            over ? h(TiltOverBlock, null) : null,
+          ),
+        );
+      }
+
+      createRoot(document.getElementById('root')).render(h(App, null));
+
+      /* --------------------------------------------------------------------
+       * 自证用读数接口：截图之外必须能取到真实数值
+       * ------------------------------------------------------------------ */
+      window.__B = {
+        /** 挂载/卸载 25 张超阈值区块 */
+        mountOver(v) {
+          if (hooks.mountOver) hooks.mountOver(Boolean(v));
+        },
+        /** 5 条 Progress 的实际渲染宽度（px） */
+        progressWidths() {
+          return Array.from(document.querySelectorAll('[data-progress]')).map((el) => {
+            const bar = el.querySelector('[role="progressbar"] > div');
+            return {
+              value: Number(el.getAttribute('data-progress')),
+              pct: bar ? bar.style.getPropertyValue('--p') : null,
+              bar: bar ? Math.round(bar.getBoundingClientRect().width * 100) / 100 : null,
+              track: Math.round(el.querySelector('[role="progressbar"]').getBoundingClientRect().width * 100) / 100,
+            };
+          });
+        },
+        /** tilt 状态：阈值内 / 超阈值 */
+        tiltStates() {
+          const pick = (sel) =>
+            Array.from(document.querySelectorAll(sel)).map((el) => el.dataset.tilt ?? 'none');
+          return { below: pick('[data-tilt-card="below"]'), over: pick('[data-tilt-card="over"]') };
+        },
+        /** 行内展开：面板高度与 grid-template-rows */
+        rowStates() {
+          return Array.from(document.querySelectorAll('[data-row]')).map((el) => {
+            const panel = el.querySelector('[role="region"]');
+            return {
+              row: el.getAttribute('data-row'),
+              expanded: el.getAttribute('data-expanded'),
+              rows: panel ? getComputedStyle(panel).gridTemplateRows : null,
+              height: panel ? Math.round(panel.getBoundingClientRect().height) : null,
+            };
+          });
+        },
+        /** 空 Badge 是否真的没渲染 */
+        emptyBadgeDrops() {
+          const slot = document.querySelector('[data-empty-slot]');
+          return { rendered: slot ? slot.childElementCount : -1 };
+        },
+      };
+    </script>
+  </body>
+</html>

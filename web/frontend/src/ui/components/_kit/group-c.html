@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="02">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>组 C 试色页 · Tabs / Toast / Skeleton / Tooltip</title>
+
+    <!-- 主题先定，避免闪一下。?theme=01|02|03 覆盖，默认 02（与组 A / 组 B 同一写法） -->
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search);
+          var t = q.get('theme');
+          var ok = t === '01' || t === '02' || t === '03';
+          document.documentElement.dataset.theme = ok ? t : '02';
+        } catch (_) {}
+      })();
+    </script>
+
+    <!-- legacy.css 把 html/body/#root 锁成 height:100% + overflow:hidden，试色页要能整页截，
+         用无层级规则覆盖（无层级优先于任何 @layer）。 -->
+    <style>
+      html,
+      body,
+      #root {
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+      }
+      body {
+        overflow-x: hidden;
+      }
+    </style>
+
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      /* 组 C 试色页。白名单里没有 group-c.tsx，所以用 createElement 写，不依赖 JSX 编译。 */
+      import { createElement as h, useCallback, useEffect, useState } from 'react';
+      import { createRoot } from 'react-dom/client';
+
+      import { Tabs } from '../Tabs.tsx';
+      import { Toast, ToastProvider, useToast } from '../Toast.tsx';
+      import { Skeleton } from '../Skeleton.tsx';
+      import { Tooltip } from '../Tooltip.tsx';
+
+      const THEMES = [
+        ['01', '01 酸性金属'],
+        ['02', '02 弥散光影'],
+        ['03', '03 东方侘寂'],
+      ];
+
+      const BTN =
+        'rounded-md border border-outline-variant bg-surface-container-high px-3 py-2 text-sm text-on-surface ' +
+        'transition-colors hover:border-primary hover:text-primary ' +
+        'outline-none focus-visible:ring-2 focus-visible:ring-primary';
+
+      function Section({ title, hint, children }) {
+        return h(
+          'section',
+          { className: 'rounded-xl border border-outline-variant bg-surface-container p-5 md:p-6' },
+          h('h2', { className: 'font-display text-lg text-on-surface' }, title),
+          hint ? h('p', { className: 'mt-1 mb-4 text-xs text-on-surface-variant' }, hint) : null,
+          h('div', { className: 'mt-4 flex flex-col gap-6' }, children),
+        );
+      }
+
+      function Row({ label, children }) {
+        return h(
+          'div',
+          { className: 'flex flex-wrap items-center gap-3' },
+          h(
+            'span',
+            { className: 'w-24 shrink-0 font-mono text-[11px] uppercase tracking-wider text-on-surface-variant' },
+            label,
+          ),
+          children,
+        );
+      }
+
+      /* ------------------------------------------------------------- Tabs ---- */
+      function TabsDemo() {
+        const [line, setLine] = useState('overview');
+        const [pill, setPill] = useState('week');
+
+        const lineItems = [
+          { value: 'overview', label: '总览' },
+          { value: 'content', label: '内容', badge: 12 },
+          { value: 'audience', label: '粉丝' },
+          { value: 'settings', label: '设置', badge: 0 },
+        ];
+        const pillItems = [
+          { value: 'day', label: '今日' },
+          { value: 'week', label: '本周' },
+          { value: 'month', label: '本月' },
+        ];
+
+        return h(
+          'div',
+          { className: 'flex flex-col gap-4' },
+          h(Row, { label: 'line' }, h(Tabs, { items: lineItems, value: line, onChange: setLine, 'aria-label': '内容分区' })),
+          h(
+            'div',
+            {
+              role: 'tabpanel',
+              id: `sn-tabpanel-${line}`,
+              'aria-labelledby': `sn-tab-${line}`,
+              className: 'rounded-lg bg-surface-container-low px-3 py-2 font-mono text-xs text-on-surface-variant',
+            },
+            `line 选中：${line}（← → Home End 可切换）`,
+          ),
+          h(
+            Row,
+            { label: 'pill' },
+            h(Tabs, {
+              items: pillItems,
+              value: pill,
+              onChange: setPill,
+              variant: 'pill',
+              'aria-label': '时间范围',
+            }),
+          ),
+          h(
+            'div',
+            {
+              role: 'tabpanel',
+              id: `sn-tabpanel-${pill}`,
+              'aria-labelledby': `sn-tab-${pill}`,
+              className: 'rounded-lg bg-surface-container-low px-3 py-2 font-mono text-xs text-on-surface-variant',
+            },
+            `pill 选中：${pill}`,
+          ),
+        );
+      }
+
+      /* ------------------------------------------------------------ Toast ---- */
+      function ToastButtons() {
+        const toast = useToast();
+
+        const fire = (i) => {
+          toast.show(`第 ${i} 条：同屏最多 3 条，最旧的先被挤掉`, { type: 'info', duration: 9000 });
+        };
+
+        return h(
+          'div',
+          { className: 'flex flex-wrap gap-2' },
+          h('button', { type: 'button', className: BTN, onClick: () => toast.show('已保存到草稿箱', { type: 'success' }) }, '成功'),
+          h('button', { type: 'button', className: BTN, onClick: () => toast.show('上传失败：网络超时，请重试', { type: 'error' }) }, '错误'),
+          h('button', { type: 'button', className: BTN, onClick: () => toast.show('本月还有 6 条待发布任务', { type: 'info' }) }, '提示'),
+          h('button', { type: 'button', className: BTN, onClick: () => [1, 2, 3, 4].forEach(fire) }, '连弹 4 条'),
+          h(
+            'button',
+            {
+              type: 'button',
+              className: BTN,
+              onClick: () =>
+                toast.show('这条不自动消失，鼠标悬停其他条目可验证计时暂停', { type: 'info', duration: 0 }),
+            },
+            '常驻一条',
+          ),
+        );
+      }
+
+      function ToastDemo() {
+        return h(
+          'div',
+          { className: 'flex flex-col gap-4' },
+          h(ToastButtons, null),
+          h('div', { className: 'max-w-sm' }, h(Toast, { type: 'error', message: '单条视图：脱离 Provider 直接渲染' })),
+        );
+      }
+
+      /* ---------------------------------------------------------- Tooltip ---- */
+      function TooltipDemo() {
+        const trigger = (text) => h('button', { type: 'button', className: BTN }, text);
+
+        return h(
+          'div',
+          { className: 'flex flex-wrap items-center gap-4' },
+          ['top', 'bottom', 'left', 'right'].map((placement) =>
+            h(Tooltip, { key: placement, content: `${placement} 方向提示`, placement }, trigger(`${placement} / 悬停 300ms`)),
+          ),
+          h(Tooltip, { content: '键盘 Tab 到这里也会弹出（focus-visible）', placement: 'top' }, trigger('键盘可达')),
+          h(Tooltip, { content: 'delay=0 立即显示', delay: 0, placement: 'bottom' }, trigger('零延迟')),
+        );
+      }
+
+      /* --------------------------------------------------------- Skeleton ---- */
+      function SkeletonDemo() {
+        return h(
+          'div',
+          { className: 'grid gap-6 md:grid-cols-3' },
+          h(
+            'div',
+            { className: 'flex flex-col gap-3' },
+            h('span', { className: 'font-mono text-[11px] uppercase tracking-wider text-on-surface-variant' }, 'text / 1'),
+            h(Skeleton, { id: 'sk-single', width: '100%' }),
+            h('span', { className: 'font-mono text-[11px] uppercase tracking-wider text-on-surface-variant' }, 'text / 3'),
+            h(Skeleton, { id: 'sk-lines-3', lines: 3 }),
+            h('span', { className: 'font-mono text-[11px] uppercase tracking-wider text-on-surface-variant' }, 'text / 5'),
+            h(Skeleton, { id: 'sk-lines-5', lines: 5 }),
+          ),
+          h(
+            'div',
+            { className: 'flex flex-col gap-3' },
+            h('span', { className: 'font-mono text-[11px] uppercase tracking-wider text-on-surface-variant' }, 'block'),
+            h(Skeleton, { id: 'sk-block', variant: 'block', width: '100%', height: '7rem' }),
+            h('span', { className: 'font-mono text-[11px] uppercase tracking-wider text-on-surface-variant' }, 'block / 默认高'),
+            h(Skeleton, { variant: 'block', width: '60%' }),
+          ),
+          h(
+            'div',
+            { className: 'flex flex-col gap-3' },
+            h('span', { className: 'font-mono text-[11px] uppercase tracking-wider text-on-surface-variant' }, 'circle'),
+            h(
+              'div',
+              { className: 'flex items-center gap-3' },
+              h(Skeleton, { id: 'sk-circle', variant: 'circle', width: '2.5rem' }),
+              h(Skeleton, { variant: 'circle', width: '3rem' }),
+              h(Skeleton, { variant: 'circle', width: '3.5rem' }),
+            ),
+            h(Skeleton, { variant: 'block', width: '100%', height: '3rem' }),
+          ),
+        );
+      }
+
+      /* ------------------------------------------------------------ 页面 ---- */
+      function MediaState() {
+        const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        useEffect(() => {
+          const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+          const onChange = (event) => setReduced(event.matches);
+          mql.addEventListener('change', onChange);
+          return () => mql.removeEventListener('change', onChange);
+        }, []);
+
+        return h(
+          'p',
+          { className: 'font-mono text-xs text-on-surface-variant' },
+          `prefers-reduced-motion: reduce = ${reduced}`,
+        );
+      }
+
+      function App() {
+        const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || '02');
+
+        const pick = useCallback((next) => {
+          document.documentElement.dataset.theme = next;
+          setTheme(next);
+        }, []);
+
+        return h(
+          ToastProvider,
+          null,
+          h(
+            'div',
+            { className: 'min-h-screen bg-background p-5 font-body text-on-background md:p-9' },
+            h(
+              'header',
+              { className: 'mb-6 flex flex-wrap items-end justify-between gap-4' },
+              h(
+                'div',
+                null,
+                h('span', { className: 'font-mono text-[11px] uppercase tracking-[0.14em] text-primary' }, 'M2-3 · 组 C'),
+                h('h1', { className: 'mt-1 font-display text-2xl text-on-surface md:text-3xl' }, 'Tabs / Toast / Skeleton / Tooltip'),
+                h('div', { className: 'mt-2' }, h(MediaState, null)),
+              ),
+              h(
+                'div',
+                { className: 'flex gap-2' },
+                THEMES.map(([value, label]) =>
+                  h(
+                    'button',
+                    {
+                      key: value,
+                      type: 'button',
+                      onClick: () => pick(value),
+                      'aria-pressed': theme === value,
+                      className:
+                        'rounded-full border px-3 py-1.5 text-xs transition-colors outline-none focus-visible:ring-2 focus-visible:ring-primary ' +
+                        (theme === value
+                          ? 'border-primary bg-primary text-on-primary'
+                          : 'border-outline-variant text-on-surface-variant hover:text-on-surface'),
+                    },
+                    label,
+                  ),
+                ),
+              ),
+            ),
+            h(
+              'div',
+              { className: 'flex flex-col gap-5' },
+              h(Section, { title: 'Tabs', hint: 'line / pill 两种 variant；左右箭头、Home、End 切换，焦点跟随选中项。' }, h(TabsDemo, null)),
+              h(Section, { title: 'Toast', hint: '右下角堆叠，最多 3 条；悬停暂停计时，移开继续走剩余时间。' }, h(ToastDemo, null)),
+              h(Section, { title: 'Tooltip', hint: '悬停或键盘聚焦触发；纯 CSS 定位，无定位库。' }, h(TooltipDemo, null)),
+              h(Section, { title: 'Skeleton', hint: 'text（1-5 行）/ block / circle；reduce 下动画关闭。' }, h(SkeletonDemo, null)),
+            ),
+          ),
+        );
+      }
+
+      createRoot(document.getElementById('root')).render(h(App, null));
+    </script>
+  </body>
+</html>

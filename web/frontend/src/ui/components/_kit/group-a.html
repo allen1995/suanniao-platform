@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="02">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>蒜鸟 · 组 A 试色（Button / Input / Select / Avatar）</title>
+
+    <!-- 主题先定，避免闪一下。?theme=01|02|03 覆盖，默认 02 -->
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search);
+          var t = q.get('theme');
+          var ok = t === '01' || t === '02' || t === '03';
+          document.documentElement.dataset.theme = ok ? t : '02';
+        } catch (_) {}
+      })();
+    </script>
+
+    <!-- legacy.css 对 html/body/#root 设了 height:100% + overflow:hidden（旧版整页布局用），
+         试色页不受它约束，否则只剩一屏且不能滚。无层级规则优先于任何 @layer，故直接覆盖。 -->
+    <style>
+      html,
+      body {
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+      }
+      body {
+        overflow-x: hidden;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-background text-on-surface">
+    <div id="group-a-root"></div>
+    <script type="module">
+      import '../../../index.css';
+
+      import { createElement as h, useState } from 'react';
+      import { createRoot } from 'react-dom/client';
+
+      import { Button } from '../Button.tsx';
+      import { Input } from '../Input.tsx';
+      import { Select } from '../Select.tsx';
+      import { Avatar } from '../Avatar.tsx';
+
+      var THEMES = ['01', '02', '03'];
+      var THEME_LABEL = { '01': '01 酸性金属（深底）', '02': '02 弥散光影（深底）', '03': '03 东方侘寂（浅底）' };
+
+      /* 纯装饰用的人像占位图（data URI，仅本 demo 使用，组件里零色值） */
+      var DEMO_IMG =
+        'data:image/svg+xml;utf8,' +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80">' +
+            '<rect width="80" height="80" fill="#5b6b8a"/>' +
+            '<circle cx="40" cy="30" r="15" fill="#c9d4e6"/>' +
+            '<ellipse cx="40" cy="74" rx="26" ry="24" fill="#c9d4e6"/>' +
+            '</svg>',
+        );
+
+      var OPTS = [
+        { value: 'draft', label: '草稿' },
+        { value: 'review', label: '审核中' },
+        { value: 'published', label: '已发布' },
+        { value: 'archived', label: '已归档（不可选）', disabled: true },
+      ];
+
+      function Cell(props) {
+        return h(
+          'div',
+          { className: 'flex flex-col gap-2' },
+          h(
+            'div',
+            { className: 'font-mono text-[11px] uppercase tracking-[0.08em] text-on-surface-variant' },
+            props.label,
+          ),
+          h('div', { className: props.wide ? 'w-full max-w-[260px]' : 'flex flex-wrap items-center gap-2' }, props.children),
+        );
+      }
+
+      function Section(props) {
+        return h(
+          'section',
+          {
+            className:
+              'rounded-xl border border-outline-variant bg-surface-container p-5 flex flex-col gap-5',
+          },
+          h(
+            'div',
+            { className: 'flex items-baseline gap-3 flex-wrap' },
+            h('h2', { className: 'text-base font-semibold' }, props.title),
+            h(
+              'p',
+              { className: 'text-xs text-on-surface-variant' },
+              props.note || '',
+            ),
+          ),
+          props.children,
+        );
+      }
+
+      function ThemePick() {
+        var cur = document.documentElement.dataset.theme || '02';
+        var set = useState(cur);
+        var theme = set[0];
+        var setTheme = set[1];
+        return h(
+          'div',
+          { className: 'flex flex-wrap items-center gap-2' },
+          THEMES.map(function (t) {
+            return h(
+              'button',
+              {
+                key: t,
+                type: 'button',
+                'aria-pressed': theme === t,
+                onClick: function () {
+                  document.documentElement.dataset.theme = t;
+                  setTheme(t);
+                  var url = new URL(location.href);
+                  url.searchParams.set('theme', t);
+                  history.replaceState(null, '', url);
+                },
+                className:
+                  'h-8 rounded-lg border px-3 text-xs font-medium transition-colors ' +
+                  (theme === t
+                    ? 'border-primary bg-primary text-on-primary'
+                    : 'border-outline-variant text-on-surface hover:bg-surface-container-high'),
+              },
+              THEME_LABEL[t],
+            );
+          }),
+        );
+      }
+
+      function App() {
+        return h(
+          'main',
+          { className: 'mx-auto flex max-w-[1080px] flex-col gap-5 p-8' },
+          h(
+            'header',
+            { className: 'flex flex-col gap-3 border-b border-outline-variant pb-5' },
+            h('h1', { className: 'text-xl font-semibold' }, '组 A 试色 · Button / Input / Select / Avatar'),
+            h(
+              'p',
+              { className: 'text-xs text-on-surface-variant font-mono' },
+              'data-theme 当前生效值影响全部颜色；切换按钮只改 <html data-theme>，不重绘组件。',
+            ),
+            h(ThemePick),
+          ),
+
+          h(
+            Section,
+            { title: 'Button · variant', note: 'primary / secondary / ghost / danger，尺寸 md' },
+            h(
+              'div',
+              { className: 'flex flex-wrap items-center gap-3' },
+              h(Button, { variant: 'primary' }, '主要按钮'),
+              h(Button, { variant: 'secondary' }, '次要按钮'),
+              h(Button, { variant: 'ghost' }, '幽灵按钮'),
+              h(Button, { variant: 'danger' }, '危险操作'),
+              h(Button, { variant: 'primary', disabled: true }, '禁用'),
+            ),
+          ),
+
+          h(
+            Section,
+            { title: 'Button · size', note: 'sm 28 / md 34 / lg 40' },
+            h(
+              'div',
+              { className: 'flex flex-wrap items-end gap-3' },
+              h(Button, { size: 'sm' }, 'sm 28'),
+              h(Button, { size: 'md' }, 'md 34'),
+              h(Button, { size: 'lg' }, 'lg 40'),
+            ),
+            h(
+              'div',
+              { className: 'flex flex-wrap items-center gap-3' },
+              h(Cell, { label: 'loading · sm' }, h(Button, { size: 'sm', loading: true }, '保存中')),
+              h(Cell, { label: 'loading · md' }, h(Button, { size: 'md', loading: true }, '提交中')),
+              h(Cell, { label: 'loading · lg（ghost）' }, h(Button, { size: 'lg', variant: 'ghost', loading: true }, '拉取数据')),
+              h(Cell, { label: 'loading · danger' }, h(Button, { variant: 'danger', loading: true, 'aria-label': '删除中' })),
+            ),
+            h(
+              'div',
+              { className: 'flex flex-wrap items-center gap-3' },
+              h(Cell, { label: 'iconOnly + aria-label' }, h(Button, { iconOnly: true, 'aria-label': '新增' }, '＋')),
+              h(Cell, { label: 'iconOnly sm' }, h(Button, { size: 'sm', iconOnly: true, variant: 'ghost', 'aria-label': '更多' }, '⋯')),
+              h(Cell, { label: 'iconOnly lg' }, h(Button, { size: 'lg', iconOnly: true, variant: 'secondary', 'aria-label': '设置' }, '⚙')),
+            ),
+            h(
+              'p',
+              { className: 'font-mono text-[11px] text-on-surface-variant' },
+              'prefers-reduced-motion: reduce 生效时，上方 loading 的转圈会换成静态三点（系统设置里开「减少动态效果」后刷新本页可验）。',
+            ),
+          ),
+
+          h(
+            Section,
+            { title: 'Input', note: 'size sm/md，invalid，prefix / suffix' },
+            h(
+              'div',
+              { className: 'grid grid-cols-1 gap-4 md:grid-cols-2' },
+              h(Cell, { label: 'md · placeholder', wide: true }, h(Input, { placeholder: '输入文案标题…' })),
+              h(Cell, { label: 'sm · 带 prefix', wide: true }, h(Input, { size: 'sm', prefix: '🔍', placeholder: '搜索' })),
+              h(
+                Cell,
+                { label: 'md · 带 suffix', wide: true },
+                h(Input, { defaultValue: '0.00', suffix: '元' }),
+              ),
+              h(
+                Cell,
+                { label: 'md · invalid', wide: true },
+                h(Input, { invalid: true, defaultValue: 'a@', suffix: '✕' }),
+              ),
+              h(Cell, { label: 'md · disabled', wide: true }, h(Input, { disabled: true, defaultValue: '不可编辑' })),
+              h(Cell, { label: 'md · 数字列 tabular-nums（外部 className 覆盖）', wide: true }, h(Input, { defaultValue: '1234567', className: 'font-mono tabular-nums text-right' })),
+            ),
+            h(
+              'p',
+              { className: 'font-mono text-[11px] text-on-surface-variant' },
+              '焦点环画在外壳上（focus-within:ring-2 ring-primary）；invalid 时转 ring-error 并带 aria-invalid。边框用 border-outline（对底色 4.05–5.41:1，满足 WCAG 1.4.11 的 ≥3:1）。',
+            ),
+          ),
+
+          h(
+            Section,
+            { title: 'Select', note: '原生 <select> + 外壳，不自绘面板；边框同样 border-outline' },
+            h(
+              'div',
+              { className: 'grid grid-cols-1 gap-4 md:grid-cols-2' },
+              h(
+                Cell,
+                { label: 'md · 有 placeholder', wide: true },
+                h(Select, { options: OPTS, placeholder: '选择状态', 'aria-label': '状态' }),
+              ),
+              h(
+                Cell,
+                { label: 'md · 默认取第一项', wide: true },
+                h(Select, { options: OPTS, defaultValue: 'review', 'aria-label': '状态' }),
+              ),
+              h(
+                Cell,
+                { label: 'sm · 带 suffix', wide: true },
+                h(Select, { size: 'sm', options: OPTS, defaultValue: 'draft', suffix: '项', 'aria-label': '状态' }),
+              ),
+              h(
+                Cell,
+                { label: 'md · disabled', wide: true },
+                h(Select, { options: OPTS, defaultValue: 'archived', disabled: true, 'aria-label': '状态' }),
+              ),
+            ),
+          ),
+
+          h(
+            Section,
+            { title: 'Avatar · size / 首字回退 / status', note: '20 / 24 / 32 / 40' },
+            h(
+              'div',
+              { className: 'flex flex-wrap items-end gap-6' },
+              h(
+                Cell,
+                { label: '首字回退 xs→lg' },
+                h(Avatar, { size: 'xs', name: '蒜鸟' }),
+                h(Avatar, { size: 'sm', name: '蒜鸟' }),
+                h(Avatar, { size: 'md', name: '蒜鸟' }),
+                h(Avatar, { size: 'lg', name: '蒜鸟' }),
+              ),
+              h(
+                Cell,
+                { label: '有图（object-cover）' },
+                h(Avatar, { size: 'md', name: 'Aurora', src: DEMO_IMG }),
+                h(Avatar, { size: 'lg', name: 'Aurora', src: DEMO_IMG }),
+              ),
+              h(
+                Cell,
+                { label: '坏图 → 回退首字' },
+                h(Avatar, { size: 'md', name: '林' , src: '/__no_such_avatar__.png' }),
+                h(Avatar, { size: 'lg', name: 'Easel', src: '/__no_such_avatar__.png' }),
+              ),
+            ),
+            h(
+              'div',
+              { className: 'flex flex-wrap items-end gap-6' },
+              h(
+                Cell,
+                { label: 'status: online / offline / busy' },
+                h(Avatar, { size: 'md', name: '张', status: 'online' }),
+                h(Avatar, { size: 'md', name: '李', status: 'offline' }),
+                h(Avatar, { size: 'md', name: '王', status: 'busy' }),
+                h(Avatar, { size: 'lg', name: '赵', status: 'online', src: DEMO_IMG }),
+              ),
+              h(
+                Cell,
+                { label: '另一层容器（surface-container-lowest）里的对比' },
+                h(
+                  'div',
+                  { className: 'flex items-end gap-2 rounded-lg bg-surface-container-lowest p-2' },
+                  h(Avatar, { size: 'sm', name: '蒜', status: 'online' }),
+                  h(Avatar, { size: 'md', name: '鸟', status: 'busy' }),
+                  h(Avatar, { size: 'lg', name: 'Easel' }),
+                ),
+              ),
+            ),
+            h(
+              'p',
+              { className: 'font-mono text-[11px] text-on-surface-variant' },
+              '无图：bg-surface-container-high + text-on-surface-variant + name 首字；status 色点 bg-primary / bg-outline / bg-secondary，且 aria-label 里带状态文字。',
+            ),
+          ),
+        );
+      }
+
+      createRoot(document.getElementById('group-a-root')).render(h(App));
+    </script>
+  </body>
+</html>
