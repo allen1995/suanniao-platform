@@ -43,7 +43,7 @@ test('approval cards preserve long multiline commands and both permission choice
 });
 
 test('approval card grids can shrink and wrap commands without clipping their content', () => {
-  const styles = readFileSync(new URL('../../web/frontend/src/styles/index.css', import.meta.url), 'utf8');
+  const styles = readFileSync(new URL('../../web/frontend/src/styles/legacy.css', import.meta.url), 'utf8');
   const rule = selector => {
     const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const matched = styles.match(new RegExp(`${escaped}\\s*\\{([^}]+)\\}`));

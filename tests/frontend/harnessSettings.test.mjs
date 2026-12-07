@@ -27,7 +27,7 @@ test('settings defer environment probes and wait for the actual runtime before l
 });
 
 test('sidebar keeps its settings button unwrapped beside a truncated status', () => {
-  const css = readFileSync(new URL('../../web/frontend/src/styles/index.css', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../../web/frontend/src/styles/legacy.css', import.meta.url), 'utf8');
   const sidebar = readFileSync(new URL('../../web/frontend/src/components/Sidebar.tsx', import.meta.url), 'utf8');
   const status = css.match(/\.sidebar-status-text\s*\{([^}]+)\}/)?.[1];
   const gear = css.match(/\.settings-gear\s*\{([^}]+)\}/)?.[1];
