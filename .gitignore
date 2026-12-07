@@ -154,3 +154,6 @@ kit/
 # 本机调试残留（含第三方探针输出）
 breeze_check.txt
 tts_check.txt
+
+# 动效验证页截图（3.4M；断言结果 assert-output.json 保留，截图可由 Eagle Lite 重跑）
+web/frontend/src/ui/_demo/shots/*.png

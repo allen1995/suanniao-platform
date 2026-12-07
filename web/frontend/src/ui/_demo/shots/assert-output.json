@@ -1,0 +1,233 @@
+{
+  "url": "http://localhost:5199/src/ui/_demo/index.html",
+  "ranAt": "2026-12-07T14:43:46.992Z",
+  "cases": [
+    {
+      "theme": "02",
+      "mode": "no-preference",
+      "reportedReducedMotion": false,
+      "mounted": {
+        "raf": {
+          "total": 65,
+          "fromHooks": 65,
+          "fromReact": 0,
+          "other": 0,
+          "samples": []
+        },
+        "listenersHooksLive": 36,
+        "listenersHooksAdded": 72,
+        "observersFromHooks": 4,
+        "tiltOn": 6
+      },
+      "afterUnmount": {
+        "raf": {
+          "total": 0,
+          "fromHooks": 0,
+          "fromReact": 0,
+          "other": 0,
+          "samples": []
+        },
+        "listenersHooksLive": 0,
+        "observersLive": 0
+      },
+      "checks": {
+        "rafZeroUnderReduce": true,
+        "listenersZeroUnderReduce": true,
+        "observersZeroUnderReduce": true,
+        "rafActiveWhenAllowed": true,
+        "listenersActiveWhenAllowed": true,
+        "rafCleanAfterUnmount": true,
+        "listenersCleanAfterUnmount": true,
+        "observersCleanAfterUnmount": true
+      },
+      "failed": []
+    },
+    {
+      "theme": "02",
+      "mode": "reduce",
+      "reportedReducedMotion": true,
+      "mounted": {
+        "raf": {
+          "total": 0,
+          "fromHooks": 0,
+          "fromReact": 0,
+          "other": 0,
+          "samples": []
+        },
+        "listenersHooksLive": 0,
+        "listenersHooksAdded": 0,
+        "observersFromHooks": 0,
+        "tiltOn": 0
+      },
+      "afterUnmount": {
+        "raf": {
+          "total": 0,
+          "fromHooks": 0,
+          "fromReact": 0,
+          "other": 0,
+          "samples": []
+        },
+        "listenersHooksLive": 0,
+        "observersLive": 0
+      },
+      "checks": {
+        "rafZeroUnderReduce": true,
+        "listenersZeroUnderReduce": true,
+        "observersZeroUnderReduce": true,
+        "rafActiveWhenAllowed": true,
+        "listenersActiveWhenAllowed": true,
+        "rafCleanAfterUnmount": true,
+        "listenersCleanAfterUnmount": true,
+        "observersCleanAfterUnmount": true
+      },
+      "failed": []
+    },
+    {
+      "theme": "01",
+      "mode": "no-preference",
+      "reportedReducedMotion": false,
+      "mounted": {
+        "raf": {
+          "total": 62,
+          "fromHooks": 62,
+          "fromReact": 0,
+          "other": 0,
+          "samples": []
+        },
+        "listenersHooksLive": 36,
+        "listenersHooksAdded": 72,
+        "observersFromHooks": 2,
+        "tiltOn": 6
+      },
+      "afterUnmount": {
+        "raf": {
+          "total": 0,
+          "fromHooks": 0,
+          "fromReact": 0,
+          "other": 0,
+          "samples": []
+        },
+        "listenersHooksLive": 0,
+        "observersLive": 0
+      },
+      "checks": {
+        "rafZeroUnderReduce": true,
+        "listenersZeroUnderReduce": true,
+        "observersZeroUnderReduce": true,
+        "rafActiveWhenAllowed": true,
+        "listenersActiveWhenAllowed": true,
+        "rafCleanAfterUnmount": true,
+        "listenersCleanAfterUnmount": true,
+        "observersCleanAfterUnmount": true
+      },
+      "failed": []
+    },
+    {
+      "theme": "01",
+      "mode": "reduce",
+      "reportedReducedMotion": true,
+      "mounted": {
+        "raf": {
+          "total": 0,
+          "fromHooks": 0,
+          "fromReact": 0,
+          "other": 0,
+          "samples": []
+        },
+        "listenersHooksLive": 0,
+        "listenersHooksAdded": 0,
+        "observersFromHooks": 0,
+        "tiltOn": 0
+      },
+      "afterUnmount": {
+        "raf": {
+          "total": 0,
+          "fromHooks": 0,
+          "fromReact": 0,
+          "other": 0,
+          "samples": []
+        },
+        "listenersHooksLive": 0,
+        "observersLive": 0
+      },
+      "checks": {
+        "rafZeroUnderReduce": true,
+        "listenersZeroUnderReduce": true,
+        "observersZeroUnderReduce": true,
+        "rafActiveWhenAllowed": true,
+        "listenersActiveWhenAllowed": true,
+        "rafCleanAfterUnmount": true,
+        "listenersCleanAfterUnmount": true,
+        "observersCleanAfterUnmount": true
+      },
+      "failed": []
+    },
+    {
+      "theme": "03",
+      "mode": "reduce",
+      "reportedReducedMotion": true,
+      "mounted": {
+        "raf": {
+          "total": 0,
+          "fromHooks": 0,
+          "fromReact": 0,
+          "other": 0,
+          "samples": []
+        },
+        "listenersHooksLive": 0,
+        "listenersHooksAdded": 0,
+        "observersFromHooks": 0,
+        "tiltOn": 0
+      },
+      "afterUnmount": {
+        "raf": {
+          "total": 0,
+          "fromHooks": 0,
+          "fromReact": 0,
+          "other": 0,
+          "samples": []
+        },
+        "listenersHooksLive": 0,
+        "observersLive": 0
+      },
+      "checks": {
+        "rafZeroUnderReduce": true,
+        "listenersZeroUnderReduce": true,
+        "observersZeroUnderReduce": true,
+        "rafActiveWhenAllowed": true,
+        "listenersActiveWhenAllowed": true,
+        "rafCleanAfterUnmount": true,
+        "listenersCleanAfterUnmount": true,
+        "observersCleanAfterUnmount": true
+      },
+      "failed": []
+    }
+  ],
+  "tilt": {
+    "at24": {
+      "cards": 24,
+      "tiltOn": 24,
+      "tiltOff": 0,
+      "registered": 24
+    },
+    "at25": {
+      "cards": 25,
+      "tiltOn": 0,
+      "tiltOff": 25,
+      "registered": 25
+    },
+    "back24": {
+      "cards": 24,
+      "tiltOn": 24,
+      "tiltOff": 0,
+      "registered": 24
+    },
+    "checks": {
+      "tiltOnAt24": true,
+      "tiltOffAt25": true,
+      "tiltRecoversAt24": true
+    },
+    "failed": []
+  },
+  "pass": true
+}

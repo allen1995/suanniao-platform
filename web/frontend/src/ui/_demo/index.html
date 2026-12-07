@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="02">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>蒜鸟 · motion.ts 验证页</title>
+
+    <!-- 主题必须在样式前确定，避免闪一下 -->
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search);
+          var t = q.get('theme');
+          document.documentElement.dataset.theme = t === '01' || t === '02' || t === '03' ? t : '02';
+        } catch (_) {}
+      })();
+    </script>
+
+    <!-- ======================================================================
+         计数器：必须跑在 React 之前，这样能抓到 hook 自己的 rAF / 监听 / 观察者。
+         「hook 帧」判定：调用栈里出现 /src/ui/ 但不在 /src/ui/_demo/ 下，
+         即真正的运行时模块（motion.ts / useTilt.ts），排除验证页自身。
+         ====================================================================== -->
+    <script>
+      (function () {
+        'use strict';
+
+        var raf = { total: 0, hooks: 0, react: 0, other: 0, samples: [] };
+        var listeners = {
+          added: 0,
+          removed: 0,
+          hooksAdded: 0,
+          hooksRemoved: 0,
+          byType: Object.create(null),
+          samples: [],
+        };
+        var observers = { created: 0, hooksCreated: 0, disconnected: 0, live: 0 };
+
+        /* 只认运行时模块本身（motion.ts / useTilt.ts）的调用帧。
+           不能按 /src/ui/ 前缀判断——补丁函数本身就在 _demo/index.html 里，
+           每一层栈都会带上它。dev server 的 URL 形如
+           http://localhost:5199/src/ui/motion.ts:282:17，构建后的文件名不保证，
+           本脚本只在 dev server 下运行。 */
+        var HOOK_FILE = /\/src\/ui\/(?:motion|useTilt)\.(?:ts|js)/;
+        function isHookFrame(stack) {
+          return HOOK_FILE.test(stack);
+        }
+
+        /* ---------------- rAF ---------------- */
+        var rafNative = window.requestAnimationFrame.bind(window);
+        window.requestAnimationFrame = function (cb) {
+          var stack = new Error().stack || '';
+          raf.total++;
+          if (isHookFrame(stack)) {
+            raf.hooks++;
+          } else if (/react-dom|react\/|scheduler/i.test(stack)) {
+            raf.react++;
+          } else {
+            raf.other++;
+            if (raf.samples.length < 3) {
+              raf.samples.push(stack.split('\n').slice(1, 4).join(' | '));
+            }
+          }
+          return rafNative(cb);
+        };
+
+        /* ---------------- DOM 事件监听 ----------------
+           只统计 Window / Document / Element / DocumentFragment 上的监听；
+           MediaQueryList 这类非 DOM 目标不计入（reduced-motion 探针）。 */
+        var isDomTarget = function (t) {
+          if (!t || typeof t !== 'object') return false;
+          if (t === window || t === document) return true;
+          if (typeof Element !== 'undefined' && t instanceof Element) return true;
+          if (typeof Document !== 'undefined' && t instanceof Document) return true;
+          if (typeof DocumentFragment !== 'undefined' && t instanceof DocumentFragment) {
+            return true;
+          }
+          return false;
+        };
+
+        var ET = window.EventTarget.prototype;
+        var addNative = ET.addEventListener;
+        var removeNative = ET.removeEventListener;
+
+        var ids = new WeakMap();
+        var idSeq = 0;
+        function idOf(obj) {
+          if (!obj || (typeof obj !== 'object' && typeof obj !== 'function')) return 0;
+          var v = ids.get(obj);
+          if (v === undefined) {
+            v = ++idSeq;
+            ids.set(obj, v);
+          }
+          return v;
+        }
+
+        var liveKeys = new Map();
+
+        function keyOf(target, type, listener, options) {
+          var capture = typeof options === 'boolean' ? options : !!(options && options.capture);
+          return idOf(target) + '|' + type + '|' + idOf(listener) + '|' + (capture ? 1 : 0);
+        }
+
+        ET.addEventListener = function (type, listener, options) {
+          try {
+            if (isDomTarget(this)) {
+              listeners.added++;
+              listeners.byType[type] = (listeners.byType[type] || 0) + 1;
+              var stack = new Error().stack || '';
+              if (listener && isHookFrame(stack)) {
+                listeners.hooksAdded++;
+                liveKeys.set(keyOf(this, type, listener, options), type);
+              } else if (listeners.samples.length < 6 && listener) {
+                var frame = String(stack.split('\n')[2] || '').trim();
+                listeners.samples.push(type + ' @ ' + frame);
+              }
+            }
+          } catch (_) {}
+          return addNative.call(this, type, listener, options);
+        };
+
+        ET.removeEventListener = function (type, listener, options) {
+          try {
+            if (isDomTarget(this) && listener) {
+              listeners.removed++;
+              var key = keyOf(this, type, listener, options);
+              if (liveKeys.has(key)) {
+                liveKeys.delete(key);
+                listeners.hooksRemoved++;
+              }
+            }
+          } catch (_) {}
+          return removeNative.call(this, type, listener, options);
+        };
+
+        /* ---------------- ResizeObserver / MutationObserver ---------------- */
+        function wrapObserver(name) {
+          var Native = window[name];
+          if (!Native) return;
+          var proto = Native.prototype;
+          var nativeDisconnect = proto.disconnect;
+          proto.disconnect = function () {
+            if (!this.__mtDisconnected) {
+              this.__mtDisconnected = true;
+              observers.disconnected++;
+              observers.live--;
+            }
+            return nativeDisconnect.call(this);
+          };
+          window[name] = new Proxy(Native, {
+            construct: function (target, args, newTarget) {
+              var stack = new Error().stack || '';
+              observers.created++;
+              if (isHookFrame(stack)) observers.hooksCreated++;
+              observers.live++;
+              return Reflect.construct(target, args, newTarget);
+            },
+          });
+        }
+        wrapObserver('ResizeObserver');
+        wrapObserver('MutationObserver');
+
+        /* ---------------- 对外 API ---------------- */
+        window.__MT = {
+          reset: function () {
+            raf = { total: 0, hooks: 0, react: 0, other: 0, samples: [] };
+            listeners.added = 0;
+            listeners.removed = 0;
+            listeners.hooksAdded = 0;
+            listeners.hooksRemoved = 0;
+            listeners.byType = Object.create(null);
+            listeners.samples = [];
+            observers.created = 0;
+            observers.hooksCreated = 0;
+            observers.disconnected = 0;
+          },
+          snapshot: function () {
+            var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+            return {
+              reducedMotion: !!(mq && mq.matches),
+              raf: {
+                total: raf.total,
+                fromHooks: raf.hooks,
+                fromReact: raf.react,
+                other: raf.other,
+                samples: raf.samples.slice(),
+              },
+              listeners: {
+                domAdded: listeners.added,
+                domRemoved: listeners.removed,
+                hooksAdded: listeners.hooksAdded,
+                hooksRemoved: listeners.hooksRemoved,
+                hooksLive: liveKeys.size,
+                byType: Object.assign({}, listeners.byType),
+                samples: listeners.samples.slice(),
+              },
+              observers: {
+                created: observers.created,
+                fromHooks: observers.hooksCreated,
+                disconnected: observers.disconnected,
+                live: observers.live,
+              },
+            };
+          },
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="motion-demo-root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

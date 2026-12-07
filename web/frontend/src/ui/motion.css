@@ -1,0 +1,245 @@
+/* ============================================================================
+   蒜鸟 · React FX 运行时样式（移植自 docs/stitch-design/v3/fx/fx.css）
+   原文件用 html[data-fx="01|02|03"] 选择主题；这里同时兼容 data-theme，
+   因为设计令牌 tokens.css 的主题挂在 [data-theme] 上。
+   本文件只加灯与动效，不改变任何布局尺寸。
+   ========================================================================== */
+
+/* ---------- 全屏画布（02 极光流体 / 01 矢量场准星） ---------- */
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -9; /* 高于页面自带光晕层，低于所有内容 */
+  pointer-events: none;
+}
+/* 01 的面板不透明，画布放在内容之下会被完全挡住，改成叠加在内容上的 HUD 层 */
+:is(html[data-fx="01"], html[data-theme="01"]) .fx-canvas {
+  z-index: 3;
+  mix-blend-mode: screen;
+}
+
+/* ==========================================================================
+   02 弥散光影
+   ========================================================================== */
+
+/* ---- 聚光灯卡片：鼠标位置实时点亮表面泛光 + 1px 发光描边 ---- */
+:is(html[data-fx="02"], html[data-theme="02"]) .fx-spot {
+  position: relative;
+}
+:is(html[data-fx="02"], html[data-theme="02"]) .fx-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    430px circle at var(--sx, -600px) var(--sy, -600px),
+    var(--fx-spot-a, rgba(56, 189, 248, 0.14)),
+    var(--fx-spot-b, rgba(255, 77, 141, 0.07)) 42%,
+    transparent 72%
+  );
+  z-index: 1;
+}
+:is(html[data-fx="02"], html[data-theme="02"]) .fx-spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  pointer-events: none;
+  background: radial-gradient(
+    330px circle at var(--sx, -600px) var(--sy, -600px),
+    rgba(255, 255, 255, 0.82),
+    var(--fx-spot-c, rgba(56, 189, 248, 0.62)) 30%,
+    var(--fx-spot-b, rgba(255, 77, 141, 0.45)) 52%,
+    transparent 76%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: 2;
+}
+
+/* ---- 玻璃按钮流光 ---- */
+:is(html[data-fx="02"], html[data-theme="02"]) .fx-glow {
+  position: relative;
+  overflow: hidden;
+}
+:is(html[data-fx="02"], html[data-theme="02"]) .fx-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    130px circle at var(--bx, 50%) var(--by, 50%),
+    rgba(255, 255, 255, 0.45),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 3;
+}
+:is(html[data-fx="02"], html[data-theme="02"]) .fx-glow:hover::after {
+  opacity: 1;
+}
+
+/* ---- 交互式折光棱镜球 ---- */
+:is(html[data-fx="02"], html[data-theme="02"]) .prism-sphere {
+  background: conic-gradient(
+    from var(--orb-angle, 140deg) at 50% 50%,
+    var(--orb-1, var(--sn-fx-c1, #6d28d9)) 0deg,
+    var(--orb-2, var(--sn-fx-c2, #38bdf8)) 110deg,
+    var(--orb-3, var(--sn-fx-c3, #ff4d8d)) 230deg,
+    var(--orb-4, var(--sn-fx-c4, #4f46e5)) 310deg,
+    var(--orb-1, var(--sn-fx-c1, #6d28d9)) 360deg
+  ) !important;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   01 酸性金属
+   ========================================================================== */
+
+/* ---- 字符级瞬时 RGB 色散 ---- */
+:is(html[data-fx="01"], html[data-theme="01"]) .fx-char {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform;
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
+    text-shadow 0.14s ease, color 0.14s ease;
+}
+:is(html[data-fx="01"], html[data-theme="01"]) .fx-char:hover {
+  transform: translate3d(0, -6px, 0) skewX(-6deg);
+  color: var(--fx-accent, var(--sn-fx-accent, #caf300));
+  text-shadow: -3px 0 0 #00f0ff, 3px 0 0 #ff2a5f;
+}
+
+/* ---- 磁吸按钮 ---- */
+:is(html[data-fx="01"], html[data-theme="01"]) .fx-magnet {
+  transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.2s ease, color 0.2s ease;
+  will-change: translate;
+}
+
+/* ---- 索引行自下而上酸性黄高亮 ---- */
+:is(html[data-fx="01"], html[data-theme="01"]) .fx-acid-row {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.18s ease, padding-left 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+:is(html[data-fx="01"], html[data-theme="01"]) .fx-acid-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fx-accent, var(--sn-fx-accent, #caf300));
+  transform: translateY(101%);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+:is(html[data-fx="01"], html[data-theme="01"]) .fx-acid-row:hover::before {
+  transform: translateY(0);
+}
+:is(html[data-fx="01"], html[data-theme="01"]) .fx-acid-row:hover {
+  padding-left: 1.25rem;
+}
+:is(html[data-fx="01"], html[data-theme="01"]) .fx-acid-row:hover,
+:is(html[data-fx="01"], html[data-theme="01"]) .fx-acid-row:hover * {
+  color: #0a0a0a !important;
+  text-shadow: none !important;
+}
+
+/* ==========================================================================
+   03 东方侘寂
+   ========================================================================== */
+
+/* ---- 宣纸纤维颗粒叠加 ---- */
+.fx-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+/* ---- clip-path 遮罩揭幕 ---- */
+:is(html[data-fx="03"], html[data-theme="03"]) .fx-reveal {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+}
+:is(html[data-fx="03"], html[data-theme="03"]) .fx-reveal.fx-in {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ==========================================================================
+   通用入场（02 首页 hero 与指标卡）
+   ========================================================================== */
+:is(html[data-fx="02"], html[data-theme="02"]) .fx-rise {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fx-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes fx-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   3D 倾斜（useTilt）。fx.js 没有这一层，是 React 版新增。
+   ========================================================================== */
+[data-tilt="on"] {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   输入框占位文字可读性加固（沿用原型）
+   ========================================================================== */
+:is(html[data-fx], html[data-theme]) input::placeholder,
+:is(html[data-fx], html[data-theme]) textarea::placeholder {
+  opacity: 1;
+  text-overflow: ellipsis;
+}
+:is(html[data-fx="02"], html[data-theme="02"]) input::placeholder,
+:is(html[data-fx="02"], html[data-theme="02"]) textarea::placeholder {
+  color: rgba(228, 223, 255, 0.62);
+}
+:is(html[data-fx="01"], html[data-theme="01"]) input::placeholder,
+:is(html[data-fx="01"], html[data-theme="01"]) textarea::placeholder {
+  color: rgba(229, 226, 225, 0.58);
+}
+:is(html[data-fx="03"], html[data-theme="03"]) input::placeholder,
+:is(html[data-fx="03"], html[data-theme="03"]) textarea::placeholder {
+  color: rgba(28, 28, 24, 0.5);
+}
+
+/* 无动画偏好：一律静态 */
+@media (prefers-reduced-motion: reduce) {
+  :is(html[data-fx], html[data-theme]) .fx-rise,
+  :is(html[data-fx], html[data-theme]) .fx-reveal,
+  :is(html[data-fx], html[data-theme]) .fx-char,
+  :is(html[data-fx], html[data-theme]) .fx-magnet,
+  [data-tilt] {
+    animation: none !important;
+    transition: none !important;
+  }
+  :is(html[data-fx], html[data-theme]) .fx-rise {
+    opacity: 1;
+    transform: none;
+  }
+  :is(html[data-fx], html[data-theme]) .fx-reveal {
+    clip-path: none;
+  }
+  [data-tilt] {
+    transform: none !important;
+  }
+}
