@@ -1,0 +1,91 @@
+{
+  "schema": "effect-card/1",
+  "id": "MOT-CAM-001",
+  "name_zh": "3D 卡片覆盖流（Coverflow）",
+  "name_en": "coverflow-3d-card-stream",
+  "l1": "CAM",
+  "l2": "coverflow",
+  "tags": ["16:9", "需交互驱动", "叙事侧栏", "深色D2C风格", "可直接搬用", "竖版需重排"],
+  "source": {
+    "repo": "Unclecheng-li/AI_Animation",
+    "commit": "3d17ba3eb0b0ea631b593bc646b01b83c8d861e4",
+    "path": "skills/card-theater/assets/coverflow-classic.html",
+    "url": "https://github.com/Unclecheng-li/AI_Animation/blob/master/skills/card-theater/assets/coverflow-classic.html",
+    "license": "MIT（仓库根 LICENSE）",
+    "file_sha1": "be41e42117496615eb81c502472a20357af5adf1",
+    "file_bytes": 15130
+  },
+  "tech": ["swiper-11-coverflow", "css-3d-transform", "css-transition", "js-rAF"],
+  "deps": [
+    "https://cdn.tailwindcss.com（JIT，运行时编译，首帧会闪一下）",
+    "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js",
+    "https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css",
+    "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@700"
+  ],
+  "trigger": "timeline",
+  "self_contained": false,
+  "interactive_required": true,
+  "timing": {
+    "duration_ms": 600,
+    "observed_transition_ms": 420,
+    "delay_ms": 0,
+    "stagger_ms": 0,
+    "easing": ["Swiper params.speed=600", "实测为强 ease-out：归一化进度 0.27 时已走完 47%，0.60 时 97%，≈420ms 到位", "近似 cubic-bezier(0.25,0.46,0.45,0.94)"],
+    "loop": false,
+    "cues": [
+      { "t_ms": 0, "what": "wrapper translateX 635 → 335（1 个 slide 步进 300px），全部卡片按 coverflow 公式重排" },
+      { "t_ms": 0, "what": "旧中心卡 scale 回 1、rotateY 回正、glow 熄灭" },
+      { "t_ms": 0, "what": "新中心卡 scale 放大、外发光亮起；两侧卡 rotateY ±40°、depth 120 产生纵深" },
+      { "t_ms": 300, "what": "侧栏文案 opacity 0→1，translateY 10px→0（源码 setTimeout 300ms，独立于卡片位移的二次动效）" }
+    ]
+  },
+  "props": [
+    { "target": ".swiper-wrapper", "prop": "translateX", "from": 635, "to": 335, "unit": "px" },
+    { "target": ".swiper-slide(中心)", "prop": "scale", "from": 1, "to": 1.0, "unit": "ratio", "note": "中心位由 CSS 类控制，非数值参数" },
+    { "target": ".swiper-slide(两侧)", "prop": "rotateY", "from": 0, "to": 40, "unit": "deg", "note": "coverflowEffect.rotate=40" },
+    { "target": ".swiper-slide", "prop": "translateZ", "from": 0, "to": 120, "unit": "px", "note": "coverflowEffect.depth=120" },
+    { "target": "#info-panel", "prop": "opacity", "from": 0, "to": 1, "unit": "ratio", "note": "300ms 延迟后过渡" },
+    { "target": "#info-panel", "prop": "translateY", "from": 10, "to": 0, "unit": "px" }
+  ],
+  "swiper_params": {
+    "effect": "coverflow",
+    "centeredSlides": true,
+    "slidesPerView": "auto",
+    "speed": 600,
+    "coverflowEffect": { "rotate": 40, "stretch": 0, "depth": 120, "modifier": 1, "slideShadows": true },
+    "keyboard": true,
+    "mousewheel": { "thresholdDelta": 50, "sensitivity": 1 }
+  },
+  "layers": 3,
+  "text_dependent": true,
+  "capture": {
+    "viewport": { "w": 1920, "h": 1080 },
+    "fps": 20,
+    "container": "png-seq → h264",
+    "frames": 11,
+    "sample_stride_tx_px": 30,
+    "clip": "capture/clip.mp4",
+    "contact_sheet": "capture/contact-sheet.jpg",
+    "poster": "capture/poster.jpg",
+    "captured_at": "2026-11-16T19:05:00+08:00",
+    "tool": "ego-browser 2.2.1 + chrome CDP Emulation.setDeviceMetricsOverride 1920x1080 + ffmpeg 8.1"
+  },
+  "reuse": {
+    "params": {
+      "卡片数量": "改成 3–7 张最稳，超过 7 张边缘卡会跑出画外",
+      "coverflowEffect.rotate": "40（正负 30–50 都有味道，>60 侧面文字完全不可读）",
+      "coverflowEffect.depth": "120（>200 纵深过强、卡片缩小明显）",
+      "speed": "600ms；改 400 = 干脆，改 900 = 电影感",
+      "主色": "每个卡片一个 accent（示例：黄/蓝/紫/绿/青），改 6 处 CSS 变量即可",
+      "文案": "标题 ≤ 6 字，副标 ≤ 18 字，标签条 ≤ 14 字，否则三行掉版",
+      "侧栏": "左 360px 固定栏，可整体删掉换成纯全屏卡片流"
+    },
+    "integration": ["openfilm-page", "hyperframes-composition", "gsap-timeline-rewrite"],
+    "orientation": "16:9",
+    "risk": "全部样式依赖 CDN：Tailwind JIT 首帧会闪白、Google Fonts 断网会掉成系统字体、Swiper CDN 不通则整页静止（卡片叠在一起）。复用时建议把 swiper-bundle.css/js 与字体本地化，Tailwind 编译成静态 CSS。交互驱动（键盘/滚轮）在录屏时必须脚本化，否则画面不动。"
+  },
+  "status": "captured",
+  "quality": 4,
+  "notes": "叙事型 3D 卡片流：一张主卡居中放大+外发光，两侧卡 40° 侧转形成纵深，配左侧固定讲解栏，切卡时侧栏文案淡入。适合「分层讲解/步骤递进」段落，横向 B 站版可直接用；竖版需改成单卡上下滑或缩小到 3 卡。"
+}

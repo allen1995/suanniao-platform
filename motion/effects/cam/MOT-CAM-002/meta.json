@@ -1,0 +1,62 @@
+{
+ "schema": "effect-card/1",
+ "id": "MOT-CAM-002",
+ "name_zh": "",
+ "name_en": "scroll-3d-tilt",
+ "l1": "CAM",
+ "l2": "scroll-3d-tilt",
+ "tags": [],
+ "source": {
+  "repo": "Unclecheng-li/AI_Animation",
+  "commit": "3d17ba3eb0b0ea631b593bc646b01b83c8d861e4",
+  "path": "skills/card-theater/assets/scroll-3d-tilt.html",
+  "url": "https://github.com/Unclecheng-li/AI_Animation/blob/master/skills/card-theater/assets/scroll-3d-tilt.html",
+  "license": "MIT（仓库根 LICENSE）",
+  "file_sha1": "ef0c535919522d5bef71e8569f34b84051f35c21",
+  "file_bytes": 20113
+ },
+ "tech": [
+  "html",
+  "css-js"
+ ],
+ "deps": [],
+ "trigger": "load",
+ "self_contained": true,
+ "interactive_required": false,
+ "timing": {
+  "duration_ms": 1500.0,
+  "note": "待人工测实测曲线"
+ },
+ "props": [],
+ "layers": null,
+ "text_dependent": null,
+ "capture": {
+  "viewport": {
+   "w": 1920,
+   "h": 1080
+  },
+  "fps": 12,
+  "method": "step_frames",
+  "span_s": null,
+  "frames": 12,
+  "clip": "capture/clip.mp4",
+  "contact_sheet": "capture/contact-sheet.jpg",
+  "poster": "capture/poster.jpg",
+  "captured_at": "2026-11-16T19:27:08+08:00",
+  "tool": "step_frames.py / capture.py + ffmpeg",
+  "probe": {
+   "animations": 4,
+   "gsap": false,
+   "swiper": false
+  }
+ },
+ "reuse": {
+  "params": {},
+  "integration": [],
+  "orientation": "16:9",
+  "risk": "批量脚本自动生成，待人工复核 CDN 依赖与交互方式"
+ },
+ "status": "pending_review",
+ "quality": null,
+ "notes": "批量脚本自动生成草稿，待人工复核 l1/l2/时序/风险"
+}

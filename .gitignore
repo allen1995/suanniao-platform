@@ -1,0 +1,146 @@
+﻿# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+.env.local
+.env.xhs
+# Local trend collector configuration can contain private endpoints/credentials.
+config/trend-sources.json
+config/trend-scripts.json
+config/trend-collectors/
+config/*.json.lock
+collectors/
+# setup.sh 默认把 Python 依赖装进项目内的 .venv（见 setup.sh 的虚拟环境分支）
+.venv/
+
+# Docker
+docker/data/
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# OpenClaw runtime
+.openclaw/
+
+# Outputs (keep directory structure via .gitkeep, ignore actual content)
+outputs/**/*
+!outputs/**/.gitkeep
+
+# Assets (user materials are not tracked; curated brand media is)
+assets/**/*
+!assets/**/.gitkeep
+
+# 蒜鸟素材根：图片与 manifest 入库，视频原件不入库（成片墙按 manifest 读盘）
+!assets/sn/
+!assets/sn/**
+assets/sn/videos/**/*.mp4
+assets/sn/videos/**/*.mov
+assets/sn/videos/**/*.mkv
+assets/sn/videos/**/*.webm
+
+# Session files
+*.jsonl
+
+# Logs
+*.log
+logs/
+
+# Build artifacts
+*.egg-info/
+.last-session
+.pytest_cache/
+
+# 登录态 / 凭证（绝不入库——含 SESSDATA 等 token）
+cookies.json
+
+# Local account profiles (publish only the reusable template)
+profiles/*/
+!profiles/_template/
+!profiles/_template/**
+
+# 临时 / scratch（ad-hoc 运行残留）
+.scratch/
+.drama_run/
+.drama_tmp/
+.claude/
+
+# SKILL 自研原始版本（保留备查，含嵌套 git 仓库，不入库）
+skill-test/
+.playwright-cli/
+
+# 备份/临时文件
+*.bak
+*.orig
+*.tmp
+*.swp
+
+# 公众号发布器用户凭证配置（含 AppID/AppSecret），只提交 .example 模板
+skills/builtin/skill-wechat-publisher/wechat-publisher.yaml
+
+# 视频产线内置 SDK：源码+资产入库，但重依赖/缓存/模型不入库（bootstrap.sh 本地还原）
+skills/builtin/video-production/vendor/**/node_modules/
+skills/builtin/video-production/vendor/**/.remotion/
+skills/builtin/video-production/vendor/**/models/
+skills/builtin/video-production/vendor/**/*large-v3*
+
+# Google OAuth 客户端凭据与 YouTube refresh token（绝不入库）
+credentials/
+*.yt-refresh-token.json
+oauth-client.json
+.gns-links.selftest.json
+
+# ---- 本机专用 / 调试残留（个人环境，不入库）----
+_probe/
+_probe_openfilm*.py
+il_probe/
+.pytest_tmp/
+.mypy_cache/
+doctor*.txt
+tts_check.txt
+_acp_in.txt
+_openfilm_*.txt
+_launch_web.py
+_fix_dsh_shim.py
+
+# 本机绝对路径的启动器（模板见 tools/dsh-electron.example.cmd）
+tools/dsh-electron.cmd
+
+# 动效库的大体积来源与抓取缓存（保留卡片与台账，不入库源仓/截图/压缩包）
+motion/_source/
+motion/_captures/
+motion/_site/
+motion/*.zip
+
+# 本地会话/上传证据等临时目录
+outputs/**/_pack/
+outputs/**/_sessions/
+outputs/**/_harness/
+outputs/**/_login/
+
+# ---- 个人内部资料（含本机路径/账号标识/团队内部流程，不入公开仓库）----
+# 只排除项目根这份个人笔记；agents/workspace/AGENTS.md 与各 SKILL 下的 AGENTS.md
+# 是 Agent 运行时读取的功能性指令，必须入库。
+/AGENTS.md
+docs/team-workflow-autosocial.md
+tools/*.py
+tools/*.ps1
+kit/
+
+# 本机调试残留（含第三方探针输出）
+breeze_check.txt
+tts_check.txt

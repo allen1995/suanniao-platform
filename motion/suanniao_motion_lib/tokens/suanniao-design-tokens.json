@@ -1,0 +1,84 @@
+{
+  "brand": "蒜鸟 (Suanniao) IP Video Motion System",
+  "version": "1.0.0",
+  "colors": {
+    "character": {
+      "body_white": "#F7F8FC",
+      "body_shadow": "#DCE1EE",
+      "garlic_cream": "#FAF5ED",
+      "beak_orange": "#F59E2D",
+      "beak_deep": "#D97706",
+      "blush_pink": "#FF8FA3",
+      "eye_ink": "#1E1B24",
+      "rim_cyan": "#7DF9FF",
+      "rim_lilac": "#E8A8FF"
+    },
+    "backgrounds": {
+      "studio_mist": {
+        "name": "晨雾奶灰 (默认棚拍)",
+        "hex": "#ECEEF3",
+        "gradient": "radial-gradient(circle at 50% 42%, #F8F9FC 0%, #E5E8F0 100%)",
+        "use_case": "日常科普、四格展示、轻治愈旁白"
+      },
+      "moon_storage_night": {
+        "name": "月光储藏室 (梦幻夜色)",
+        "hex": "#181528",
+        "gradient": "radial-gradient(circle at 70% 25%, #2D224A 0%, #141222 65%, #0D0C16 100%)",
+        "use_case": "故事正片、金句大字、3D霓虹卡片"
+      },
+      "teal_dream": {
+        "name": "青雾梦境 (冷调反差)",
+        "hex": "#0F222E",
+        "gradient": "linear-gradient(135deg, #132C3C 0%, #1E1A36 100%)",
+        "use_case": "转折悬念、数据对比、双色边缘光呼应"
+      },
+      "warm_healing": {
+        "name": "暖杏奶昔 (温馨日常)",
+        "hex": "#FDF5EA",
+        "gradient": "radial-gradient(circle at 50% 35%, #FFFDF9 0%, #F7EAD9 100%)",
+        "use_case": "和事佬劝架、温暖收尾、片尾彩蛋"
+      },
+      "chroma_green": {
+        "name": "纯绿幕抠像 (Chroma Key)",
+        "hex": "#00FF00",
+        "gradient": "#00FF00",
+        "use_case": "剪映 / PR / 达芬奇绿幕叠加"
+      }
+    },
+    "text": {
+      "on_light_primary": "#1E1B2E",
+      "on_light_secondary": "#52556E",
+      "on_dark_primary": "#FAF8FF",
+      "on_dark_secondary": "#B8B5CC",
+      "emphasis_orange": "#FF9829",
+      "emphasis_pink": "#FF7AA2",
+      "emphasis_cyan": "#38D9E8",
+      "emphasis_sprout": "#4ADE80",
+      "stroke_dark": "#1E1B2E",
+      "stroke_light": "#FFFFFF"
+    }
+  },
+  "typography_1080p": {
+    "font_family_display": "'ZCOOL KuaiLe', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+    "font_family_body": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+    "sizes": {
+      "hero_emphasis_3d": { "px": 112, "rem": "7rem", "weight": 900, "note": "核心金句/冲击词（占画面高度10%~12%）" },
+      "section_title": { "px": 72, "rem": "4.5rem", "weight": 800, "note": "章节大标题/转场主题词" },
+      "card_headline": { "px": 48, "rem": "3rem", "weight": 800, "note": "3D文字卡片主标题" },
+      "subtitle_emphasis": { "px": 54, "rem": "3.375rem", "weight": 800, "note": "重点强调字幕（橙/粉高亮词，比普通字幕大20%~25%）" },
+      "subtitle_normal": { "px": 42, "rem": "2.625rem", "weight": 600, "note": "常规口播/旁白字幕" },
+      "lower_third_name": { "px": 38, "rem": "2.375rem", "weight": 800, "note": "角色名牌/头衔" },
+      "caption_tag": { "px": 26, "rem": "1.625rem", "weight": 600, "note": "角标/注释/BGM提示" }
+    }
+  },
+  "motion_curves": {
+    "suanniao_jelly": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "soft_settle": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "snappy_pop": "cubic-bezier(0.18, 1.4, 0.4, 1)",
+    "floating_idle": "cubic-bezier(0.45, 0, 0.55, 1)"
+  },
+  "safe_zones": {
+    "16_9": { "top_px": 60, "bottom_px": 90, "left_px": 96, "right_px": 96 },
+    "9_16": { "top_px": 180, "bottom_px": 340, "left_px": 60, "right_px": 150, "note": "避开抖音/小红书右侧互动栏与底部文案区" }
+  }
+}

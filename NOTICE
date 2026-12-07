@@ -1,0 +1,67 @@
+Suanniao Media Platform (蒜鸟自媒体平台) — derivative work
+=============================================================
+
+This repository is a MODIFIED derivative of the Easel project:
+
+    Upstream project : Easel
+    Upstream source  : https://github.com/ZJU-REAL/Easel
+    Upstream license : Apache License, Version 2.0 (see LICENSE in this repository)
+    Upstream authors : the Easel Authors / ZJU-REAL and contributors
+
+Modifications Copyright 2026 allen1995 and contributors.
+Modifications are likewise licensed under the Apache License, Version 2.0.
+
+The upstream project did not distribute a NOTICE file at the time this
+derivative was created; this NOTICE is added by the derivative's maintainer
+to record that the work has been changed, as required by Apache-2.0 section 4(b).
+
+Attribution is retained in text form (this file and README.md). Upstream
+institution logos, brand images, project-page links and the contributor table
+are no longer distributed with this derivative: Apache-2.0 grants no trademark
+rights, and reusing upstream marks under a different product name would be
+inappropriate. This does not affect the upstream authors' attribution.
+
+Summary of changes (see README.md, section "本仓库说明" for the full list):
+
+  * Renamed the product to "Suanniao Media Platform" (蒜鸟自媒体平台): UI copy,
+    page titles, favicon and brand icon (web/static/sn-icon-transparent.png).
+  * Removed upstream institution logos, brand images and project-page media
+    (assets/readme/, web/static/showcase/, web/static/main.html,
+    assets/icon*.png, web/static/easel-icon*.png).
+  * Moved finished videos to assets/sn/videos/ and out of Git; manifest.json
+    and first-frame thumbnails are committed as metadata instead.
+  * Removed UTF-8 BOMs from 9 source files, which had been breaking module
+    imports.
+  * Added a DeepSeek Harness (DSH) adapter under easel/harnesses/ (headless
+    one-shot run projection, newline-delimited JSON events, exit-code semantics),
+    plus Windows launcher resolution for Electron-style shims.
+  * Added an ego-browser channel (skills/shared/scripts/ego_publish.py,
+    ego_accounts.py, ego_trends.py) for human-paced publishing and for reading
+    account identity from the user's own logged-in browser.
+  * Reworked the voice / TTS pipeline (voice_clone.py, multivoice.py, tts.py,
+    voice_library.py, references/voice-casting.md), including duration
+    alignment with ffmpeg atempo and a neutral TTS provider abstraction.
+  * Added per-channel publish-chain checks and an ego-browser check to
+    `easel doctor`, with an opt-in `--deep` mode.
+  * Added documentation under docs/ (visual lock, still-frame PSNR rules,
+    pre-flight checklist, grid/typography, cover production, publishing steps).
+  * Added a motion library under motion/ that indexes third-party animation
+    examples as reference cards.
+  * Added web UI changes (accounts page identity display driven by the
+    ego-browser channel; dashboard analytics auto-load).
+
+Internal identifiers not yet renamed (kept so existing installations and
+logged-in sessions keep working): the `easel` command and package name,
+`EASEL_*` environment variables, the `easel` OpenClaw profile, and the
+`~/.easel-browser-profiles` directory.
+
+Files removed from, or never included in, this repository: local credentials
+(.env, cookies.json, credentials/), generated outputs (outputs/), local
+machine launchers containing absolute paths, user-specific browser profiles,
+and the video files under assets/sn/videos/full/ and assets/sn/videos/preview/.
+
+Trademarks and brand names of third parties remain the property of their
+respective owners. Third-party components vendored or referenced by this
+project keep their own licenses.
+
+This NOTICE must be preserved in redistributions of this derivative work.

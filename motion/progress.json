@@ -1,0 +1,118 @@
+{
+ "schema": "progress/1",
+ "updated_at": "2026-11-16T19:12:00+08:00",
+ "repo": {
+  "url": "https://github.com/Unclecheng-li/AI_Animation",
+  "branch": "master",
+  "commit": "3d17ba3eb0b0ea631b593bc646b01b83c8d861e4",
+  "last_push": "2026-10-26T16:15:55Z",
+  "size_kb": 524709,
+  "local": "_source/repo（--depth 1 --filter=blob:none 稀疏检出，只拉了 card-theater / stacked-data-cards）"
+ },
+ "inventory": {
+  "source_paths": 10700,
+  "units_total": 1678,
+  "by_skill": {
+   "ui2v-motions": 1262,
+   "web_animation": 154,
+   "swiss-shot-demos": 123,
+   "video-shot-demos": 46,
+   "win11-ui-demos": 23,
+   "dynamic-archify": 16,
+   "phone-ui-demos": 10,
+   "scholar-notes": 10,
+   "flowchart": 8,
+   "network-protocol-viz": 8,
+   "card-theater": 7,
+   "ppt-animation": 5,
+   "code-mv-render": 3,
+   "stacked-data-cards": 3
+  },
+  "file": "catalog/inventory.json"
+ },
+ "captured": {
+  "MOT-CAM-001": {
+   "source_path": "skills/card-theater/assets/coverflow-classic.html",
+   "file_sha1": "be41e42117496615eb81c502472a20357af5adf1",
+   "status": "captured",
+   "captured_at": "2026-11-16T19:05:00+08:00",
+   "tool": "ego-browser 2.2.1",
+   "frames": 11,
+   "dir": "effects/cam/MOT-CAM-001"
+  },
+  "MOT-FX-001": {
+   "source_path": "skills/card-theater/assets/vulnclaw-security-showcase.html",
+   "file_sha1": "2660224ac1013820e504d55da8c01db21abbd9c9",
+   "status": "pending_review",
+   "captured_at": "2026-11-16T19:28:18+08:00",
+   "tool": "step_frames",
+   "dir": "effects/fx/MOT-FX-001",
+   "frames": 12
+  },
+  "MOT-CAM-002": {
+   "source_path": "skills/card-theater/assets/scroll-3d-tilt.html",
+   "file_sha1": "ef0c535919522d5bef71e8569f34b84051f35c21",
+   "status": "pending_review",
+   "captured_at": "2026-11-16T19:27:08+08:00",
+   "tool": "step_frames",
+   "dir": "effects/cam/MOT-CAM-002",
+   "frames": 12
+  },
+  "MOT-ENT-001": {
+   "source_path": "skills/stacked-data-cards/assets/template.html",
+   "file_sha1": "0e7bd329478a4023b76f9c69b535e6c853f089b3",
+   "status": "pending_review",
+   "captured_at": "2026-11-16T19:30:38+08:00",
+   "tool": "step_frames",
+   "dir": "effects/ent/MOT-ENT-001",
+   "frames": 12
+  }
+ },
+ "blocked": {},
+ "dedupe_keys_seen": [
+  "be41e42117496615eb81c502472a20357af5adf1"
+ ],
+ "batches": [
+  {
+   "id": "batch-00-trial",
+   "date": "2026-11-16",
+   "scope": "试点 1 条（card-theater / coverflow-classic）",
+   "done": 1,
+   "note": "验证 SCHEMA 四条件和抽帧手法；确认 sw.translate 不可作时间轴采样源"
+  }
+ ],
+ "pipeline_probe": {
+  "capture_py": {
+   "method": "CDP Page.startScreencast 真帧 + 按真实时间戳 concat 合成",
+   "headless_keepalive": {
+    "frames": 92,
+    "span_s": 8.42,
+    "fps": 10.9,
+    "wall_s": 15.8
+   },
+   "headful_keepalive": {
+    "frames": 85,
+    "span_s": 10.66,
+    "fps": 8.0,
+    "wall_s": 36.7
+   },
+   "verdict": "帧率上限 ~11fps，够看效果、不够当 30fps 成品；作为交互类页面的兜底"
+  },
+  "step_frames_py": {
+   "method": "WAAPI getAnimations().pause() + currentTime 逐档 + 截图",
+   "test": "card-theater/apple-aurora-track.html",
+   "result": {
+    "frames": 12,
+    "animations_in_page": 5,
+    "step_mode": "waapi:5",
+    "wall_s": 16
+   },
+   "verdict": "时间轴钉死、跨机器可复现；CSS/WAAPI 页面可直接吃，GSAP 走 globalTimeline.pause(t)，交互类需 --hook"
+  }
+ },
+ "next": [
+  "P1 收尾：inventory 抽 10 条验打开率，过滤 web_animation/Pirated websites",
+  "P3：把 step_frames.py 接上 --hook 注册表 + 自动分类，做成 batch_run.py",
+  "P4 批 01：card-theater 剩余 6 条"
+ ]
+}

@@ -1,0 +1,118 @@
+{
+  "note": "视频原件不入 Git；本文件与 thumbnails/ 封面入库。file/preview/poster 相对 assets/sn/videos/。",
+  "count": 10,
+  "items": [
+    {
+      "file": "full/culture-mt-explainer.mp4",
+      "title": "CULTURE-MT 论文解读",
+      "duration": 287.3,
+      "w": 1920,
+      "h": 1080,
+      "size": 12242223,
+      "sha256": "62b6eb812e58b6d86375826ff437bc7542bf0fa2ed25b191e12c3654fd7bfafe",
+      "poster": "thumbnails/culture-mt-explainer.jpg",
+      "preview": "preview/culture-mt-explainer.mp4"
+    },
+    {
+      "file": "full/cyber-cultivation.mp4",
+      "title": "赛博修仙",
+      "duration": 76.3,
+      "w": 1080,
+      "h": 1920,
+      "size": 57208738,
+      "sha256": "af165a01b7279f1968343f0b22b65d47bab5f8d051bd0fb1bc5217a9e18d59d3",
+      "poster": "thumbnails/cyber-cultivation.jpg",
+      "preview": "preview/cyber-cultivation.mp4"
+    },
+    {
+      "file": "full/cyber-turtle.mp4",
+      "title": "赛博吃播甲鱼",
+      "duration": 71.1,
+      "w": 784,
+      "h": 1176,
+      "size": 57580062,
+      "sha256": "0bdc779d22a8de62ff441813f6c8f2c70d3234e0093a35dfc9a9761c34c39dda",
+      "poster": "thumbnails/cyber-turtle.jpg",
+      "preview": "preview/cyber-turtle.mp4"
+    },
+    {
+      "file": "full/daomu-book.mp4",
+      "title": "盗墓笔记小说介绍",
+      "duration": 82.5,
+      "w": 1920,
+      "h": 1080,
+      "size": 6324478,
+      "sha256": "db959274d56dc901321ab016e40c0ed93b6d760d2632c4305a3dd089618e5e70",
+      "poster": "thumbnails/daomu-book.jpg",
+      "preview": "preview/daomu-book.mp4"
+    },
+    {
+      "file": "full/emotion-recycle.mp4",
+      "title": null,
+      "duration": 244.8,
+      "w": 1080,
+      "h": 1920,
+      "size": 46943703,
+      "sha256": "2883aef80410d203134c882c84f7096f599d148aa67917ebaa82b37c9a0fe7bc",
+      "poster": "thumbnails/emotion-recycle.jpg",
+      "preview": null,
+      "title_pending": true
+    },
+    {
+      "file": "full/hanako-change.mp4",
+      "title": "花子的转变",
+      "duration": 127.6,
+      "w": 1080,
+      "h": 1920,
+      "size": 43183332,
+      "sha256": "d75a1672561524a77c6e33c0eca1d75541f898fba0c1caa3b4955d246b12b73c",
+      "poster": "thumbnails/hanako-change.jpg",
+      "preview": "preview/hanako-change.mp4"
+    },
+    {
+      "file": "full/jilong-news.mp4",
+      "title": "西藏吉隆泥石流",
+      "duration": 121.3,
+      "w": 1920,
+      "h": 1080,
+      "size": 4104816,
+      "sha256": "a8015acf560849118ae2d35f4a846501ad20a9ced741bbd31fa89e25078628da",
+      "poster": "thumbnails/jilong-news.jpg",
+      "preview": "preview/jilong-news.mp4"
+    },
+    {
+      "file": "full/kisaragi-station.mp4",
+      "title": null,
+      "duration": 56.8,
+      "w": 1080,
+      "h": 1920,
+      "size": 20322115,
+      "sha256": "a7b66dd2bc5358453607251584bd7712da00ed5b7522fa0f14226e512e5a052c",
+      "poster": "thumbnails/kisaragi-station.jpg",
+      "preview": null,
+      "title_pending": true
+    },
+    {
+      "file": "full/ordinary-person.mp4",
+      "title": "普通人",
+      "duration": 303.2,
+      "w": 1080,
+      "h": 1920,
+      "size": 20453819,
+      "sha256": "69d95f7c9b0da2708825e10ca1056c544cd77be3f97d739d7f7ee805e5d74dbe",
+      "poster": "thumbnails/ordinary-person.jpg",
+      "preview": "preview/ordinary-person.mp4"
+    },
+    {
+      "file": "full/spatialladder-explainer.mp4",
+      "title": "SpatialLadder 论文解读",
+      "duration": 292.9,
+      "w": 1920,
+      "h": 1080,
+      "size": 11200290,
+      "sha256": "349b4994868b62c6186ee61abd994e781779a1de44745f1fd86b47dfae3b1741",
+      "poster": "thumbnails/spatialladder-explainer.jpg",
+      "preview": "preview/spatialladder-explainer.mp4"
+    }
+  ]
+}

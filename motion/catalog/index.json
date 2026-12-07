@@ -1,0 +1,40 @@
+{
+  "schema": "motion-catalog/1",
+  "updated_at": "2026-11-16T19:12:00+08:00",
+  "source_repo": "Unclecheng-li/AI_Animation",
+  "source_commit": "3d17ba3eb0b0ea631b593bc646b01b83c8d861e4",
+  "counts": {
+    "captured": 1,
+    "partial": 0,
+    "blocked": 0,
+    "todo": 1677
+  },
+  "by_l1": {
+    "CAM": 1
+  },
+  "effects": [
+    {
+      "id": "MOT-CAM-001",
+      "name_zh": "3D 卡片覆盖流（Coverflow）",
+      "l1": "CAM",
+      "l2": "coverflow",
+      "tags": ["16:9", "需交互驱动", "叙事侧栏", "深色D2C风格"],
+      "quality": 4,
+      "status": "captured",
+      "duration_ms": 600,
+      "orientation": "16:9",
+      "tech": ["swiper-11-coverflow", "css-3d-transform", "js-rAF"],
+      "dir": "effects/cam/MOT-CAM-001",
+      "poster": "effects/cam/MOT-CAM-001/capture/poster.jpg",
+      "clip": "effects/cam/MOT-CAM-001/capture/clip.mp4",
+      "sheet": "effects/cam/MOT-CAM-001/capture/contact-sheet.jpg",
+      "source": {
+        "repo": "Unclecheng-li/AI_Animation",
+        "path": "skills/card-theater/assets/coverflow-classic.html",
+        "commit": "3d17ba3eb0b0ea631b593bc646b01b83c8d861e4",
+        "file_sha1": "be41e42117496615eb81c502472a20357af5adf1"
+      },
+      "note": "中心卡放大+外发光，两侧卡 rotateY 40°、depth 120 产生纵深；切卡时左侧讲解栏文案 300ms 淡入。适合分层讲解段落。"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+:root {
+  /* 角色提取色 */
+  --sn-body-white: #F7F8FC;
+  --sn-body-shadow: #DCE1EE;
+  --sn-garlic-cream: #FAF5ED;
+  --sn-beak-orange: #F59E2D;
+  --sn-beak-deep: #D97706;
+  --sn-blush-pink: #FF8FA3;
+  --sn-eye-ink: #1E1B24;
+  --sn-rim-cyan: #7DF9FF;
+  --sn-rim-lilac: #E8A8FF;
+
+  /* 5大场景背景 */
+  --sn-bg-mist: radial-gradient(circle at 50% 42%, #F8F9FC 0%, #E5E8F0 100%);
+  --sn-bg-moon: radial-gradient(circle at 70% 25%, #2D224A 0%, #141222 65%, #0D0C16 100%);
+  --sn-bg-teal: linear-gradient(135deg, #132C3C 0%, #1E1A36 100%);
+  --sn-bg-warm: radial-gradient(circle at 50% 35%, #FFFDF9 0%, #F7EAD9 100%);
+  --sn-bg-chroma: #00FF00;
+
+  /* 文字颜色 */
+  --sn-text-dark: #1E1B2E;
+  --sn-text-dark-muted: #52556E;
+  --sn-text-light: #FAF8FF;
+  --sn-text-light-muted: #B8B5CC;
+  --sn-accent-orange: #FF9829;
+  --sn-accent-pink: #FF7AA2;
+  --sn-accent-cyan: #38D9E8;
+  --sn-accent-sprout: #4ADE80;
+
+  /* 1080p 基准字号 */
+  --sn-size-hero: 112px;
+  --sn-size-title: 72px;
+  --sn-size-card-title: 48px;
+  --sn-size-sub-emphasis: 54px;
+  --sn-size-sub-normal: 42px;
+  --sn-size-lower-third: 38px;
+  --sn-size-tag: 26px;
+
+  /* 蒜鸟专属物理动效曲线 */
+  --sn-ease-jelly: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --sn-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --sn-ease-pop: cubic-bezier(0.18, 1.4, 0.4, 1);
+
+  /* 3D 透视与软胶阴影 */
+  --sn-perspective: 1100px;
+  --sn-clay-shadow:
+    0 24px 48px -12px rgba(24, 21, 40, 0.24),
+    inset 0 6px 14px rgba(255, 255, 255, 0.85),
+    inset 0 -10px 20px rgba(180, 190, 218, 0.45);
+  --sn-rim-glow:
+    -6px 0 22px rgba(232, 168, 255, 0.35),
+    6px 0 22px rgba(125, 249, 255, 0.35);
+}

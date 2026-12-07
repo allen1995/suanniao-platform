@@ -1,0 +1,107 @@
+/* 蒜鸟 IP 视频动效 CSS3 + 3D 核心样式库 */
+.sn-stage {
+  perspective: var(--sn-perspective, 1100px);
+  transform-style: preserve-3d;
+}
+
+/* 1. 文字入场动效 (Text Entrance) */
+@keyframes sn-jelly-pop {
+  0% { opacity: 0; transform: scale(0.35, 1.35) translateY(36px); }
+  55% { opacity: 1; transform: scale(1.12, 0.88) translateY(-8px); }
+  78% { transform: scale(0.95, 1.05) translateY(3px); }
+  100% { opacity: 1; transform: scale(1, 1) translateY(0); }
+}
+
+@keyframes sn-char-wave {
+  0% { opacity: 0; transform: translateY(28px) rotate(-8deg) scale(0.8); }
+  60% { opacity: 1; transform: translateY(-10px) rotate(3deg) scale(1.06); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+}
+
+@keyframes sn-bulb-drop {
+  0% { opacity: 0; transform: translateY(-90px) rotate(-18deg) scale(1.15, 0.85); }
+  65% { opacity: 1; transform: translateY(8px) rotate(4deg) scale(1.1, 0.88); }
+  84% { transform: translateY(-4px) rotate(-1deg) scale(0.97, 1.03); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1, 1); }
+}
+
+@keyframes sn-mist-rise {
+  0% { opacity: 0; filter: blur(14px); transform: translateY(22px) scale(0.96); }
+  100% { opacity: 1; filter: blur(0px); transform: translateY(0) scale(1); }
+}
+
+.sn-anim-jelly { animation: sn-jelly-pop 0.68s var(--sn-ease-jelly) both; }
+.sn-anim-wave-char { display: inline-block; animation: sn-char-wave 0.56s var(--sn-ease-jelly) both; }
+.sn-anim-bulb-drop { animation: sn-bulb-drop 0.75s var(--sn-ease-jelly) both; }
+.sn-anim-mist { animation: sn-mist-rise 0.7s var(--sn-ease-settle) both; }
+
+/* 2. 文字 3D 动效 (3D Text Effects) */
+.sn-text-3d-extrude {
+  transform-style: preserve-3d;
+  color: #FFFFFF;
+  text-shadow:
+    0 1px 0 #E2E5F0,
+    0 2px 0 #D0D6E8,
+    0 3px 0 #BCC5DE,
+    0 4px 0 #A8B4D4,
+    0 5px 0 #94A3CA,
+    0 8px 18px rgba(24, 21, 40, 0.38),
+    -3px 0 14px rgba(232, 168, 255, 0.55),
+    3px 0 14px rgba(125, 249, 255, 0.55);
+}
+
+@keyframes sn-3d-flip-in {
+  0% { opacity: 0; transform: rotateX(-85deg) rotateY(12deg) translateZ(-120px); }
+  65% { opacity: 1; transform: rotateX(14deg) rotateY(-4deg) translateZ(20px); }
+  100% { opacity: 1; transform: rotateX(0deg) rotateY(0deg) translateZ(0); }
+}
+
+@keyframes sn-3d-orbit-sway {
+  0%, 100% { transform: rotateY(-10deg) rotateX(6deg) translateZ(18px); }
+  50% { transform: rotateY(10deg) rotateX(-4deg) translateZ(28px); }
+}
+
+.sn-anim-3d-flip { animation: sn-3d-flip-in 0.8s var(--sn-ease-jelly) both; transform-origin: 50% 60%; }
+.sn-anim-3d-sway { animation: sn-3d-orbit-sway 4.2s ease-in-out infinite; }
+
+/* 3. 3D 文字卡片 (Clay & Glass 3D Cards) */
+.sn-card-clay {
+  background: linear-gradient(145deg, #FFFFFF 0%, #EEF1F8 100%);
+  border-radius: 28px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--sn-clay-shadow), var(--sn-rim-glow);
+  transform-style: preserve-3d;
+  color: var(--sn-text-dark);
+}
+
+.sn-card-glass {
+  background: rgba(24, 21, 40, 0.62);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-radius: 28px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.45),
+    -4px 0 24px rgba(232, 168, 255, 0.28),
+    4px 0 24px rgba(125, 249, 255, 0.28);
+  transform-style: preserve-3d;
+  color: var(--sn-text-light);
+}
+
+.sn-card-layer-float {
+  transform: translateZ(36px);
+}
+
+@keyframes sn-card-3d-enter {
+  0% { opacity: 0; transform: perspective(1100px) rotateY(-28deg) rotateX(12deg) translateY(50px) scale(0.84); }
+  65% { opacity: 1; transform: perspective(1100px) rotateY(5deg) rotateX(-3deg) translateY(-6px) scale(1.03); }
+  100% { opacity: 1; transform: perspective(1100px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1); }
+}
+
+@keyframes sn-card-flip-180 {
+  0% { transform: perspective(1100px) rotateY(0deg) scale(1); }
+  50% { transform: perspective(1100px) rotateY(90deg) scale(1.06); }
+  100% { transform: perspective(1100px) rotateY(180deg) scale(1); }
+}
+
+.sn-anim-card-enter { animation: sn-card-3d-enter 0.85s var(--sn-ease-jelly) both; }
