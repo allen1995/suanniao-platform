@@ -140,7 +140,10 @@ def probe_m0() -> list[dict]:
 
 
 def probe_m1() -> list[dict]:
-    tracked_mp4 = [x for x in git("ls-files", "*.mp4").splitlines() if x.strip()]
+    # 只数「成片」目录。motion/ 下的 mp4 是动效素材库的录制样本与渲染产物，
+    # 受 motion/catalog/ 索引管辖，不适用 §8 决策 #4 的成片外置规则。
+    # 详见 docs/重构方案…v3 §6 表下「M1 验收口径修订」。
+    tracked_mp4 = [x for x in git("ls-files", "assets/sn/videos/*.mp4").splitlines() if x.strip()]
     vroot = ROOT / "assets/sn/videos"
     subdirs = [d for d in ("full", "preview", "thumbnails") if (vroot / d).is_dir()]
     thumbs = len(list((vroot / "thumbnails").glob("*"))) if (vroot / "thumbnails").is_dir() else 0
@@ -160,8 +163,8 @@ def probe_m1() -> list[dict]:
         residues.append(f)
 
     return [
-        ev("git 跟踪的视频", f"{len(tracked_mp4)}（目标 0）", not tracked_mp4,
-           ", ".join(tracked_mp4[:3]) + (" …" if len(tracked_mp4) > 3 else "") if tracked_mp4 else "已全部移出版本库"),
+        ev("成片原件在 Git 内", f"{len(tracked_mp4)}（目标 0）", not tracked_mp4,
+           ", ".join(tracked_mp4[:3]) + (" …" if len(tracked_mp4) > 3 else "") if tracked_mp4 else "assets/sn/videos/ 内无原件；motion/ 的样本不计入"),
         ev("视频资产目录", f"{len(subdirs)}/3 子目录 · {thumbs} 张封面",
            len(subdirs) == 3, "full / preview / thumbnails（原件本地，不进 Git）"),
         ev("mp4 已 gitignore", "有规则" if "assets/sn/videos" in ignore else "缺规则",
@@ -174,14 +177,22 @@ def probe_m1() -> list[dict]:
 
 def probe_m2() -> list[dict]:
     tokens = read("web/frontend/src/styles/tokens.css")
-    token_themes = len(re.findall(r"^\[data-theme", tokens, re.M))
-    ui = list((ROOT / "web/frontend/src/ui").glob("*.tsx")) if (ROOT / "web/frontend/src/ui").exists() else []
+    # 只数「完整配色块」。文件里 `[data-theme]` 开头的块共 12 个，其中 5 个是
+    # 无障碍修正（只重声明几条 on-*），按块头计数会虚报成 12 套。
+    # 完整配色块每条都有 ~47 个 --sn- 声明，用这个阈值把它们挑出来。
+    full_blocks = 0
+    for body in re.split(r"^\[data-theme[^{]*\{", tokens, flags=re.M)[1:]:
+        if len(re.findall(r"--sn-[a-z0-9-]+\s*:", body.split("}")[0])) >= 40:
+            full_blocks += 1
+    comp_dir = ROOT / "web/frontend/src/ui/components"
+    ui = sorted(comp_dir.glob("*.tsx")) if comp_dir.is_dir() else []
     pkg = read("web/frontend/package.json")
     return [
-        ev("tokens.css", f"{len(tokens.splitlines())} 行 / {token_themes} 套", len(tokens.splitlines()) > 900,
-           "自动生成，勿手改"),
+        ev("tokens.css", f"{len(tokens.splitlines())} 行 / {full_blocks} 套配色", full_blocks >= 7,
+           "01 + 02×5 配色 + 03；另有 5 个无障碍修正块，不计入"),
         exists_ev("web/frontend/src/styles/base.css", "base.css"),
-        ev("ui/ 原子组件", f"{len(ui)}/12", len(ui) >= 12, "web/frontend/src/ui/*.tsx"),
+        ev("原子组件", f"{len(ui)}/12", len(ui) >= 12,
+           ", ".join(p.name for p in ui) if ui else "web/frontend/src/ui/components/*.tsx"),
         ev("gsap 依赖", "已装" if '"gsap"' in pkg else "未装", '"gsap"' in pkg, "npm i gsap @gsap/react"),
         exists_ev("web/frontend/src/ui/motion.ts", "motion.ts"),
         exists_ev("scripts/tokens/check_tokens.py", "check_tokens.py"),

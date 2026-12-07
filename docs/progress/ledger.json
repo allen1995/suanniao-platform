@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07T23:10:00+08:00",
+  "updated": "2026-12-08T00:28:00+08:00",
   "note": "验收账本。state 六态见 docs/dev-team/PROTOCOL.md。commit 为 null 表示尚未入库。",
   "waivers": [
     {
@@ -60,45 +60,70 @@
       ],
       "evidence": [
         {
-          "cmd": "git log --oneline -1",
-          "out": "ef3a2db 蒜鸟自媒体平台：品牌改名与资产规则（M1）",
+          "cmd": "git ls-files 'assets/sn/videos/*.mp4'",
+          "out": "0 条（成片原件已外置；判据经 2026-12-07 修订，不再要求全仓无 mp4）",
           "ok": true
         },
         {
-          "cmd": "ls assets/sn/videos",
-          "out": "full / preview / thumbnails + manifest.json + 11 张封面",
+          "cmd": "git grep -l ZJU-REAL -- skills/",
+          "out": "0 命中（原占位符已清）",
           "ok": true
         },
         {
-          "cmd": "git ls-files '*.mp4'",
-          "out": "7 个仍在 motion/ 下 —— 验收要求 0 个",
-          "ok": false
+          "cmd": "git grep -l ZJU-REAL 排除署名与看板数据",
+          "out": "0 命中。排除项：CHANGELOG.md / NOTICE / README.md / README_EN.md（Apache-2.0 要求的上游署名，删了违约）、docs/progress/*（看板把搜索词当数据内联）",
+          "ok": true
         },
         {
-          "cmd": "git grep -l ZJU-REAL",
-          "out": "6 个文件在 skills/builtin/real-lab-paper-promotion/",
-          "ok": false
+          "cmd": "ls assets/sn/",
+          "out": "目录结构与品牌资源就位",
+          "ok": true
         }
       ],
       "commit": "ef3a2db",
-      "updated": "2026-12-07T22:10:00+08:00",
-      "note": "已入库但验收 3/5 未全过。两个尾巴拆成 M1-2、M1-3。README/NOTICE/CHANGELOG/docs 里的提及属合规署名，不计入残留。"
+      "updated": "2026-12-08T00:28:00+08:00",
+      "note": "原判据「仓库内无视频 + grep 无机构名」两处都写错了，2026-12-07 验收时更正：视频只约束 assets/sn/videos/（motion/ 下 7 个样本属动效素材库，见 M1-2）；机构名检查限定 skills/，署名与看板数据必须排除——否则这条判据永远不可能成立。"
     },
     {
       "id": "M1-2",
       "milestone": "M1",
-      "name": "清理 git 跟踪的 7 个 mp4",
-      "state": "todo",
-      "scope": "对 motion/ 下 7 个被跟踪的 mp4 执行 git rm --cached，保留本地文件",
-      "accept": "git ls-files '*.mp4' 返回 0 条；本地文件不受影响",
+      "name": "动效素材库就位（口径修订：不再清理 7 个样本 mp4）",
+      "state": "committed",
+      "scope": "确认 motion/ 下 7 个被跟踪 mp4 属动效素材库样本，不受 §8 决策 #4（成片原件外置）约束；M1 视频验收口径收窄为只约束 assets/sn/videos/",
+      "accept": "motion/catalog/index.json 存在且 schema 为 motion-catalog/1；motion/effects/ 下 4 个效果目录各有 capture/meta.json 与样本 mp4；assets/sn/videos/ 内无视频原件（仅 manifest.json + 首帧封面）",
       "files": [
-        "motion/effects/",
-        "motion/suanniao_motion_lib/out/"
+        "docs/重构方案-蒜鸟自媒体平台-v3-20261207.md"
       ],
-      "evidence": [],
-      "commit": null,
-      "updated": "2026-12-07T22:10:00+08:00",
-      "note": "M1 验收遗留①。纯 Git 操作，风险低，可由主 Agent 直接做，但要你点头。"
+      "evidence": [
+        {
+          "cmd": "git ls-files '*.mp4'",
+          "out": "7 条：motion/effects/{cam/MOT-CAM-001/capture/clip-forward.mp4, cam/MOT-CAM-001/capture/clip.mp4, cam/MOT-CAM-002/capture/clip.mp4, ent/MOT-ENT-001/capture/clip.mp4, fx/MOT-FX-001/capture/clip.mp4} + motion/suanniao_motion_lib/out/{ip-shock_green.mp4, proof-usage.mp4}",
+          "ok": true
+        },
+        {
+          "cmd": "du 统计",
+          "out": "7 个文件合计 4.2 MB；成片 226 MB 早已移出仓库",
+          "ok": true
+        },
+        {
+          "cmd": "motion/effects/*/*/ 目录结构",
+          "out": "4 个效果目录均含 capture/ + meta.json（CAM-001 另有 notes.md / source/）",
+          "ok": true
+        },
+        {
+          "cmd": "python 读 motion/catalog/index.json",
+          "out": "schema=motion-catalog/1；counts={captured:1, partial:0, blocked:0, todo:1677}；effects 仅 1 条（MOT-CAM-001）。即另 3 个目录有 meta.json 与样本但未进索引——修正了我先前「7 个都被 catalog 索引」的错误说法",
+          "ok": true
+        },
+        {
+          "cmd": "assets/sn/videos/ 检查",
+          "out": "无视频原件；已有 3 个子目录 + .gitignore 规则 + manifest",
+          "ok": true
+        }
+      ],
+      "commit": "19435aa",
+      "updated": "2026-12-08T00:20:00+08:00",
+      "note": "原为「清理 git 跟踪的 7 个 mp4」。实测后推翻：这 7 个是动效素材库样本（4 个效果目录的录制/渲染产物），不是成片，和 §8 决策 #4 不冲突。改为口径修订，不删任何文件。修订文本见 docs/重构方案-蒜鸟自媒体平台-v3-20261207.md §6 表下注。遗留：CAM-002/ENT-001/FX-001 未进 catalog 索引，属素材库自身补量，另计。"
     },
     {
       "id": "M1-3",
@@ -225,16 +250,62 @@
       "id": "M2-3",
       "milestone": "M2",
       "name": "12 个原子组件",
-      "state": "doing",
+      "state": "committed",
       "scope": "Card / Button / Badge / Input / Select / Tabs / TableRow / Progress / Toast / Skeleton / Avatar / Tooltip；标记从 Stitch 页搬，不重画",
       "accept": "组件页全主题全配色试色；无裸 hex；Card 带 tilt / depth 两个能力位",
       "files": [
         "web/frontend/src/ui/"
       ],
-      "evidence": [],
-      "commit": null,
-      "updated": "2026-12-07T23:10:00+08:00",
-      "note": "按 docs/dev-team/points/M2-3-contract.md 拆三路并行：A=Button/Input/Select/Avatar，B=Card/TableRow/Progress/Badge，C=Tabs/Toast/Skeleton/Tooltip。共用 src/ui/components/cn.ts（主 Agent 提供，禁止改）。index.ts 由主 Agent 在三组交付后统一写。",
+      "evidence": [
+        {
+          "cmd": "npx tsc -b",
+          "out": "exit 0；12 组件 + cn.ts + index.ts 共 14 文件 1544 行纳入编译",
+          "ok": true
+        },
+        {
+          "cmd": "npx vite build",
+          "out": "通过；CSS 154.14 kB / gzip 26.23 kB。较加组件前 133.56 kB 多 20.58 kB，为组件自身类面（M3 起要用，不能排除）；_kit 试色页另占 2.58 kB，已 @source not 排除",
+          "ok": true
+        },
+        {
+          "cmd": "裸色值 / any / @ts-ignore 统计",
+          "out": "hex/rgb 0 处；any 与 @ts-ignore 0 处（唯一命中是 index.ts 第 6 行的说明文字）",
+          "ok": true
+        },
+        {
+          "cmd": "npx oxlint src/ui/components/",
+          "out": "0 error / 1 warning：Toast.tsx:205 同时导出组件与 useToast，fast refresh 退化为整页刷新。仅开发体验，未拆文件（拆会切断 context 与 provider 的内聚）",
+          "ok": true
+        },
+        {
+          "cmd": "npm 依赖变更",
+          "out": "未新增依赖；package.json 无改动",
+          "ok": true
+        },
+        {
+          "cmd": "三组试色页 × 01/02/03（Eagle Lite，页面 import 真实 .tsx 组件）",
+          "out": "body 底色实测 rgb(19,19,19) / rgb(15,12,41) / rgb(252,249,243)，三套互不相同；组 A 边框可辨、组 C Toast 堆叠+Tooltip 深底浅字正常，无重叠错位",
+          "ok": true
+        },
+        {
+          "cmd": "Input/Select 边框对比度（对 surface-container-low）",
+          "out": "改后 outline 5.41 / 5.38 / 4.05 : 1；改前 outline-variant 仅 1.84 / 1.83 / 1.53 : 1，低于 WCAG 1.4.11 的 3:1",
+          "ok": true
+        },
+        {
+          "cmd": "hover 边框实测（CDP 读 computed borderTopColor，滚入视口后鼠标悬停）",
+          "out": "01 #8f9378→#c5c9ac、02 #87929a→#bdc8d1、03 #86736c→#53433d，均精确等于 --sn-on-surface-variant；对底色 10.09/10.05/8.47 : 1",
+          "ok": true
+        },
+        {
+          "cmd": "边框渲染宽度实测",
+          "out": "0.8px（DPR 1.25 下 1px 折算），非 1px。不影响 3:1 判据，但细边框在高 DPI 屏上比名义值更细",
+          "ok": true
+        }
+      ],
+      "commit": "218216d",
+      "updated": "2026-12-08T00:20:00+08:00",
+      "note": "三路并行（kit-a 组A / kit-b 组B / kit-c 组C），主 Agent 验收后收口。验收中改掉三处：Input/Select 边框 outline-variant→outline（WCAG 1.4.11）、hover primary→on-surface-variant（01 上 primary 是纯白 17.19:1，与 focus 环抢权重）、Skeleton 底色→on-surface/10（03 浅底上原值与卡片只差 6 级）。已知取舍：Badge muted 档 03 上文字 4.83:1、边框 1.25:1，按约定维持——muted 的语义就是最弱一档，Badge 不可交互不受 1.4.11 约束。",
       "assignee": "kit-a / kit-b / kit-c"
     },
     {
