@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-08 05:31:32",
+  "generated": "2026-12-08 05:59:20",
   "branch": "main",
-  "commit": "7c99c7b docs: 补齐 M2/M7/M8/M10 落地后的文档",
-  "commits": "27",
+  "commit": "406072f docs: 记本轮验收数据与两条既有缺陷判定",
+  "commits": "32",
   "summary": {
     "total": 15,
     "done": 3,
@@ -507,15 +507,43 @@
     }
   ],
   "focus": {
-    "code": "M7",
-    "name": "抖音 CLI 接入：二维码登录、`video list` 落 `_data/works/douyin/`（字段见 §0.5）",
+    "code": "M13",
+    "name": "视觉逐页替换：对话→内容库→账号→选题→发布→设置",
     "steps": [
       {
         "no": "1",
-        "name": "抖音 CLI 接入与作品快照",
+        "name": "主题切换器改造（light/dark → 01/02/03）",
         "done": true,
         "state": "committed",
         "probe_done": null
+      },
+      {
+        "no": "2",
+        "name": "legacy 写死浅色的两处大块背景",
+        "done": true,
+        "state": "committed",
+        "probe_done": null
+      },
+      {
+        "no": "3",
+        "name": "02 逐页替换（22 条局部浅底）",
+        "done": true,
+        "state": "committed",
+        "probe_done": null
+      },
+      {
+        "no": "4",
+        "name": "03 侧栏 11px 分区标签对比度 4.05 → ≥4.5",
+        "done": true,
+        "state": "committed",
+        "probe_done": null
+      },
+      {
+        "no": "—",
+        "name": "探针未过：未替换的页面组件 → 30 个",
+        "done": false,
+        "state": "probe",
+        "probe_done": false
       }
     ]
   },
@@ -1250,6 +1278,11 @@
   },
   "risks": [
     {
+      "code": "M7",
+      "text": "抖音作品落盘目录 → 缺失",
+      "note": "outputs/_data/works/douyin"
+    },
+    {
       "code": "M8",
       "text": "获客数据目录 outputs/_leads → 缺失",
       "note": "outputs/_leads"
@@ -1260,18 +1293,13 @@
       "note": "outputs/_data/works"
     },
     {
-      "code": "M13",
-      "text": "未替换的页面组件 → 30 个",
-      "note": "逐页替换中，脚本只数总量不判完成"
-    },
-    {
       "code": "M0",
       "text": "基线 pytest：95 失败 / 1999 通过",
       "note": "重构期间回归判定需对照这份基线，不能直接要求全绿"
     },
     {
       "code": "仓库",
-      "text": "工作区 12 个未提交改动",
+      "text": "工作区 6 个未提交改动",
       "note": "推进前先确认改动归属"
     }
   ],

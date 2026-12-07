@@ -167,7 +167,10 @@ def probe_m1() -> list[dict]:
     residues = []
     # 模式串用拼接，避免本文件自身成为命中项（否则检测器会把自己算作残留）
     marks = ("ZJU" + "-REAL", "ZJU" + "_REAL")
-    for f in git("grep", "-l", "-e", marks[0], "-e", marks[1]).splitlines():
+    # 只看代码与技能：M1-1 的验收口径就是「skills/ 内无机构名」，docs/ 里引用上游
+    # 出处（方案沿革、基线报告）属合规署名，不该把里程碑顶回红。
+    for f in git("grep", "-l", "-e", marks[0], "-e", marks[1],
+                 "--", "skills", "web", "easel").splitlines():
         f = f.strip()
         if not f:
             continue
@@ -393,7 +396,10 @@ def risks(ms: list[dict], base: dict, focus_code: str = "") -> list[dict]:
             "note": "重构期间回归判定需对照这份基线，不能直接要求全绿",
         })
 
-    dirty = len([x for x in git("status", "--porcelain").splitlines() if x.strip()])
+    # --no-optional-locks：看板只需要读状态，不需要顺手刷新索引。不加这个，
+    # 从脚本里连续调 git status 会留下 0 字节的 .git/index.lock，把后续 git
+    # commit 卡在「Another git process seems to be running」。
+    dirty = len([x for x in git("--no-optional-locks", "status", "--porcelain").splitlines() if x.strip()])
     if dirty:
         out.append({"code": "仓库", "text": f"工作区 {dirty} 个未提交改动", "note": "推进前先确认改动归属"})
     return out
@@ -415,9 +421,14 @@ def focus_block(ms: list[dict] | None = None) -> dict:
 
     m2_done = bool(ms) and all(m["status"] == "done" for m in ms if m["code"] == "M2")
     if m2_done or not ms:
-        # 选下一个要做的里程碑：先 doing，再 todo，按阶段顺序
-        target = next((m for m in ms if m["status"] == "doing"), None) \
-            or next((m for m in ms if m["status"] == "todo"), None)
+        # 选下一个要做的里程碑：先 doing，再 todo，按阶段顺序。
+        # doing 里优先「账本已入库点最多」的那个：M7/M8/M10 只差真实数据产出，
+        # 真正在做的是 M13（4 个点已入库、逐页替换还没完），按顺序取会指错。
+        doing = [m for m in ms if m["status"] == "doing"]
+        target = max(doing, key=lambda m: len([
+            p for p in led.get("points", [])
+            if p.get("milestone") == m["code"] and p.get("state") == "committed"
+        ]), default=None) or next((m for m in ms if m["status"] == "todo"), None)
         if not target:
             return {"code": "", "name": "全部完成", "steps": []}
         pts = sorted((p for p in led.get("points", []) if p.get("milestone") == target["code"]),
@@ -432,6 +443,18 @@ def focus_block(ms: list[dict] | None = None) -> dict:
         if not steps:
             steps = [{"no": "—", "name": "该里程碑尚无账本点（按探测器结果推进）",
                       "done": target["status"] == "done", "state": target["status"], "probe_done": None}]
+        # 账本点全绿但里程碑仍是 doing 时（M13：4 个点都入库，逐页替换还没完），
+        # 焦点区不能就这么显示成全绿。把探针里第一条红原样带上，说明还差什么。
+        if target["status"] != "done":
+            red = next((e for e in target.get("evidence", []) if not e.get("ok")), None)
+            if red:
+                steps = [*steps, {
+                    "no": "—",
+                    "name": f"探针未过：{red['label']} → {red['value']}",
+                    "done": False,
+                    "state": "probe",
+                    "probe_done": False,
+                }]
         return {"code": target["code"], "name": target.get("scope", ""), "steps": steps}
 
     steps = m2_steps()
