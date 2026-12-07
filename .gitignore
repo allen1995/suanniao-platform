@@ -157,3 +157,9 @@ tts_check.txt
 
 # 动效验证页截图（3.4M；断言结果 assert-output.json 保留，截图可由 Eagle Lite 重跑）
 web/frontend/src/ui/_demo/shots/*.png
+
+# 组件试色页截图（由 Eagle Lite 按 tmp/ 里的一次性脚本重跑，不入库）
+/tmp/
+
+# 看板旁的过程证据图：断言文本已进 ledger.json，图可重跑
+docs/progress/_*.png

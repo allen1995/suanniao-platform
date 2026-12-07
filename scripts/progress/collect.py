@@ -349,6 +349,25 @@ def risks(ms: list[dict], base: dict) -> list[dict]:
     return out
 
 
+def focus_block() -> dict:
+    """M2 当前焦点。
+
+    步骤是否算「完成」以账本为准，不以文件是否存在为准 ——
+    文件在但没验收通过（例如 base.css 写完、Tailwind 间距类还失效），
+    看板上不能显示成绿勾，否则账本和看板会各说一套。
+    """
+    steps = m2_steps()
+    led = load_ledger()
+    by_id = {p.get("id"): p for p in led.get("points", [])}
+    for s in steps:
+        s["probe_done"] = s["done"]
+        lp = by_id.get("M2-" + s["no"])
+        if lp:
+            s["state"] = lp.get("state", "")
+            s["done"] = s["state"] == "committed"
+    return {"code": "M2", "name": "视觉基建", "steps": steps}
+
+
 # ---------------------------------------------------------------- 验收账本
 LEDGER = ROOT / "docs/progress/ledger.json"
 
@@ -413,7 +432,7 @@ def build() -> dict:
             "days_effective": round(eff, 2),
         },
         "milestones": ms,
-        "focus": {"code": "M2", "name": "视觉基建", "steps": m2_steps()},
+        "focus": focus_block(),
         "ledger": load_ledger(),
         "risks": risks(ms, base),
         "frontend": {

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07T22:38:00+08:00",
+  "updated": "2026-12-07T23:10:00+08:00",
   "note": "验收账本。state 六态见 docs/dev-team/PROTOCOL.md。commit 为 null 表示尚未入库。",
   "waivers": [
     {
@@ -181,7 +181,7 @@
       "id": "M2-2",
       "milestone": "M2",
       "name": "base.css + 接入 Tailwind",
-      "state": "doing",
+      "state": "committed",
       "scope": "装 @tailwindcss/vite；色板指向 var(--sn-*)；旧 index.css 降级 legacy.css；补 legacy 名 → sn- 名桥",
       "accept": "旧页面视觉不回归（6 页截图对比）；新页面可用 Tailwind 原子类 + --sn-* 令牌",
       "files": [
@@ -190,17 +190,42 @@
         "vite.config.ts",
         "package.json"
       ],
-      "evidence": [],
-      "commit": null,
-      "updated": "2026-12-07T22:22:00+08:00",
-      "note": "M2-3 / M2-4 / M2-5 的前置，必须单独串行做完才能并行。",
-      "assignee": "fe-css"
+      "evidence": [
+        {
+          "cmd": ".p-4 computed style（dev server 实跑）",
+          "out": "padding 16px（改前 0px）；bg rgb(31,28,57)=--sn-surface-container；color rgb(228,223,255)=--sn-on-surface",
+          "ok": true
+        },
+        {
+          "cmd": "切 data-theme 02 / 03 / light 读根变量",
+          "out": "02: --bg #ffffff→#0F0C29、--text→#e4dfff、body bg rgb(15,12,41)；03: 米白深字；回 light 逐字还原",
+          "ok": true
+        },
+        {
+          "cmd": "git diff -M index.css → legacy.css",
+          "out": "识别为 rename，变更行数 0；行尾归一后逐字节相同（103322 B）",
+          "ok": true
+        },
+        {
+          "cmd": "light 模式像素比对（agent 提供）",
+          "out": "与改层序前差异像素 0，maxΔ=0；dark 11452 像素单通道 ≤1，容差 12 下 0 超阈",
+          "ok": true
+        },
+        {
+          "cmd": "npx tsc -b && vite build",
+          "out": "均 exit 0；CSS 135.29 → 133.56 kB（-1.7KB）；产物层序 theme<base<legacy<compat<components<utilities",
+          "ok": true
+        }
+      ],
+      "commit": "45104de",
+      "updated": "2026-12-07T23:02:00+08:00",
+      "note": "免用印提交。复验时发现自检页自身有 bug 并已修：它原先单独 <link> 引 tokens.css 与 base.css，导致 @layer compat 先于 legacy 落地，桥被压死，会给出「有值但没接管」的假绿。改为只引 index.css 后与真实应用一致。遗留：① tokens.css 仍无层级（生成物，不与旧样式抢属性）；② 02 下 .sidebar/.main-content 写死浅色，见 M13-2；③ 桥只认 01/02/03，legacy 的 light/dark 不触发桥（旧外观因此逐字不变，但新主题需 UI 入口，见 M13-1）。"
     },
     {
       "id": "M2-3",
       "milestone": "M2",
       "name": "12 个原子组件",
-      "state": "todo",
+      "state": "doing",
       "scope": "Card / Button / Badge / Input / Select / Tabs / TableRow / Progress / Toast / Skeleton / Avatar / Tooltip；标记从 Stitch 页搬，不重画",
       "accept": "组件页全主题全配色试色；无裸 hex；Card 带 tilt / depth 两个能力位",
       "files": [
@@ -208,25 +233,46 @@
       ],
       "evidence": [],
       "commit": null,
-      "updated": "2026-12-07T22:10:00+08:00",
-      "note": "可与 M2-4 并行（无文件交集）。12 个组件内部还可拆给多个 Agent，但需先定统一的 props 契约。"
+      "updated": "2026-12-07T23:10:00+08:00",
+      "note": "按 docs/dev-team/points/M2-3-contract.md 拆三路并行：A=Button/Input/Select/Avatar，B=Card/TableRow/Progress/Badge，C=Tabs/Toast/Skeleton/Tooltip。共用 src/ui/components/cn.ts（主 Agent 提供，禁止改）。index.ts 由主 Agent 在三组交付后统一写。",
+      "assignee": "kit-a / kit-b / kit-c"
     },
     {
       "id": "M2-4",
       "milestone": "M2",
       "name": "motion.ts + gsap",
-      "state": "doing",
+      "state": "committed",
       "scope": "把 fx.js 移植成 React hooks：极光 Canvas、聚光灯卡、棱镜球、准星场、侘寂颗粒",
       "accept": "reduced-motion 下动画计数为 0；tilt 在 >24 张时自动关",
       "files": [
         "web/frontend/src/ui/motion.ts",
         "package.json"
       ],
-      "evidence": [],
-      "commit": null,
-      "updated": "2026-12-07T22:22:00+08:00",
-      "note": "可与 M2-3 并行。依赖 M2-1 的 --sn-fx-* 变量，不依赖 M2-2。",
-      "assignee": "fe-motion"
+      "evidence": [
+        {
+          "cmd": "ego-browser nodejs < src/ui/_demo/assert-motion.mjs",
+          "out": "pass=true；01/02/03 三套主题 reduce 下 raf=0 监听=0 observer=0；no-preference 下 raf 62-65 监听 36；卸载后全归零",
+          "ok": true
+        },
+        {
+          "cmd": "tilt 阈值断言",
+          "out": "24 张 on=24/off=0；25 张 on=0/off=25；回 24 恢复；三项 checks 全 true",
+          "ok": true
+        },
+        {
+          "cmd": "npx tsc -b && vite build && oxlint src/ui",
+          "out": "tsc exit 0；build 8.87s；oxlint 0 error / 11 warning（均为 demo 的 fast-refresh 提示）",
+          "ok": true
+        },
+        {
+          "cmd": "grep 生产产物 useAurora/useTilt",
+          "out": "0 命中——业务尚未引用，被 tree-shake，包体积零增长",
+          "ok": true
+        }
+      ],
+      "commit": "5c8655a",
+      "updated": "2026-12-07T22:52:00+08:00",
+      "note": "免用印提交（证据全自动可判定）。遗留：① demo 页不进生产包，需在 vite.config.ts 加多入口才能 build 验证；② useGlassGlow / useMagnets 改为显式挂载，业务里要逐元素挂，不再自动扫描 DOM（避免误伤业务按钮）；③ reduce→开动效需刷新页面才恢复；④ tilt 阈值是全局的，>24 张时所有卡一起关；⑤ 方案 M2 验收里的「3D 字样例」未在此交付，留到 M2-3 组件页一并做；⑥ 截图 3.4M 已 gitignore。"
     },
     {
       "id": "M2-5",
@@ -243,6 +289,39 @@
       "commit": null,
       "updated": "2026-12-07T22:10:00+08:00",
       "note": "依赖 M2-3 有产物。tokens-preview.html 是它的雏形。"
+    },
+    {
+      "id": "M13-1",
+      "milestone": "M13",
+      "name": "主题切换器改造（light/dark → 01/02/03）",
+      "state": "todo",
+      "scope": "ThemeToggle 从 light/dark 改成 01/02/03 + colorway；tokens 生成器给 aurora 加 :root 默认档（:root, [data-theme=\"02\"]）",
+      "accept": "切主题后全站 47 个 sn 色值非空；无 data-theme 时落到 aurora；旧 light/dark 键值有迁移或弃用说明",
+      "files": [
+        "web/frontend/src/components/ThemeToggle.tsx",
+        "scripts/tokens/gen_tokens.py",
+        "web/frontend/src/styles/tokens.css"
+      ],
+      "evidence": [],
+      "commit": null,
+      "updated": "2026-12-07T22:45:00+08:00",
+      "note": "M2-2 复验时发现的冲突：ThemeToggle:24 把 data-theme 设为 light/dark，与 tokens 的 01/02/03 选择器对不上；tokens.css 无 :root 默认档，未设主题时 sn 变量全空。当前靠 legacy 兜底所以旧页面正常，但新主题无法通过 UI 启用。"
+    },
+    {
+      "id": "M13-2",
+      "milestone": "M13",
+      "name": "legacy 写死浅色的两处大块背景",
+      "state": "todo",
+      "scope": ".sidebar 的 linear-gradient(#f1f1f3…) 与 .main-content 的 radial-gradient(… #fff) 在深色主题下导致浅字落浅底",
+      "accept": "切到 01/02/03 任意主题，侧栏与主区背景走 sn 令牌，正文对比度 ≥4.5:1",
+      "files": [
+        "web/frontend/src/styles/legacy.css",
+        "web/frontend/src/styles/base.css"
+      ],
+      "evidence": [],
+      "commit": null,
+      "updated": "2026-12-07T22:45:00+08:00",
+      "note": "M2-2 的 app-theme02.png 已复现。修法属 M13 逐块删除 legacy，不在 M2-2 范围。"
     }
   ]
 }
